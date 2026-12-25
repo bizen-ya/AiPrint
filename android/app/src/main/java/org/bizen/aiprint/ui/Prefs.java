@@ -8,8 +8,17 @@ import org.bizen.aiprint.printer.PrinterModel;
 /** Réglages et ticket en cours, gardés d'une ouverture à l'autre. */
 final class Prefs {
     private final SharedPreferences p;
+    /** Prénom et page de l'enfant, à part : jamais dans les sauvegardes Android (res/xml). */
+    private final SharedPreferences kid;
 
-    Prefs(Context c) { p = c.getSharedPreferences("aiprint", Context.MODE_PRIVATE); }
+    Prefs(Context c) {
+        p = c.getSharedPreferences("aiprint", Context.MODE_PRIVATE);
+        kid = c.getSharedPreferences("enfant", Context.MODE_PRIVATE);
+        for (String key : new String[]{"kid_name", "creation_enfant"}) { // rangés avec le reste jusqu'à la 0.13
+            if (!p.contains(key)) continue;
+            if (kid.contains(key) || kid.edit().putString(key, p.getString(key, "")).commit()) p.edit().remove(key).commit();
+        }
+    }
 
     String ticket() { return p.getString("ticket", "[]"); }
     void setTicket(String json) { p.edit().putString("ticket", json).apply(); }
@@ -37,8 +46,8 @@ final class Prefs {
     void setSlow(boolean v) { p.edit().putBoolean("slow", v).apply(); }
 
     /** Page du mode créatif ; l'enfant a la sienne. */
-    String creation(boolean kid) { return p.getString(kid ? "creation_enfant" : "creation", ""); }
-    void setCreation(boolean kid, String json) { p.edit().putString(kid ? "creation_enfant" : "creation", json).apply(); }
+    String creation(boolean child) { return child ? kid.getString("creation_enfant", "") : p.getString("creation", ""); }
+    void setCreation(boolean child, String json) { (child ? kid : p).edit().putString(child ? "creation_enfant" : "creation", json).apply(); }
 
     boolean kidsMode() { return p.getBoolean("kids", false); }
     void setKidsMode(boolean v) { p.edit().putBoolean("kids", v).commit(); }
@@ -48,6 +57,6 @@ final class Prefs {
     void setKidAge(int v) { p.edit().putInt("kid_age", v).apply(); }
 
     /** Prénom écrit sur les étiquettes et les diplômes. Reste sur l'appareil. */
-    String kidName() { return p.getString("kid_name", ""); }
-    void setKidName(String v) { p.edit().putString("kid_name", v).apply(); }
+    String kidName() { return kid.getString("kid_name", ""); }
+    void setKidName(String v) { kid.edit().putString("kid_name", v).apply(); }
 }

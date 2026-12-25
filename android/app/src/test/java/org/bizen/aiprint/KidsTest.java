@@ -94,9 +94,13 @@ public class KidsTest {
     @Test @Config(qualifiers = "fr-w360dp-h640dp-night-xhdpi", fontScale = 1.3f) public void profileSmallScreen() throws Exception { profile("e-profil-petit"); }
 
     private void profile(String shot) throws Exception {
+        // Prénom écrit avant la 0.13.1 : gardé, mais sorti des réglages sauvegardés par Android.
+        android.content.SharedPreferences saved = RuntimeEnvironment.getApplication().getSharedPreferences("aiprint", 0);
+        saved.edit().putString("kid_name", "Max").commit();
         KidsActivity a = Robolectric.buildActivity(KidsActivity.class).setup().get();
         View root = a.getWindow().getDecorView();
-        ScreenTest.tap(ScreenTest.byText(root, "☺"));
+        assertFalse(saved.contains("kid_name"));
+        ScreenTest.tap(ScreenTest.byText(root, "M"));
         ScreenTest.settle();
         AlertDialog d = (AlertDialog) ShadowDialog.getLatestDialog();
         View box = d.getWindow().getDecorView();
@@ -106,6 +110,8 @@ public class KidsTest {
         ScreenTest.tap(d.getButton(AlertDialog.BUTTON_POSITIVE));
         ScreenTest.settle();
         assertNotNull(ScreenTest.byVisibleText(root, "L"));
+        assertFalse(saved.contains("kid_name"));
+        assertEquals("Léa", a.getSharedPreferences("enfant", 0).getString("kid_name", ""));
         assertEquals(2, a.getSharedPreferences("aiprint", 0).getInt("kid_age", 1));
         ScreenTest.shot(shot + "-2", a, null);
     }

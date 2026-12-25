@@ -3,11 +3,15 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="service.xml" />
+        <!-- Le prénom de l'enfant reste sur l'appareil. -->
+        <exclude domain="sharedpref" path="enfant.xml" />
         <!-- Trop lourds pour une sauvegarde de 25 Mo, qui échouerait en entier. -->
         <exclude domain="file" path="vignettes" />
         <exclude domain="file" path="enfant" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="service.xml" />
+        <!-- Le prénom de l'enfant reste sur l'appareil. -->
+        <exclude domain="sharedpref" path="enfant.xml" />
     </device-transfer>
 </data-extraction-rules>
