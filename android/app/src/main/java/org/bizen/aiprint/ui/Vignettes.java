@@ -172,10 +172,13 @@ final class Vignettes {
 
     boolean isDrawing() { return pending.id() != null; }
 
-    void create(final String description, final int style) {
+    void create(String description, int style) { create(description, style, 0); }
+
+    /** age : voir {@link DrawingClient#create(String, String, int)}. */
+    void create(final String description, final int style, final int age) {
         send(description, style, new Request() {
             @Override public DrawingClient.State send(DrawingClient c) throws DrawingException {
-                return c.create(description, DrawingClient.STYLES[style]);
+                return c.create(description, DrawingClient.STYLES[style], age);
             }
         });
     }

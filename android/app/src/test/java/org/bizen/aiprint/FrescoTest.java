@@ -26,7 +26,7 @@ public class FrescoTest {
     static MonoImage draw(int slots, String name, long seed, int width, int... worlds) {
         List<Fresco.World> l = new ArrayList<>();
         for (int w : worlds) l.add(Fresco.WORLDS[w]);
-        return Fresco.draw(Lang.context(), l, slots, name, seed, width);
+        return Fresco.draw(Lang.context(), l, slots, Fresco.MIDDLE, name, seed, width);
     }
 
     static void save(String name, MonoImage m) throws Exception {
@@ -49,6 +49,18 @@ public class FrescoTest {
         save("f-robots-dinos", draw(7, "Maximilien", 3, 576, 12, 2));
         MonoImage narrow = draw(4, "Léa", 1, 384, 3, 1);
         assertEquals(384, narrow.height);
+    }
+
+    /** Du plus simple au plus riche ; les grands ont en plus des dessins à compter et une histoire à finir. */
+    @Test public void followsTheAge() throws Exception {
+        MonoImage middle = draw(4, "Léa", 4, 576, 0, 1);
+        for (int age : new int[]{Fresco.YOUNG, Fresco.OLD}) {
+            for (int w = 0; w < Fresco.WORLDS.length; w += 2) {
+                MonoImage m = Fresco.draw(Lang.context(), Arrays.asList(Fresco.WORLDS[w], Fresco.WORLDS[w + 1]), 4, age, "Léa", w, 576);
+                assertTrue(age == Fresco.OLD ? m.width > middle.width : m.width == middle.width);
+                save("f-age" + age + "-" + w, m);
+            }
+        }
     }
 
     @Test public void eachOneIsNew() {
@@ -91,6 +103,7 @@ public class FrescoTest {
             View root = a.getWindow().getDecorView();
             ScreenTest.tap(ScreenTest.byText(root, "Ma fresque"));
             ScreenTest.settle();
+            RuntimeEnvironment.getApplication().getSharedPreferences("aiprint", 0).edit().putInt("kid_age", 2).commit();
             ScreenTest.tap(ScreenTest.byText(root, "les dragons"));
             View ask = ScreenTest.byText(root, "Demander au dessinateur (4 min)");
             assertTrue("grisé sans serveur", ask.getAlpha() < 0.5f);
@@ -102,7 +115,7 @@ public class FrescoTest {
             assertEquals(1, ask.getAlpha(), 0);
             ScreenTest.tap(ask);
             ScreenTest.settle();
-            assertTrue(calls.toString(), calls.get(0).contains("\"fresque\"") && calls.get(0).contains("dragons") && calls.get(0).contains("dolphins"));
+            assertTrue(calls.toString(), calls.get(0).contains("\"fresque\"") && calls.get(0).contains("dragons") && calls.get(0).contains("dolphins") && calls.get(0).contains("\"age\":9"));
             ScreenTest.shot("f-serveur-1", a, null);
             for (int i = 0; i < 5; i++) {
                 Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));

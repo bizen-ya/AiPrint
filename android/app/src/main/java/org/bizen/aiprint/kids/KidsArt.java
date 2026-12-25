@@ -267,16 +267,17 @@ public final class KidsArt {
     // ---- Labyrinthes et jeux
 
     /** Labyrinthe à une seule solution ; niveau de 0 (facile) à 2 (difficile). */
+    /** level : 0 à 4, des couloirs très larges aux plus serrés. */
     public MonoImage maze(String from, String to, String hint, int level, long seed) {
-        int cols = new int[]{7, 11, 16}[level], rows = new int[]{8, 13, 20}[level];
+        int cols = new int[]{4, 7, 11, 16, 21}[level], rows = new int[]{5, 8, 13, 20, 26}[level];
         boolean[][] right = new boolean[rows][cols], down = new boolean[rows][cols]; // passages ouverts
         carve(right, down, new Random(seed));
         float cell = 548f / cols, x0 = 14, y0 = 190;
         Page p = new Page(Math.round(y0 + rows * cell + 140));
         p.text(Names.of(context, hint), W / 2f, 40, 32, 550, false);
-        p.icon(from, x0 + cell / 2 + 30, 122, 104);
-        p.icon(to, x0 + 548 - cell / 2 - 30, y0 + rows * cell + 72, 104);
-        Paint wall = stroke(level == 0 ? 7 : 5);
+        p.icon(from, x0 + Math.min(cell, 78) / 2 + 30, 122, 104);
+        p.icon(to, x0 + 548 - Math.min(cell, 78) / 2 - 30, y0 + rows * cell + 72, 104);
+        Paint wall = stroke(level < 2 ? 7 : level == 4 ? 4 : 5);
         float x1 = x0 + 548, y1 = y0 + rows * cell;
         p.c.drawLine(x0 + cell, y0, x1, y0, wall); // entrée en haut à gauche
         p.c.drawLine(x0, y1, x1 - cell, y1, wall); // sortie en bas à droite
@@ -321,18 +322,21 @@ public final class KidsArt {
     }
 
     /** Mots mêlés : six noms du thème cachés dans une grille. */
-    public MonoImage wordSearch(Catalog.Theme theme, long seed) {
+    public MonoImage wordSearch(Catalog.Theme theme, long seed) { return wordSearch(theme, seed, false); }
+
+    /** hard : une grille plus grande, plus de mots, et certains à l'envers. */
+    public MonoImage wordSearch(Catalog.Theme theme, long seed, boolean hard) {
         Random r = new Random(seed);
-        int size = GRID;
+        int size = hard ? GRID + 3 : GRID;
         char[][] grid = new char[size][size];
-        List<Catalog.Drawing> hidden = hide(theme, grid, r);
+        List<Catalog.Drawing> hidden = hide(theme, grid, r, hard);
         Page p = new Page(700 + 62 * ((hidden.size() + 1) / 2));
         p.text(context.getString(R.string.page_search, Names.of(context, theme.name)), W / 2f, 44, 38, 550, true);
-        float cell = 55, x0 = 13, y0 = 70;
+        float cell = 550f / size, x0 = 13, y0 = 70;
         p.frame(x0, y0, x0 + size * cell, y0 + size * cell, 18, 5);
         for (int y = 0; y < size; y++)
             for (int x = 0; x < size; x++)
-                p.text(String.valueOf(grid[y][x]), x0 + (x + 0.5f) * cell, y0 + (y + 0.74f) * cell, 38, cell, false);
+                p.text(String.valueOf(grid[y][x]), x0 + (x + 0.5f) * cell, y0 + (y + 0.74f) * cell, hard ? 31 : 38, cell, false);
         for (int i = 0; i < hidden.size(); i++) {
             float x = i % 2 == 0 ? 0 : W / 2f, y = 665 + 62 * (i / 2);
             p.icon(hidden.get(i).icon, x + 36, y + 14, 50);
@@ -355,18 +359,19 @@ public final class KidsArt {
     }
 
     /** Place les mots, puis complète. Rend les mots réellement placés. */
-    private List<Catalog.Drawing> hide(Catalog.Theme theme, char[][] grid, Random r) {
+    private List<Catalog.Drawing> hide(Catalog.Theme theme, char[][] grid, Random r, boolean hard) {
         int size = grid.length;
         List<Catalog.Drawing> pool = new ArrayList<>(java.util.Arrays.asList(theme.drawings)), placed = new ArrayList<>();
         Collections.shuffle(pool, r);
-        int[][] ways = {{1, 0}, {0, 1}, {1, 1}};
+        int[][] ways = hard ? new int[][]{{1, 0}, {0, 1}, {1, 1}, {-1, 0}, {0, -1}, {1, -1}} : new int[][]{{1, 0}, {0, 1}, {1, 1}};
         for (Catalog.Drawing d : pool) {
             String word = letters(Names.of(context, d.name));
-            if (placed.size() == 6 || !canHide(d)) continue;
+            if (placed.size() == (hard ? 10 : 6) || !canHide(d)) continue;
             for (int attempt = 0; attempt < 200; attempt++) {
-                int[] way = ways[r.nextInt(3)];
+                int[] way = ways[r.nextInt(ways.length)];
                 int x = r.nextInt(size), y = r.nextInt(size), i = 0;
-                if (x + way[0] * (word.length() - 1) >= size || y + way[1] * (word.length() - 1) >= size) continue;
+                int endX = x + way[0] * (word.length() - 1), endY = y + way[1] * (word.length() - 1);
+                if (endX < 0 || endY < 0 || endX >= size || endY >= size) continue;
                 while (i < word.length()) {
                     char there = grid[y + i * way[1]][x + i * way[0]];
                     if (there != 0 && there != word.charAt(i)) break;
@@ -394,18 +399,27 @@ public final class KidsArt {
     }
 
     /** Six paires de cartes à découper. */
-    public MonoImage memory(Catalog.Theme theme, long seed) {
+    public MonoImage memory(Catalog.Theme theme, long seed) { return memory(theme, seed, 3, 4); }
+
+    /** Cartes à découper, par paires. */
+    public MonoImage memory(Catalog.Theme theme, long seed, int columns, int rows) {
         Random r = new Random(seed);
         List<Catalog.Drawing> pool = new ArrayList<>(java.util.Arrays.asList(theme.drawings));
         Collections.shuffle(pool, r);
-        List<Catalog.Drawing> cards = new ArrayList<>(pool.subList(0, 6));
-        cards.addAll(pool.subList(0, 6));
+        int pairs = columns * rows / 2;
+        List<Catalog.Drawing> cards = new ArrayList<>(pool.subList(0, pairs));
+        cards.addAll(pool.subList(0, pairs));
         Collections.shuffle(cards, r);
-        Page p = new Page(60 + 4 * 192);
+        float side = (float) W / columns;
+        int bottom = Math.round(60 + rows * side);
+        Page p = new Page(bottom);
         p.text(context.getString(R.string.page_memory), W / 2f, 40, 34, 550, true);
-        for (int i = 0; i < 12; i++) p.icon(cards.get(i).icon, 96 + 192 * (i % 3), 156 + 192 * (i / 3), 146);
-        for (int i = 0; i <= 4; i++) p.cut(2, 60 + 192 * i - (i == 4 ? 3 : 0), W - 2, 60 + 192 * i - (i == 4 ? 3 : 0));
-        for (int i = 0; i <= 3; i++) p.cut(i == 0 ? 2 : i == 3 ? W - 2 : 192 * i, 60, i == 0 ? 2 : i == 3 ? W - 2 : 192 * i, 826);
+        for (int i = 0; i < cards.size(); i++) p.icon(cards.get(i).icon, side * (i % columns + 0.5f), 60 + side * (i / columns + 0.5f), side * 0.76f);
+        for (int i = 0; i <= rows; i++) p.cut(2, 60 + side * i - (i == rows ? 3 : 0), W - 2, 60 + side * i - (i == rows ? 3 : 0));
+        for (int i = 0; i <= columns; i++) {
+            float x = i == 0 ? 2 : i == columns ? W - 2 : side * i;
+            p.cut(x, 60, x, bottom - 2);
+        }
         return p.ink();
     }
 

@@ -318,4 +318,13 @@
     <string name="kids_workshop_hint">Put pictures and words wherever you like</string>
     <string name="kids_lucky_hint">A drawing picked at random, right away</string>
     <string name="kids_gallery_empty">The drawings you invent will be kept here.</string>
+    <string name="kids_age">Age</string>
+    <string name="kids_age_young">3-5 years</string>
+    <string name="kids_age_middle">6-8 years</string>
+    <string name="kids_age_old">9-12 years</string>
+    <string name="page_fresco_count">Find and count</string>
+    <string name="page_fresco_story">Write what happens next</string>
+    <string name="kids_profile">The child</string>
+    <string name="kids_name">First name</string>
+    <string name="kids_age_hint">The age changes the giant pictures, mazes, games and invented drawings. The name stays on this device.</string>
 </resources>

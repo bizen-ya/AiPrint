@@ -21,6 +21,7 @@ Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
 - des dessins par thème, des rosaces à colorier, des labyrinthes, des jeux, des étiquettes, des diplômes et des marque-pages, tous disponibles sans connexion
 - une longue fresque à colorier et à compléter, dessinée par l'application à partir d'un ou deux mots, nouvelle à chaque fois et sans connexion ; ou, au choix, dessinée par le service en quatre minutes environ
 - des mots illustrés à combiner, que le service dessine. Aucun texte libre ne part au serveur
+- un petit bouton pour le prénom et la tranche d'âge (3-5, 6-8 ou 9-12 ans), qui adapte les fresques, les labyrinthes, les jeux et les dessins inventés. Le prénom ne quitte pas l'appareil
 - un bouton « Mode normal » pour en sortir ; l'application se rouvre dans le dernier mode utilisé
 
 Thèmes et mots se trouvent dans [`Catalog.java`](android/app/src/main/java/org/bizen/aiprint/kids/Catalog.java). Après avoir ajouté un mot, traduisez-le dans [`enfant.tsv`](android/app/src/main/assets/enfant.tsv) ; après une icône, relancez `android/tools/police.py`.

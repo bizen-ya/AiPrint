@@ -67,10 +67,14 @@ public final class DrawingClient {
 
     public void check() throws DrawingException { call("GET", "/api/access"); }
 
-    public State create(String description, String style) throws DrawingException {
+    public State create(String description, String style) throws DrawingException { return create(description, style, 0); }
+
+    /** age : 3, 6 ou 9, le début de la tranche d'âge, ou 0 pour ne rien préciser. */
+    public State create(String description, String style, int age) throws DrawingException {
         try {
-            String wish = new JSONObject().put("description", description).put("style", style).toString();
-            return state(call("POST", "/api/images", wish.getBytes(StandardCharsets.UTF_8), "application/json"));
+            JSONObject wish = new JSONObject().put("description", description).put("style", style);
+            if (age > 0) wish.put("age", age);
+            return state(call("POST", "/api/images", wish.toString().getBytes(StandardCharsets.UTF_8), "application/json"));
         } catch (JSONException e) {
             throw new DrawingException(R.string.ia_err_answer, false);
         }
