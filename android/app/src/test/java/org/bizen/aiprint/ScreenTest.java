@@ -427,6 +427,61 @@ public class ScreenTest {
         }
     }
 
+    /** Liste partagée depuis Google Keep : titre, cases, lignes déjà cochées. */
+    @Test public void sharedChecklist() throws Exception {
+        String keep = "[ ] Lait\n[x] Pain\n[ ] Pommes [bio]\n[ ] ";
+        MainActivity a = launch(Robolectric.buildActivity(MainActivity.class, new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_SUBJECT, "Courses").putExtra(Intent.EXTRA_TEXT, keep)));
+        View root = a.getWindow().getDecorView();
+        shot("16-keep", a, null);
+        java.util.List<Block> l = org.bizen.aiprint.doc.SharedText.blocks("Courses", keep);
+        assertEquals(2, l.size());
+        assertEquals("Courses", l.get(0).text);
+        assertEquals("Lait\n[x] Pain\nPommes [bio]", l.get(1).text);
+        tap((View) byDescription(root, "Liste à cocher " + l.get(1).text));
+        settle();
+        Dialog d = ShadowDialog.getLatestDialog();
+        tap(byText(d.getWindow().getDecorView(), "Cacher les lignes cochées"));
+        shot("17-keep", a, d);
+        BlockRenderer r = new BlockRenderer(a, new ImageStore(a));
+        int all = r.render(l.get(1), 576).height;
+        l.get(1).style = Block.HIDE_CHECKED;
+        assertTrue(r.render(l.get(1), 576).height < all);
+        // Autres écritures des cases, titre dans le texte, et texte ordinaire laissé tel quel.
+        l = org.bizen.aiprint.doc.SharedText.blocks(null, "Valise\n☐ Pull\n☑ Carte\n- [X] Billets\n✔️ Clés");
+        assertEquals("Valise", l.get(0).text);
+        assertEquals("Pull\n[x] Carte\n[x] Billets\n[x] Clés", l.get(1).text);
+        l = org.bizen.aiprint.doc.SharedText.blocks("Objet", "Lait\n- Pain [1]\nPommes");
+        assertEquals(1, l.size());
+        assertEquals(Block.Type.TEXT, l.get(0).type);
+        assertEquals("Lait\nPain [1]\nPommes", org.bizen.aiprint.doc.SharedText.toList(l.get(0)).text);
+    }
+
+    private static View byDescription(View v, String s) {
+        CharSequence d = v.getContentDescription();
+        if (d != null && d.toString().endsWith(s.substring(s.indexOf("Lait")))) return v;
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) {
+            View r = byDescription(((ViewGroup) v).getChildAt(i), s);
+            if (r != null) return r;
+        }
+        return null;
+    }
+
+    /** Un texte ordinaire devient une liste d'un bouton. */
+    @Test public void textBecomesList() throws Exception {
+        MainActivity a = launch(Robolectric.buildActivity(MainActivity.class,
+                new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Lait\nPain")));
+        tap(byDescription(a.getWindow().getDecorView(), "Lait\nPain"));
+        settle();
+        shot("18-texte", a, ShadowDialog.getLatestDialog());
+        tap(byText(ShadowDialog.getLatestDialog().getWindow().getDecorView(), "Transformer en liste à cocher"));
+        settle();
+        tap(byText(ShadowDialog.getLatestDialog().getWindow().getDecorView(), "Terminé"));
+        Ticket t = Ticket.fromJson(a.getSharedPreferences("aiprint", 0).getString("ticket", ""));
+        assertEquals(1, t.blocks.size());
+        assertEquals(Block.Type.LIST, t.blocks.get(0).type);
+    }
+
     static View byVisibleText(View v, String s) {
         View r = byText(v, s);
         for (View p = r; p != null; p = p.getParent() instanceof View ? (View) p.getParent() : null)

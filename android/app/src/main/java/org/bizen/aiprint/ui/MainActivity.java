@@ -33,6 +33,7 @@ import org.bizen.aiprint.R;
 import org.bizen.aiprint.doc.Block;
 import org.bizen.aiprint.doc.BlockRenderer;
 import org.bizen.aiprint.doc.ImageStore;
+import org.bizen.aiprint.doc.SharedText;
 import org.bizen.aiprint.doc.Ticket;
 import org.bizen.aiprint.ia.Pending;
 import org.bizen.aiprint.kids.Gallery;
@@ -583,6 +584,13 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         notice(R.string.deleted, before);
     }
 
+    @Override public void onToList(Block b) {
+        int i = ticket.blocks.indexOf(b);
+        if (i < 0) return;
+        remove(b);
+        insert(SharedText.toList(b), i, true);
+    }
+
     private void remove(Block b) {
         int i = ticket.blocks.indexOf(b);
         if (i < 0) return;
@@ -728,9 +736,9 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
             CharSequence text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
             if (uri != null) uris.add(uri);
             else if (text != null && text.toString().trim().length() > 0) {
-                Block b = new Block(Block.Type.TEXT);
-                b.text = text.toString().trim();
-                insert(b, ticket.blocks.size(), false);
+                String subject = intent.getStringExtra(Intent.EXTRA_SUBJECT);
+                if (subject == null) subject = intent.getStringExtra(Intent.EXTRA_TITLE);
+                for (Block b : SharedText.blocks(subject, text.toString())) insert(b, ticket.blocks.size(), false);
             }
         } else if (Intent.ACTION_SEND_MULTIPLE.equals(intent.getAction())) {
             List<Uri> many = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);

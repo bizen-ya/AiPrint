@@ -284,4 +284,6 @@
     <string name="notify_failed">No se ha podido dibujar la imagen</string>
     <string name="notify_open">Toca para verla</string>
     <string name="notify_retry">Toca para abrir AiPrint</string>
+    <string name="to_list">Convertir en lista de tareas</string>
+    <string name="hide_checked">Ocultar lo marcado</string>
 </resources>

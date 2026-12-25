@@ -117,23 +117,33 @@ public final class BlockRenderer {
         int space = Math.round(p.getTextSize() * 0.3f);
         String[] items = b.text.split("\n");
         StaticLayout[] layouts = new StaticLayout[items.length];
+        boolean[] checked = new boolean[items.length];
         int h = margin;
         for (int i = 0; i < items.length; i++) {
-            if (items[i].trim().isEmpty()) continue;
-            layouts[i] = layout(items[i].trim(), p, width - indent - margin, Block.LEFT);
+            String s = items[i].trim();
+            checked[i] = s.startsWith(SharedText.CHECKED);
+            if (checked[i]) s = s.substring(SharedText.CHECKED.length()).trim();
+            if (s.isEmpty() || checked[i] && b.style == Block.HIDE_CHECKED) continue;
+            layouts[i] = layout(s, p, width - indent - margin, Block.LEFT);
             h += layouts[i].getHeight() + space;
         }
+        if (h == margin) throw new RenderException(R.string.render_empty_list);
         Bitmap bmp = blank(width, h, Color.WHITE);
         Canvas c = new Canvas(bmp);
         Paint frame = new Paint(Paint.ANTI_ALIAS_FLAG);
         frame.setStyle(Paint.Style.STROKE);
         frame.setStrokeWidth(Math.max(2, 3.5f * k));
         int y = margin;
-        for (StaticLayout l : layouts) {
+        for (int i = 0; i < layouts.length; i++) {
+            StaticLayout l = layouts[i];
             if (l == null) continue;
             float mid = y + l.getLineBottom(0) / 2f;
             RectF r = new RectF(margin, mid - box / 2, margin + box, mid + box / 2);
             c.drawRoundRect(r, 5 * k, 5 * k, frame);
+            if (checked[i]) {
+                c.drawLine(r.left + box * 0.2f, mid, r.left + box * 0.42f, mid + box * 0.25f, frame);
+                c.drawLine(r.left + box * 0.42f, mid + box * 0.25f, r.left + box * 0.82f, mid - box * 0.27f, frame);
+            }
             c.save();
             c.translate(indent, y);
             l.draw(c);

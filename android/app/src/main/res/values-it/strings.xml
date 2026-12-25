@@ -284,4 +284,6 @@
     <string name="notify_failed">Impossibile disegnare l\'immagine</string>
     <string name="notify_open">Tocca per vederla</string>
     <string name="notify_retry">Tocca per aprire AiPrint</string>
+    <string name="to_list">Trasforma in lista da spuntare</string>
+    <string name="hide_checked">Nascondi le voci spuntate</string>
 </resources>

@@ -297,4 +297,6 @@
     <string name="notify_failed">L\'image n\'a pas pu être dessinée</string>
     <string name="notify_open">Touchez pour la voir</string>
     <string name="notify_retry">Touchez pour ouvrir AiPrint</string>
+    <string name="to_list">Transformer en liste à cocher</string>
+    <string name="hide_checked">Cacher les lignes cochées</string>
 </resources>
