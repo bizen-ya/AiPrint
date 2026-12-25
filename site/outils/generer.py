@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Crée les pages aiprint/<langue>/index.html à partir de modele.html, textes.json et version.json.
 
-version.json : « version » de l'APK ; « app_en » : langues que l'application parle vraiment.
-Dans les autres langues, la page prévient et cite les boutons en français.
+version.json : « version » de l'APK. Les images de chaque langue viennent de captures.py.
 """
 import json
 import pathlib
 import re
+
+from PIL import Image
 
 ICI = pathlib.Path(__file__).parent
 SORTIE = ICI.parent / "aiprint"
@@ -26,15 +27,14 @@ for code, t in textes.items():
     liens = "".join(
         f'<li><a href="/aiprint/{l}/" lang="{l}" hreflang="{l}"{" aria-current=page" if l == code else ""}>{d["nom"]}</a></li>'
         for l, d in textes.items())
-    traduite = code in info["app_en"]
     v = dict(t, code=code, version=info["version"], alternatives=alternatives)
     v["menu"] = (f'<details class="langues"><summary aria-label="{t["langue"]} : {t["nom"]}">{GLOBE}{t["nom"]}</summary>'
                  f"<ul>{liens}</ul></details>")
     v["detail"] = t["detail"].format(version=info["version"], taille=taille.replace(".", t["virgule"]))
-    v["i4"] = t["i4"].format(choisir=t["choisir"] if traduite else textes["fr"]["choisir"])
-    v["note"] = "" if traduite else f'\n    <p class="detail">{t["note"]}</p>'
+    v["i4"] = t["i4"].format(choisir=t["choisir"])
+    v["note"] = f'\n    <p class="detail">{t["note"]}</p>'
     page = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], modele)
-    (SORTIE / code).mkdir(exist_ok=True)
+    page = re.sub(r"\{\{taille:([\w.-]+)\}\}", lambda m: 'width="{}" height="{}"'.format(*Image.open(SORTIE / code / m[1]).size), page)
     (SORTIE / code / "index.html").write_text(page)
 
 # Sans la règle Apache, /aiprint/ affiche la page française.

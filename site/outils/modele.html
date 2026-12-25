@@ -12,7 +12,7 @@
 <meta property="og:title" content="{{titre}}">
 <meta property="og:description" content="{{og}}">
 <meta property="og:url" content="https://www.bizen.org/aiprint/{{code}}/">
-<meta property="og:image" content="https://www.bizen.org/aiprint/partage-{{code}}.png">
+<meta property="og:image" content="https://www.bizen.org/aiprint/{{code}}/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,7 +40,7 @@
   <div class="imprimante">
     <div class="boitier"></div>
     <div class="sortie">
-      <img class="ticket" src="/aiprint/ticket.png" width="576" height="1081" alt="{{ticket_alt}}">
+      <img class="ticket" src="/aiprint/{{code}}/ticket.png" {{taille:ticket.png}} alt="{{ticket_alt}}">
     </div>
   </div>
 </section>
@@ -50,15 +50,15 @@
   <p class="chapeau">{{p_composer}}</p>
   <div class="ecrans">
     <figure>
-      <img src="/aiprint/ecran-texte.webp" width="640" height="1282" loading="lazy" alt="{{alt_texte}}">
+      <img src="/aiprint/{{code}}/ecran-texte.webp" {{taille:ecran-texte.webp}} loading="lazy" alt="{{alt_texte}}">
       <figcaption>{{f_texte}}</figcaption>
     </figure>
     <figure>
-      <img src="/aiprint/ecran-image.webp" width="640" height="1282" loading="lazy" alt="{{alt_image}}">
+      <img src="/aiprint/{{code}}/ecran-image.webp" {{taille:ecran-image.webp}} loading="lazy" alt="{{alt_image}}">
       <figcaption>{{f_image}}</figcaption>
     </figure>
     <figure>
-      <img src="/aiprint/ecran-ticket.webp" width="640" height="1282" loading="lazy" alt="{{alt_ticket}}">
+      <img src="/aiprint/{{code}}/ecran-ticket.webp" {{taille:ecran-ticket.webp}} loading="lazy" alt="{{alt_ticket}}">
       <figcaption>{{f_ticket}}</figcaption>
     </figure>
   </div>
@@ -71,8 +71,8 @@
     <p>{{p_icones}}</p>
   </div>
   <div class="paire">
-    <img src="/aiprint/creation-icones.webp" width="700" height="1120" loading="lazy" alt="{{alt_icones}}">
-    <img src="/aiprint/creation-page.webp" width="700" height="1120" loading="lazy" alt="{{alt_page}}">
+    <img src="/aiprint/{{code}}/creation-icones.webp" {{taille:creation-icones.webp}} loading="lazy" alt="{{alt_icones}}">
+    <img src="/aiprint/{{code}}/creation-page.webp" {{taille:creation-page.webp}} loading="lazy" alt="{{alt_page}}">
   </div>
 </section>
 
@@ -80,11 +80,11 @@
   <h2>{{h_enfant}}</h2>
   <p class="chapeau">{{p_enfant}}</p>
   <div class="bandes">
-    <img src="/aiprint/enfant-dragon.png" width="576" height="700" loading="lazy" alt="{{alt_dragon}}">
-    <img src="/aiprint/enfant-labyrinthe.png" width="576" height="978" loading="lazy" alt="{{alt_laby}}">
-    <img src="/aiprint/enfant-rosace.png" width="576" height="576" loading="lazy" alt="{{alt_rosace}}">
-    <img src="/aiprint/enfant-bravo.png" width="576" height="870" loading="lazy" alt="{{alt_bravo}}">
-    <img src="/aiprint/enfant-mots.png" width="576" height="886" loading="lazy" alt="{{alt_mots}}">
+    <img src="/aiprint/{{code}}/enfant-dragon.png" {{taille:enfant-dragon.png}} loading="lazy" alt="{{alt_dragon}}">
+    <img src="/aiprint/{{code}}/enfant-labyrinthe.png" {{taille:enfant-labyrinthe.png}} loading="lazy" alt="{{alt_laby}}">
+    <img src="/aiprint/{{code}}/enfant-rosace.png" {{taille:enfant-rosace.png}} loading="lazy" alt="{{alt_rosace}}">
+    <img src="/aiprint/{{code}}/enfant-bravo.png" {{taille:enfant-bravo.png}} loading="lazy" alt="{{alt_bravo}}">
+    <img src="/aiprint/{{code}}/enfant-mots.png" {{taille:enfant-mots.png}} loading="lazy" alt="{{alt_mots}}">
   </div>
 </section>
 

@@ -18,7 +18,7 @@
   "f_ticket": "<b>QR codes et codes-barres</b> Mélangez tout sur un même ticket, et choisissez le nombre d'exemplaires.",
   "h_creer": "Une page libre pour créer",
   "p_creer": "Dans le mode Création, posez des icônes et des textes où vous voulez. Déplacez-les, agrandissez-les et tournez-les du bout des doigts.",
-  "p_icones": "Vous avez 1 366 icônes, à chercher par leur nom en français, 24 polices décoratives et des cadres. Tout fonctionne sans connexion.",
+  "p_icones": "Vous avez 1 366 icônes, à chercher par leur nom, 24 polices décoratives et des cadres. Tout fonctionne sans connexion.",
   "alt_icones": "Choix d'une icône parmi les visages, la nature, les voyages ou les objets",
   "alt_page": "Page avec un cadre, une licorne et le texte « Joyeux Noël Léa »",
   "h_enfant": "Un mode pour les enfants",
@@ -52,7 +52,7 @@
   "langue": "Langue",
   "virgule": ",",
   "choisir": "Choisir l'imprimante",
-  "note": ""
+  "note": "En français, anglais, allemand, espagnol et italien."
  },
  "en": {
   "titre": "AiPrint: print to a Phomemo M02 Pro, without ads",
@@ -62,7 +62,7 @@
   "chapeau": "AiPrint prints your text, lists, photos and QR codes on a Phomemo M02 Pro, from an Android phone or tablet.",
   "telecharger": "Download AiPrint",
   "detail": "Version {version}, {taille} MB, free. Android 9 or later.",
-  "ticket_alt": "Printed ticket: a “Saturday market” title in French, three checkboxes, a landscape of dunes and a QR code",
+  "ticket_alt": "Printed ticket: a “Saturday market” title, three checkboxes, a landscape of dunes and a QR code",
   "h_composer": "Compose, check, print",
   "p_composer": "The screen shows the ticket exactly as it will come out, and how much paper it will use.",
   "alt_texte": "Text settings: size, font, alignment, bold and black background",
@@ -72,10 +72,10 @@
   "alt_ticket": "Complete ticket with a list, a picture and a QR code, ready to print",
   "f_ticket": "<b>QR codes and barcodes</b> Mix everything on one ticket, and choose how many copies to print.",
   "h_creer": "A blank page to create on",
-  "p_creer": "In Creation mode, place icons and text wherever you like. Move, resize and rotate them with your fingers.",
-  "p_icones": "You get 1,366 icons, 24 decorative fonts and a set of frames. Everything works offline.",
+  "p_creer": "In Create mode, place icons and text wherever you like. Move, resize and rotate them with your fingers.",
+  "p_icones": "You get 1,366 icons to search by name, 24 decorative fonts and a set of frames. Everything works offline.",
   "alt_icones": "Choosing an icon from faces, nature, travel or objects",
-  "alt_page": "Page with a frame, a unicorn and a Christmas greeting in French",
+  "alt_page": "Page with a frame, a unicorn and the text “Merry Christmas Lea”",
   "h_enfant": "A mode for kids",
   "p_enfant": "Dinosaurs, pirates, unicorns, space: thirteen drawing themes, plus colouring pages, mazes, word searches, name labels and certificates. Kids can also design a page of their own. All of it works offline.",
   "alt_dragon": "Printable card with a dragon",
@@ -107,7 +107,7 @@
   "langue": "Language",
   "virgule": ".",
   "choisir": "Choose printer",
-  "note": "The app itself is in French for now."
+  "note": "In English, French, German, Spanish and Italian."
  },
  "de": {
   "titre": "AiPrint: mit dem Phomemo M02 Pro drucken, ohne Werbung",
@@ -117,7 +117,7 @@
   "chapeau": "AiPrint druckt Ihre Texte, Listen, Fotos und QR-Codes auf einem Phomemo M02 Pro, direkt vom Android-Handy oder -Tablet.",
   "telecharger": "AiPrint herunterladen",
   "detail": "Version {version}, {taille} MB, kostenlos. Ab Android 9.",
-  "ticket_alt": "Gedruckter Bon: ein französischer Titel „Samstagsmarkt“, drei Kästchen zum Abhaken, eine Dünenlandschaft und ein QR-Code",
+  "ticket_alt": "Gedruckter Bon: der Titel „Samstagsmarkt“, drei Kästchen zum Abhaken, eine Dünenlandschaft und ein QR-Code",
   "h_composer": "Gestalten, prüfen, drucken",
   "p_composer": "Der Bildschirm zeigt den Bon genau so, wie er gedruckt wird, und wie viel Papier er braucht.",
   "alt_texte": "Texteinstellungen: Größe, Schrift, Ausrichtung, Fett und schwarzer Hintergrund",
@@ -127,10 +127,10 @@
   "alt_ticket": "Fertiger Bon mit Liste, Bild und QR-Code, bereit zum Drucken",
   "f_ticket": "<b>QR-Codes und Barcodes</b> Kombinieren Sie alles auf einem Bon und wählen Sie die Anzahl der Exemplare.",
   "h_creer": "Eine leere Seite für eigene Ideen",
-  "p_creer": "Im Kreativmodus platzieren Sie Symbole und Texte, wo Sie möchten. Verschieben, vergrößern und drehen Sie sie mit den Fingern.",
-  "p_icones": "Zur Auswahl stehen 1.366 Symbole, 24 Zierschriften und mehrere Rahmen. Alles funktioniert ohne Internetverbindung.",
+  "p_creer": "Unter „Gestalten“ platzieren Sie Symbole und Texte, wo Sie möchten. Verschieben, vergrößern und drehen Sie sie mit den Fingern.",
+  "p_icones": "Zur Auswahl stehen 1.366 Symbole mit Suche nach Namen, 24 Zierschriften und mehrere Rahmen. Alles funktioniert ohne Internetverbindung.",
   "alt_icones": "Auswahl eines Symbols: Gesichter, Natur, Reisen oder Gegenstände",
-  "alt_page": "Seite mit Rahmen, Einhorn und einem französischen Weihnachtsgruß",
+  "alt_page": "Seite mit Rahmen, Einhorn und dem Text „Frohe Weihnachten“",
   "h_enfant": "Ein Modus für Kinder",
   "p_enfant": "Dinosaurier, Piraten, Einhörner, Weltraum: dreizehn Themen mit Bildern, dazu Ausmalbilder, Labyrinthe, Suchsel, Namensschilder und Urkunden. Kinder können auch eine eigene Seite gestalten. Alles funktioniert ohne Internetverbindung.",
   "alt_dragon": "Karte mit einem Drachen zum Ausdrucken",
@@ -161,8 +161,8 @@
   "nom": "Deutsch",
   "langue": "Sprache",
   "virgule": ",",
-  "choisir": "Drucker auswählen",
-  "note": "Die App selbst ist vorerst auf Französisch."
+  "choisir": "Drucker wählen",
+  "note": "Auf Deutsch, Englisch, Französisch, Spanisch und Italienisch."
  },
  "es": {
   "titre": "AiPrint: imprime en una Phomemo M02 Pro, sin publicidad",
@@ -172,7 +172,7 @@
   "chapeau": "AiPrint imprime tus textos, listas, fotos y códigos QR en una Phomemo M02 Pro, desde un móvil o una tableta Android.",
   "telecharger": "Descargar AiPrint",
   "detail": "Versión {version}, {taille} MB, gratis. Android 9 o posterior.",
-  "ticket_alt": "Tique impreso: el título «Mercado del sábado» en francés, tres casillas, un paisaje de dunas y un código QR",
+  "ticket_alt": "Tique impreso: el título «Mercado del sábado», tres casillas, un paisaje de dunas y un código QR",
   "h_composer": "Compón, comprueba, imprime",
   "p_composer": "La pantalla muestra el tique tal como saldrá y cuánto papel ocupará.",
   "alt_texte": "Ajustes de un texto: tamaño, fuente, alineación, negrita y fondo negro",
@@ -182,10 +182,10 @@
   "alt_ticket": "Tique completo con una lista, una imagen y un código QR, listo para imprimir",
   "f_ticket": "<b>Códigos QR y de barras</b> Combina todo en un mismo tique y elige el número de copias.",
   "h_creer": "Una página libre para crear",
-  "p_creer": "En el modo Creación, coloca iconos y textos donde quieras. Muévelos, amplíalos y gíralos con los dedos.",
-  "p_icones": "Tienes 1366 iconos, 24 fuentes decorativas y varios marcos. Todo funciona sin conexión.",
+  "p_creer": "En el modo Crear, coloca iconos y textos donde quieras. Muévelos, amplíalos y gíralos con los dedos.",
+  "p_icones": "Tienes 1366 iconos, con búsqueda por nombre, 24 fuentes decorativas y varios marcos. Todo funciona sin conexión.",
   "alt_icones": "Elección de un icono entre caras, naturaleza, viajes u objetos",
-  "alt_page": "Página con un marco, un unicornio y una felicitación de Navidad en francés",
+  "alt_page": "Página con un marco, un unicornio y el texto «Feliz Navidad Lea»",
   "h_enfant": "Un modo para niños",
   "p_enfant": "Dinosaurios, piratas, unicornios, espacio: trece temas de dibujos, además de dibujos para colorear, laberintos, sopas de letras, etiquetas con el nombre y diplomas. También pueden crear su propia página. Todo funciona sin conexión.",
   "alt_dragon": "Tarjeta para imprimir con un dragón",
@@ -217,7 +217,7 @@
   "langue": "Idioma",
   "virgule": ",",
   "choisir": "Elegir impresora",
-  "note": "Por ahora, la aplicación está en francés."
+  "note": "En español, inglés, francés, alemán e italiano."
  },
  "it": {
   "titre": "AiPrint: stampa con una Phomemo M02 Pro, senza pubblicità",
@@ -227,7 +227,7 @@
   "chapeau": "AiPrint stampa testi, elenchi, foto e codici QR con una Phomemo M02 Pro, da un telefono o tablet Android.",
   "telecharger": "Scarica AiPrint",
   "detail": "Versione {version}, {taille} MB, gratuita. Android 9 o successivo.",
-  "ticket_alt": "Scontrino stampato: il titolo «Mercato del sabato» in francese, tre caselle da spuntare, un paesaggio di dune e un codice QR",
+  "ticket_alt": "Scontrino stampato: il titolo «Mercato del sabato», tre caselle da spuntare, un paesaggio di dune e un codice QR",
   "h_composer": "Componi, controlla, stampa",
   "p_composer": "Lo schermo mostra lo scontrino proprio come uscirà e quanta carta userà.",
   "alt_texte": "Impostazioni di un testo: dimensione, carattere, allineamento, grassetto e sfondo nero",
@@ -237,10 +237,10 @@
   "alt_ticket": "Scontrino completo con un elenco, un’immagine e un codice QR, pronto per la stampa",
   "f_ticket": "<b>Codici QR e codici a barre</b> Combina tutto in un solo scontrino e scegli il numero di copie.",
   "h_creer": "Una pagina libera per creare",
-  "p_creer": "Nella modalità Creazione, metti icone e testi dove vuoi. Spostali, ingrandiscili e ruotali con le dita.",
-  "p_icones": "Hai a disposizione 1366 icone, 24 caratteri decorativi e varie cornici. Tutto funziona senza connessione.",
+  "p_creer": "Nella modalità Crea, metti icone e testi dove vuoi. Spostali, ingrandiscili e ruotali con le dita.",
+  "p_icones": "Hai a disposizione 1366 icone, da cercare per nome, 24 caratteri decorativi e varie cornici. Tutto funziona senza connessione.",
   "alt_icones": "Scelta di un’icona tra volti, natura, viaggi e oggetti",
-  "alt_page": "Pagina con una cornice, un unicorno e un augurio di Natale in francese",
+  "alt_page": "Pagina con una cornice, un unicorno e il testo «Buon Natale Lea»",
   "h_enfant": "Una modalità per i bambini",
   "p_enfant": "Dinosauri, pirati, unicorni, spazio: tredici temi di disegni, oltre a disegni da colorare, labirinti, crucipuzzle, etichette con il nome e diplomi. I bambini possono anche creare una pagina tutta loro. Tutto funziona senza connessione.",
   "alt_dragon": "Carta da stampare con un drago",
@@ -271,7 +271,7 @@
   "nom": "Italiano",
   "langue": "Lingua",
   "virgule": ",",
-  "choisir": "Scegli la stampante",
-  "note": "Per ora l’app è in francese."
+  "choisir": "Scegli stampante",
+  "note": "In italiano, inglese, francese, tedesco e spagnolo."
  }
 }
