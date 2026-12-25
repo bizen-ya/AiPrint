@@ -284,4 +284,6 @@
     <string name="notify_failed">Das Bild konnte nicht gezeichnet werden</string>
     <string name="notify_open">Zum Ansehen antippen</string>
     <string name="notify_retry">Antippen, um AiPrint zu öffnen</string>
+    <string name="to_list">In Checkliste umwandeln</string>
+    <string name="hide_checked">Erledigte Einträge ausblenden</string>
 </resources>

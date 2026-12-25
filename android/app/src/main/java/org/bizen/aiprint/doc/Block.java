@@ -10,6 +10,8 @@ public final class Block {
     public static final int LEFT = 0, CENTER = 1, RIGHT = 2;
     public static final int SANS = 0, SERIF = 1, MONO = 2, HAND = 3;
     public static final int QR = 0, BARCODE = 1;
+    /** Style d'une liste. */
+    public static final int HIDE_CHECKED = 1;
     public static final int SOLID = 0, DASHED = 1, DOTTED = 2, BLANK = 3;
 
     public final Type type;
@@ -29,7 +31,7 @@ public final class Block {
     public int rotation;
     /** Largeur en % du papier, pour les images et les codes. */
     public int widthPercent = 100;
-    /** Variante : genre de code, style de trait ou de vignette. */
+    /** Variante : genre de code, style de trait ou de vignette, liste sans ses lignes cochées. */
     public int style;
 
     public Block(Type type) {
@@ -63,9 +65,12 @@ public final class Block {
         return b;
     }
 
-    public Block copy() {
+    public Block copy() { return copy(type); }
+
+    /** Les mêmes réglages, sous un autre type. */
+    Block copy(Type as) {
         try {
-            return fromJson(toJson());
+            return fromJson(toJson().put("type", as.name()));
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }

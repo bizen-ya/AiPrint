@@ -284,4 +284,6 @@
     <string name="notify_failed">The picture could not be drawn</string>
     <string name="notify_open">Tap to see it</string>
     <string name="notify_retry">Tap to open AiPrint</string>
+    <string name="to_list">Turn into a checklist</string>
+    <string name="hide_checked">Hide checked items</string>
 </resources>

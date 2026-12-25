@@ -17,6 +17,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import org.bizen.aiprint.R;
 import org.bizen.aiprint.doc.Block;
+import org.bizen.aiprint.doc.SharedText;
 
 /** Panneau de réglage d'un élément. Chaque changement se voit aussitôt sur le ticket derrière. */
 final class BlockSheet {
@@ -27,6 +28,8 @@ final class BlockSheet {
         void onDelete(Block b);
         /** Redemander une vignette avec la même description. */
         void onDrawAgain(Block b);
+        /** Changer un texte en liste à cocher. */
+        void onToList(Block b);
         void onSheetShown(int height);
         void onSheetClosed(Block b);
     }
@@ -130,11 +133,24 @@ final class BlockSheet {
                             @Override public void set(int v) { b.align = v; changed(); }
                         }), ui.full(10));
                 toggles(true);
+                TextView list = ui.button(R.string.to_list, false);
+                list.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        if (b.text.trim().isEmpty()) return;
+                        dismiss();
+                        host.onToList(b);
+                    }
+                });
+                body.addView(list, ui.full(6));
                 break;
             case LIST:
                 input(R.string.hint_list, true);
                 fontAndSize();
                 toggles(false);
+                if (b.text.contains(SharedText.CHECKED))
+                    body.addView(ui.toggle(R.string.hide_checked, b.style == Block.HIDE_CHECKED, new Ui.OnValue() {
+                        @Override public void set(int v) { b.style = v == 1 ? Block.HIDE_CHECKED : 0; changed(); }
+                    }), ui.full(10));
                 break;
             case IMAGE: image(); break;
             case CODE: code(); break;

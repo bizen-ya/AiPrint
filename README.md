@@ -11,6 +11,8 @@ Une application Android sans publicité pour la mini-imprimante thermique Phomem
 
 L'application parle français, anglais, allemand, espagnol et italien.
 
+Une liste partagée depuis une autre application, Google Keep par exemple, devient une liste à cocher sur le ticket.
+
 ## Le mode enfant
 
 Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
