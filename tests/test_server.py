@@ -91,6 +91,12 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(send(b"GIF89a").status_code, 422)
         self.assertEqual(send(photo + b"x" * config.MAX_PHOTO).status_code, 413)
 
+    def test_every_character(self):
+        for style in prompts.CHARACTERS:
+            for seed in range(len(prompts.ANIMALS)):
+                self.assertNotIn("{", prompts.character(style, seed))
+        self.assertIn("cartoon cat", prompts.character("animal", 1))
+
     def test_cpu_replaces_a_broken_gpu(self):
         self.wait(self.ask("gpu-en-panne").json()["id"], "done")
 
