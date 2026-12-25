@@ -6,11 +6,6 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PixelFormat;
-import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -244,24 +239,6 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
 
     // ---- Tuiles
 
-    /** Icône dessinée à partir de la police embarquée. */
-    private static final class IconDrawable extends Drawable {
-        private final Typeface font;
-        private final String icon;
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-
-        IconDrawable(Typeface font, String icon) {
-            this.font = font;
-            this.icon = icon;
-            paint.setColor(INK);
-        }
-
-        @Override public void draw(Canvas c) { c.drawPath(KidsArt.iconPath(font, icon, new RectF(getBounds())), paint); }
-        @Override public void setAlpha(int a) { paint.setAlpha(a); }
-        @Override public void setColorFilter(ColorFilter f) { paint.setColorFilter(f); }
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
-    }
-
     private Drawable pastel(int color, boolean chosen) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(color);
@@ -278,7 +255,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
         t.setAccessibilityDelegate(new Ui.ButtonRole());
         t.setOnClickListener(onClick);
         ImageView i = new ImageView(this);
-        i.setImageDrawable(new IconDrawable(KidsArt.iconFont(this), icon));
+        i.setImageDrawable(new IconDrawable(KidsArt.iconFont(this), icon, INK));
         i.setScaleType(ImageView.ScaleType.FIT_XY);
         t.addView(i, new LinearLayout.LayoutParams(ui.dp(iconDp), ui.dp(iconDp)));
         TextView l = ui.label(name, 15, R.color.ink);
@@ -364,6 +341,12 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
                 });
 
                 List<View> tiles = new ArrayList<>();
+                tiles.add(tile(Catalog.WORKSHOP, getString(R.string.kids_workshop), pastel(6), 60, new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        startActivity(new Intent(KidsActivity.this, CreationActivity.class)
+                                .putExtra(CreationActivity.FROM_KIDS, true));
+                    }
+                }));
                 if (gallery.count() > 0) add(tiles, Catalog.GALLERY, gallery());
                 for (Catalog.Theme t : Catalog.THEMES) add(tiles, t.icon, drawings(t));
                 add(tiles, Catalog.MANDALA, mandalas());
@@ -785,7 +768,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
                 chosen.removeAllViews();
                 for (Catalog.Word w : all) {
                     ImageView i = new ImageView(KidsActivity.this);
-                    i.setImageDrawable(new IconDrawable(KidsArt.iconFont(KidsActivity.this), w.icon));
+                    i.setImageDrawable(new IconDrawable(KidsArt.iconFont(KidsActivity.this), w.icon, INK));
                     i.setBackground(pastel(KidsActivity.pastel(kindOf(w)), false));
                     i.setPadding(ui.dp(7), ui.dp(7), ui.dp(7), ui.dp(7));
                     LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48));

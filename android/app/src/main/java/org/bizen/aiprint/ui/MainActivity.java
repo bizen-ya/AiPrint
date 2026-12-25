@@ -220,15 +220,24 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
         newTicket.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { newTicket(); }
         });
-        bar.addView(newTicket, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
+        bar.addView(newTicket, new LinearLayout.LayoutParams(0, ui.dp(48), 1.3f));
+        View create = barButton(R.string.creation_title, R.drawable.ic_edit);
+        create.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (!printing.isBusy()) startActivity(new Intent(MainActivity.this, CreationActivity.class));
+            }
+        });
+        LinearLayout.LayoutParams middle = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+        middle.leftMargin = ui.dp(8);
+        bar.addView(create, middle);
         View kids = barButton(R.string.kids_title, R.drawable.ic_smile);
         kids.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (!printing.isBusy()) startActivity(new Intent(MainActivity.this, KidsActivity.class));
             }
         });
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
-        p.leftMargin = ui.dp(10);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ui.dp(48), 1.15f);
+        p.leftMargin = ui.dp(8);
         bar.addView(kids, p);
         return bar;
     }
@@ -236,7 +245,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
     private View barButton(int text, int icon) {
         LinearLayout b = ui.row();
         b.setGravity(Gravity.CENTER);
-        b.setPadding(ui.dp(10), 0, ui.dp(10), 0);
+        b.setPadding(ui.dp(4), 0, ui.dp(4), 0);
         b.setBackground(ui.touchable(R.color.field, 12));
         b.setAccessibilityDelegate(new Ui.ButtonRole());
         ImageView i = new ImageView(this);
@@ -245,10 +254,10 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
         b.addView(i, new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)));
         TextView t = ui.label(getString(text), 15, R.color.accent);
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        t.setPadding(ui.dp(6), 0, 0, 0);
+        t.setPadding(ui.dp(5), 0, 0, 0);
         t.setMaxLines(1);
         t.setGravity(Gravity.CENTER_VERTICAL);
-        t.setAutoSizeTextTypeUniformWithConfiguration(9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        t.setAutoSizeTextTypeUniformWithConfiguration(7, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         b.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(28)));
         return b;
     }

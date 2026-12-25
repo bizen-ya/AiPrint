@@ -213,4 +213,36 @@
     <string name="kids_busy">Attends la fin du dessin en cours.</string>
     <string name="kids_no_server">Le dessinateur n\'est pas branché. Voici une image faite avec tes mots.</string>
     <string name="kids_failed">Le dessinateur ne répond pas. Essaie encore, ou demande à un grand.</string>
+    <string name="kids_workshop">Mon atelier</string>
+
+    <string name="creation_title">Création</string>
+    <string name="creation_new">Nouvelle</string>
+    <string name="creation_undo">Annuler la dernière action</string>
+    <string name="creation_cleared">Page vidée. La flèche en haut la rétablit.</string>
+    <string name="creation_icons">Icônes</string>
+    <string name="creation_text">Texte</string>
+    <string name="creation_frame">Cadre</string>
+    <string name="creation_shorter">Papier plus court</string>
+    <string name="creation_longer">Papier plus long</string>
+    <string name="creation_hint_empty">Ajoutez une icône ou un texte</string>
+    <string name="creation_hint">Glissez pour déplacer. Pincez ou tirez le rond bleu pour agrandir et tourner.</string>
+    <string name="creation_empty">La page est vide</string>
+    <string name="creation_fonts">Police</string>
+    <string name="creation_sample">Joyeux anniversaire</string>
+    <string name="tool_edit">Modifier</string>
+    <string name="tool_smaller">Plus petit</string>
+    <string name="tool_bigger">Plus grand</string>
+    <string name="tool_style">Plein, contour ou fond noir</string>
+    <string name="tool_mirror">Miroir</string>
+    <string name="tool_front">Devant ou derrière</string>
+    <string name="icons_search">Chercher : chat, cœur, fusée…</string>
+    <string name="icons_none">Aucune icône trouvée</string>
+    <string name="icons_faces">Visages</string>
+    <string name="icons_people">Personnages</string>
+    <string name="icons_nature">Nature</string>
+    <string name="icons_food">Miam</string>
+    <string name="icons_travel">Voyages</string>
+    <string name="icons_play">Jeux et fêtes</string>
+    <string name="icons_things">Objets</string>
+    <string name="icons_signs">Symboles</string>
 </resources>

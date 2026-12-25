@@ -22,6 +22,7 @@ run() { java ${VIGNETTE:+-Dvignette=$VIGNETTE} -Drobolectric.offline=true -Drobo
 run ProtocolTest & P=$!
 run ScreenTest & S=$!
 run KidsTest & K=$!
-R=0; wait $P || R=1; wait $S || R=1; wait $K || R=1
+run CreationTest & C=$!
+R=0; wait $P || R=1; wait $S || R=1; wait $K || R=1; wait $C || R=1
 grep -hE '^OK|^Tests run|^[0-9]+\)' $D/*.txt
 exit $R

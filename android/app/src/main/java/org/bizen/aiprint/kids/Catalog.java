@@ -161,7 +161,7 @@ public final class Catalog {
     };
 
     /** Icônes des écrans et des modèles générés. */
-    public static final String WORDS = "✨", GALLERY = "🖼", MANDALA = "🌼", MAZE = "🧀", GAMES = "🎲", NAME = "🏷",
+    public static final String WORKSHOP = "🎨", GALLERY = "🖼", MANDALA = "🌼", MAZE = "🧀", GAMES = "🎲", NAME = "🏷",
             DIPLOMA = "🏆", BOOKMARK = "📖", DOOR = "🚪", NOTEBOOK = "📒", SEARCH = "🔍", MEMORY = "🧠", STAR = "🌟";
 
     /** Phrase lue par l'enfant : « Un dragon et un chat en pirate, sur la lune, avec un gâteau ». */
