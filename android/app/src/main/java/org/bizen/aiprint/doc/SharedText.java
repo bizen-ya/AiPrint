@@ -44,6 +44,8 @@ public final class SharedText {
         }
         Block l = new Block(Block.Type.LIST);
         l.text = String.join("\n", items);
+        // Ce qui est déjà coché ne s'imprime pas ; un bouton de la liste permet de le réafficher.
+        if (l.text.contains(CHECKED)) l.style = Block.HIDE_CHECKED;
         out.add(l);
         return out;
     }

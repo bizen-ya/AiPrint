@@ -286,4 +286,5 @@
     <string name="notify_retry">Toca para abrir AiPrint</string>
     <string name="to_list">Convertir en lista de tareas</string>
     <string name="hide_checked">Ocultar lo marcado</string>
+    <string name="render_all_checked">Todo está marcado: toca para mostrarlo</string>
 </resources>

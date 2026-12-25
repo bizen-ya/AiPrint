@@ -286,4 +286,5 @@
     <string name="notify_retry">Tap to open AiPrint</string>
     <string name="to_list">Turn into a checklist</string>
     <string name="hide_checked">Hide checked items</string>
+    <string name="render_all_checked">Everything is checked: tap to show it</string>
 </resources>

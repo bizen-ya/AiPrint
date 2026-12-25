@@ -286,4 +286,5 @@
     <string name="notify_retry">Antippen, um AiPrint zu öffnen</string>
     <string name="to_list">In Checkliste umwandeln</string>
     <string name="hide_checked">Erledigte Einträge ausblenden</string>
+    <string name="render_all_checked">Alles ist abgehakt: zum Anzeigen tippen</string>
 </resources>

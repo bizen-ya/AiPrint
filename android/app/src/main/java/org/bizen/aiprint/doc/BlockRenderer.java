@@ -127,7 +127,7 @@ public final class BlockRenderer {
             layouts[i] = layout(s, p, width - indent - margin, Block.LEFT);
             h += layouts[i].getHeight() + space;
         }
-        if (h == margin) throw new RenderException(R.string.render_empty_list);
+        if (h == margin) throw new RenderException(b.text.contains(SharedText.CHECKED) ? R.string.render_all_checked : R.string.render_empty_list);
         Bitmap bmp = blank(width, h, Color.WHITE);
         Canvas c = new Canvas(bmp);
         Paint frame = new Paint(Paint.ANTI_ALIAS_FLAG);
