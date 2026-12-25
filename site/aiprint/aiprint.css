@@ -1,5 +1,5 @@
-:root{color-scheme:light dark;--fond:#dde3e8;--feuille:#fff;--encre:#17212b;--doux:#4c5a66;--bleu:#0f5c8c;--sur-bleu:#fff;--trait:#b9c4cd;--ciel:#7cc4f0;--nuit:#0a3b5c;--ombre:#0a3b5c33}
-@media(prefers-color-scheme:dark){:root{--fond:#10202c;--feuille:#1a2e3c;--encre:#edf3f7;--doux:#a9bac6;--bleu:#7cc4f0;--sur-bleu:#0a2a40;--trait:#38505f;--ombre:#0006}}
+:root{color-scheme:light dark;--fond:#f7f5f2;--feuille:#fff;--encre:#38302b;--doux:#71665e;--accent:#b84a24;--peche:#ffb596;--brun:#47210f;--trait:#e0d8d0;--ombre:#47210f26}
+@media(prefers-color-scheme:dark){:root{--fond:#1c1714;--feuille:#2a231f;--encre:#f5eee8;--doux:#bfb1a7;--accent:#ffb596;--trait:#4a3e37;--ombre:#0006}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
 header,main,footer{max-width:1120px;margin:auto;padding-inline:max(24px,env(safe-area-inset-left))}
@@ -10,7 +10,7 @@ h2{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.02em}
 h3{font-size:19px;font-weight:650}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--bleu);outline-offset:4px;border-radius:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:8px}
 .chapeau{max-width:34em;margin-top:16px;font-size:19px;color:var(--doux)}
 .detail{font-size:15px;color:var(--doux)}
 
@@ -25,20 +25,20 @@ header a{display:flex;align-items:center;gap:10px;min-height:44px}
 .langues ul{position:absolute;right:0;z-index:3;min-width:100%;margin:6px 0 0;padding:6px;list-style:none;border-radius:14px;background:var(--feuille);box-shadow:0 12px 30px var(--ombre)}
 header .langues li a{padding-inline:14px;border-radius:9px;text-decoration:none}
 header .langues li a:hover{background:var(--fond)}
-.langues [aria-current]{color:var(--bleu);font-weight:650}
+.langues [aria-current]{color:var(--accent);font-weight:650}
 .marque{font-size:20px;font-weight:700;text-decoration:none}
 
 .debut{display:grid;grid-template-columns:7fr 5fr;gap:64px}
 .propos{padding-block:clamp(40px,11vh,120px) 40px}
-.bouton{display:inline-flex;align-items:center;min-height:56px;margin-top:32px;padding:8px 30px;border-radius:14px;background:var(--bleu);color:var(--sur-bleu);font-size:18px;font-weight:650;text-decoration:none}
+.bouton{display:inline-flex;align-items:center;min-height:56px;margin-top:32px;padding:8px 30px;border-radius:14px;background:var(--peche);color:var(--brun);font-size:18px;font-weight:650;text-decoration:none}
 .bouton:hover{text-decoration:underline}
 .propos .detail{margin-top:14px}
 
 /* L'imprimante de l'icône ; le ticket est l'image exacte envoyée à la vraie */
 .imprimante{justify-self:center;width:368px;max-width:100%;padding-top:24px}
-.boitier{position:relative;z-index:1;height:128px;border-radius:30px;background:var(--ciel);box-shadow:0 12px 24px var(--ombre)}
-.boitier::before{content:"";position:absolute;top:30px;right:34px;width:16px;height:16px;border-radius:50%;background:var(--nuit)}
-.boitier::after{content:"";position:absolute;left:50%;bottom:20px;width:316px;margin-left:-158px;height:16px;border-radius:4px;background:var(--nuit)}
+.boitier{position:relative;z-index:1;height:128px;border-radius:30px;background:#b84a24;box-shadow:0 12px 24px var(--ombre)}
+.boitier::before{content:"";position:absolute;top:30px;right:34px;width:16px;height:16px;border-radius:50%;background:var(--brun)}
+.boitier::after{content:"";position:absolute;left:50%;bottom:20px;width:316px;margin-left:-158px;height:16px;border-radius:4px;background:var(--brun)}
 .sortie{position:relative;z-index:2;width:300px;margin:-28px auto 0;padding-bottom:30px;overflow:hidden}
 .ticket{width:100%;padding:22px 6px 30px;background:#fff;box-shadow:0 8px 18px var(--ombre);animation:sortir 3.2s linear both}
 @keyframes sortir{from{transform:translateY(-100%)}}
@@ -54,11 +54,11 @@ figcaption b{display:block;color:var(--encre);font-size:19px;font-weight:650}
 .fresque{margin-top:24px}
 .fresque img{padding:12px 0;background:#fff;box-shadow:0 8px 18px var(--ombre)}
 
-.prive{padding:clamp(28px,5vw,56px);border-radius:28px;background:#0f5c8c;color:#fff}
+.prive{padding:clamp(28px,5vw,56px);border-radius:28px;background:var(--peche);color:var(--brun)}
 .prive p{max-width:36em;margin-top:14px;font-size:19px}
 .prive h3{margin-top:32px}
 .prive h3+p{margin-top:8px;font-size:17px}
-.prive :focus-visible{outline-color:#fff}
+.prive :focus-visible{outline-color:var(--brun)}
 
 /* Vraies sorties du mode enfant */
 .bandes{display:grid;grid-template-columns:repeat(5,1fr);align-items:start;gap:24px;margin-block:36px 24px}
@@ -70,12 +70,12 @@ figcaption b{display:block;color:var(--encre);font-size:19px;font-weight:650}
 .paire{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .paire img{border-radius:18px;box-shadow:0 10px 26px var(--ombre)}
 ol{display:grid;gap:14px;margin-block:24px 20px;padding-left:1.4em}
-li::marker{color:var(--bleu);font-weight:700}
+li::marker{color:var(--accent);font-weight:700}
 dl{margin-block:16px 32px}
 dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding-block:12px;border-bottom:1px solid var(--trait)}
 dt{font-weight:650}
 dd{color:var(--doux)}
-.oui{color:var(--bleu);font-weight:650}
+.oui{color:var(--accent);font-weight:650}
 h3+p{margin-top:8px}
 
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:88px;padding-block:24px 40px;color:var(--doux);font-size:15px}

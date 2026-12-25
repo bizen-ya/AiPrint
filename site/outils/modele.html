@@ -16,8 +16,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#dde3e8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10202c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)">
 {{alternatives}}
 <link rel="icon" href="/icones/aiprint.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/aiprint/aiprint.css">
@@ -77,8 +77,16 @@
 </section>
 
 <section class="enfant">
-  <h2>{{h_enfant}}</h2>
-  <p class="chapeau">{{p_enfant}}</p>
+  <div class="deux creation">
+    <div>
+      <h2>{{h_enfant}}</h2>
+      <p class="chapeau">{{p_enfant}}</p>
+    </div>
+    <div class="paire">
+      <img src="/aiprint/{{code}}/enfant-accueil.webp" {{taille:enfant-accueil.webp}} loading="lazy" alt="{{alt_accueil}}">
+      <img src="/aiprint/{{code}}/enfant-themes.webp" {{taille:enfant-themes.webp}} loading="lazy" alt="{{alt_themes}}">
+    </div>
+  </div>
   <div class="bandes">
     <img src="/aiprint/{{code}}/enfant-dragon.png" {{taille:enfant-dragon.png}} loading="lazy" alt="{{alt_dragon}}">
     <img src="/aiprint/{{code}}/enfant-labyrinthe.png" {{taille:enfant-labyrinthe.png}} loading="lazy" alt="{{alt_laby}}">

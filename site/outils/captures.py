@@ -15,7 +15,8 @@ for code, dossier in zip(("fr", "en", "de", "es", "it"), sys.argv[1:], strict=Tr
     source, cible = pathlib.Path(dossier), SORTIE / code
     cible.mkdir(exist_ok=True)
     for nom, image, largeur in (("2-texte", "ecran-texte", 640), ("3-image", "ecran-image", 640), ("5-ticket", "ecran-ticket", 640),
-                                ("c-tablette-1", "creation-icones", 700), ("c-tablette-3", "creation-page", 700)):
+                                ("c-tablette-1", "creation-icones", 700), ("c-tablette-3", "creation-page", 700),
+                                ("e-tablette-1", "enfant-accueil", 700), ("e-tablette-9", "enfant-themes", 700)):
         i = Image.open(source / f"{nom}.png").convert("RGB")
         i = i.resize((largeur, round(i.height * largeur / i.width)), Image.LANCZOS)
         i.save(cible / f"{image}.webp", quality=82, method=6)

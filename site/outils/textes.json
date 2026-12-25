@@ -55,7 +55,9 @@
   "note": "En français, anglais, allemand, espagnol et italien.",
   "h_fresque": "Ma fresque, une longue frise à colorier",
   "p_fresque": "L'enfant choisit un ou deux mots, et l'application invente un décor à colorier et à compléter. Il y a 18 mondes à mélanger, trois longueurs, et chaque fresque est nouvelle. En option, votre serveur peut aussi en dessiner une, en 4 minutes environ.",
-  "alt_fresque": "Longue frise avec des robots, un dragon, une fusée et des cadres vides à compléter"
+  "alt_fresque": "Longue frise avec des robots, un dragon, une fusée et des cadres vides à compléter",
+  "alt_accueil": "Accueil du mode enfant : Invente ton dessin, Ma fresque, Mon atelier et Surprise",
+  "alt_themes": "Thèmes de dessins : animaux, dinosaures, espace, licornes, pirates"
  },
  "en": {
   "titre": "AiPrint: print to a Phomemo M02 Pro, without ads",
@@ -113,7 +115,9 @@
   "note": "In English, French, German, Spanish and Italian.",
   "h_fresque": "My giant drawing, a long picture to colour in",
   "p_fresque": "The child picks one or two words, and the app makes up a scene to colour in and complete. There are 18 worlds to mix, three lengths, and every picture is new. Optionally, your server can draw one too, in about 4 minutes.",
-  "alt_fresque": "Long picture with robots, a dragon, a rocket and empty frames to fill in"
+  "alt_fresque": "Long picture with robots, a dragon, a rocket and empty frames to fill in",
+  "alt_accueil": "Kids mode home screen with drawing, giant picture, workshop and surprise tiles",
+  "alt_themes": "Drawing themes: animals, dinosaurs, space, unicorns, pirates"
  },
  "de": {
   "titre": "AiPrint: mit dem Phomemo M02 Pro drucken, ohne Werbung",
@@ -171,7 +175,9 @@
   "note": "Auf Deutsch, Englisch, Französisch, Spanisch und Italienisch.",
   "h_fresque": "Mein Riesenbild: ein langes Bild zum Ausmalen",
   "p_fresque": "Das Kind wählt ein oder zwei Wörter, und die App erfindet eine Szene zum Ausmalen und Fertigmalen. Es gibt 18 Welten zum Kombinieren und drei Längen, und jedes Bild ist neu. Auf Wunsch kann auch Ihr Server eines zeichnen, in etwa 4 Minuten.",
-  "alt_fresque": "Langes Bild mit Robotern, einem Drachen, einer Rakete und leeren Rahmen zum Fertigmalen"
+  "alt_fresque": "Langes Bild mit Robotern, einem Drachen, einer Rakete und leeren Rahmen zum Fertigmalen",
+  "alt_accueil": "Startseite des Kindermodus mit großen Kacheln zum Malen und Basteln",
+  "alt_themes": "Themen zum Malen: Tiere, Dinosaurier, Weltraum, Einhörner, Piraten"
  },
  "es": {
   "titre": "AiPrint: imprime en una Phomemo M02 Pro, sin publicidad",
@@ -229,7 +235,9 @@
   "note": "En español, inglés, francés, alemán e italiano.",
   "h_fresque": "Mi dibujo gigante: una tira larga para colorear",
   "p_fresque": "El niño elige una o dos palabras y la aplicación inventa una escena para colorear y completar. Hay 18 mundos para mezclar, tres longitudes, y cada dibujo es nuevo. De forma opcional, tu servidor también puede dibujar uno, en unos 4 minutos.",
-  "alt_fresque": "Tira larga con robots, un dragón, un cohete y recuadros vacíos para completar"
+  "alt_fresque": "Tira larga con robots, un dragón, un cohete y recuadros vacíos para completar",
+  "alt_accueil": "Inicio del modo infantil, con grandes botones para dibujar y crear",
+  "alt_themes": "Temas de dibujos: animales, dinosaurios, espacio, unicornios, piratas"
  },
  "it": {
   "titre": "AiPrint: stampa con una Phomemo M02 Pro, senza pubblicità",
@@ -287,6 +295,8 @@
   "note": "In italiano, inglese, francese, tedesco e spagnolo.",
   "h_fresque": "Il mio disegno gigante: una lunga striscia da colorare",
   "p_fresque": "Il bambino sceglie una o due parole e l’app inventa una scena da colorare e completare. Ci sono 18 mondi da mescolare e tre lunghezze, e ogni disegno è nuovo. In opzione, anche il tuo server può disegnarne uno, in circa 4 minuti.",
-  "alt_fresque": "Lunga striscia con robot, un drago, un razzo e riquadri vuoti da completare"
+  "alt_fresque": "Lunga striscia con robot, un drago, un razzo e riquadri vuoti da completare",
+  "alt_accueil": "Schermata iniziale della modalità bambini, con grandi riquadri per disegnare e creare",
+  "alt_themes": "Temi dei disegni: animali, dinosauri, spazio, unicorni, pirati"
  }
 }
