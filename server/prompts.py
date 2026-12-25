@@ -37,7 +37,8 @@ FRESCO_AGES = {
 }
 SCENE_AGES = {
     3: "For a three year old child: extremely simple big round shapes, very thick outlines, no background, very few details. ",
-    9: "For a ten year old child: a detailed lively scene with a full background, decorative patterns and many amusing details to color. ",
+    9: "For a ten year old child: a detailed lively scene, with one continuous background landscape behind the characters, "
+       "patterns on their clothes and objects, and many amusing details to color, none of them tiny. ",
 }
 
 STYLES = {
