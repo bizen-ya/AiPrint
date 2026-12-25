@@ -25,8 +25,8 @@ import org.bizen.aiprint.ia.DrawingClient.DrawingException;
  */
 final class Vignettes {
     interface Host {
-        /** text est null quand il n'y a plus de vignette en cours. */
-        void onVignetteProgress(String text);
+        /** text est null quand il n'y a plus de vignette en cours ; minutes vaut -1 tant qu'on l'ignore. */
+        void onVignetteProgress(String text, int minutes);
         void onVignetteReady(byte[] png, String description, int style);
         void onVignetteError(int messageRes);
     }
@@ -40,9 +40,12 @@ final class Vignettes {
     private final SharedPreferences prefs;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService network = Executors.newSingleThreadExecutor();
+    /** Distingue la demande de cet écran de celle des autres. */
+    private final String slot;
     private boolean visible;
 
-    Vignettes(Activity activity, Host host) {
+    Vignettes(Activity activity, Host host, String slot) {
+        this.slot = slot;
         this.activity = activity;
         this.host = host;
         ui = new Ui(activity);
@@ -53,12 +56,15 @@ final class Vignettes {
         return new DrawingClient(prefs.getString("address", ""), prefs.getString("code", ""));
     }
 
-    private String pending() { return prefs.getString("pending", null); }
+    /** Vrai si un adulte a réglé l'adresse du serveur. */
+    boolean isReady() { return prefs.getString("code", null) != null; }
+
+    private String pending() { return prefs.getString(slot + "pending", null); }
 
     void resume() {
         visible = true;
         if (pending() != null) {
-            host.onVignetteProgress(activity.getString(R.string.ia_wait));
+            host.onVignetteProgress(activity.getString(R.string.ia_wait), 0);
             poll();
         }
     }
@@ -76,7 +82,7 @@ final class Vignettes {
             host.onVignetteError(R.string.ia_one_at_a_time);
             return;
         }
-        if (prefs.getString("code", null) == null) {
+        if (!isReady()) {
             configure(description, style);
             return;
         }
@@ -180,15 +186,17 @@ final class Vignettes {
         d.show();
     }
 
-    private void create(final String description, final int style) {
-        host.onVignetteProgress(activity.getString(R.string.ia_sending));
+    boolean isDrawing() { return pending() != null; }
+
+    void create(final String description, final int style) {
+        host.onVignetteProgress(activity.getString(R.string.ia_sending), -1);
         final DrawingClient client = client();
         network.execute(new Runnable() {
             @Override public void run() {
                 try {
                     DrawingClient.State s = client.create(description, DrawingClient.STYLES[style]);
-                    prefs.edit().putString("pending", s.id).putString("description", description)
-                            .putInt("style", style).apply();
+                    prefs.edit().putString(slot + "pending", s.id).putString(slot + "description", description)
+                            .putInt(slot + "style", style).apply();
                     progress(s);
                     schedule();
                 } catch (DrawingException e) {
@@ -242,33 +250,33 @@ final class Vignettes {
     }
 
     private void receive(final byte[] png) {
-        final String description = prefs.getString("description", "");
-        final int style = prefs.getInt("style", 0);
-        prefs.edit().remove("pending").commit();
+        final String description = prefs.getString(slot + "description", "");
+        final int style = prefs.getInt(slot + "style", 0);
+        prefs.edit().remove(slot + "pending").commit();
         main.post(new Runnable() {
             @Override public void run() {
                 if (activity.isDestroyed()) return;
-                host.onVignetteProgress(null);
+                host.onVignetteProgress(null, 0);
                 host.onVignetteReady(png, description, style);
             }
         });
     }
 
     private void progress(DrawingClient.State s) {
-        int minutes = (s.remainingSeconds + 59) / 60;
+        final int minutes = s.remainingSeconds < 60 ? 0 : (s.remainingSeconds + 59) / 60;
         final String text = s.remainingSeconds < 60 ? activity.getString(R.string.ia_soon)
                 : activity.getString(R.string.ia_minutes, minutes);
         main.post(new Runnable() {
-            @Override public void run() { if (!activity.isDestroyed() && pending() != null) host.onVignetteProgress(text); }
+            @Override public void run() { if (!activity.isDestroyed() && pending() != null) host.onVignetteProgress(text, minutes); }
         });
     }
 
     private void fail(final int message) {
-        prefs.edit().remove("pending").apply();
+        prefs.edit().remove(slot + "pending").apply();
         main.post(new Runnable() {
             @Override public void run() {
                 if (activity.isDestroyed()) return;
-                host.onVignetteProgress(null);
+                host.onVignetteProgress(null, 0);
                 host.onVignetteError(message);
             }
         });
@@ -276,8 +284,8 @@ final class Vignettes {
 
     void cancel() {
         final String id = pending();
-        prefs.edit().remove("pending").apply();
-        host.onVignetteProgress(null);
+        prefs.edit().remove(slot + "pending").apply();
+        host.onVignetteProgress(null, 0);
         if (id == null) return;
         final DrawingClient client = client();
         network.execute(new Runnable() {

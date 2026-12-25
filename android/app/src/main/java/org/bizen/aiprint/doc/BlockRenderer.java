@@ -251,7 +251,7 @@ public final class BlockRenderer {
     }
 
     /** Texte net au seuil ; seuls les émojis, en couleur, reçoivent une trame. */
-    private static MonoImage inkFromText(Bitmap bmp) {
+    public static MonoImage inkFromText(Bitmap bmp) {
         int w = bmp.getWidth(), h = bmp.getHeight();
         int[] px = new int[w * h];
         bmp.getPixels(px, 0, w, 0, 0, w, h);
@@ -267,7 +267,7 @@ public final class BlockRenderer {
         return out;
     }
 
-    static int[] toGray(Bitmap b) {
+    public static int[] toGray(Bitmap b) {
         int[] px = new int[b.getWidth() * b.getHeight()];
         b.getPixels(px, 0, b.getWidth(), 0, 0, b.getWidth(), b.getHeight());
         for (int i = 0; i < px.length; i++) px[i] = luminance(px[i]);

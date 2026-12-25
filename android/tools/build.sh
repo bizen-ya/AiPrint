@@ -4,8 +4,8 @@
 # Variables : KEYSTORE et KEYSTORE_PASS_FILE (clé de signature et fichier de son mot de passe).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION_CODE=3
-VERSION_NAME=0.3
+VERSION_CODE=4
+VERSION_NAME=0.4
 SDK=14-robolectric-10818077   # les classes et ressources d'Android 14, publiées par Robolectric
 JAR=${ANDROID_JAR:-$HOME/.m2/repository/org/robolectric/android-all/$SDK/android-all-$SDK.jar}
 [ -f "$JAR" ] || mvn -q -B dependency:get -Dtransitive=false -Dartifact=org.robolectric:android-all:$SDK
@@ -15,7 +15,7 @@ aapt2 compile --dir app/src/main/res -o $O/res.zip
 sed 's#<manifest #<manifest package="org.bizen.aiprint" #' app/src/main/AndroidManifest.xml > $O/AndroidManifest.xml
 aapt2 link -I "$JAR" --manifest $O/AndroidManifest.xml --java $O/gen --auto-add-overlay \
   --min-sdk-version 28 --target-sdk-version 34 --version-code $VERSION_CODE --version-name $VERSION_NAME \
-  -o $O/base.apk $O/res.zip
+  -A app/src/main/assets -o $O/base.apk $O/res.zip
 # Pas de lambdas : dalvik-exchange ne sait pas les convertir.
 javac -nowarn -Xlint:-options -encoding UTF-8 --release 8 -cp "$JAR:app/libs/zxing-core-3.5.3.jar" \
   -d $O/classes $(find app/src/main/java $O/gen -name '*.java')

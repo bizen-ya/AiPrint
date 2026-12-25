@@ -9,6 +9,16 @@ Une application Android sans publicité pour la mini-imprimante thermique Phomem
 | `deploy/` | Installation du service avec Podman et httpd |
 | `tests/` | Tests du service |
 
+## Le mode enfant
+
+Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
+
+- des dessins par thème, des rosaces à colorier, des labyrinthes, des jeux, des étiquettes, des diplômes et des marque-pages, tous disponibles sans connexion
+- des mots illustrés à combiner, que le service dessine. Aucun texte libre ne part au serveur
+- une multiplication à résoudre pour en sortir
+
+Thèmes et mots se trouvent dans [`Catalog.java`](android/app/src/main/java/org/bizen/aiprint/kids/Catalog.java). Après avoir ajouté une icône, relancez `android/tools/police.py`.
+
 ## Le service de vignettes
 
 L'application envoie une description, le serveur dessine une image de 512 × 512 px en noir et blanc, l'application l'ajoute au ticket. Tout se passe sur le serveur : aucun service en ligne, aucune clé payante.
@@ -39,7 +49,7 @@ Pour lire le code à saisir dans l'application :
 podman secret inspect --showsecret --format '{{.SecretData}}' aiprint-code
 ```
 
-Le service n'écoute que sur `127.0.0.1:8091` et ne fait pas de HTTPS. [`deploy/httpd-aiprint.conf`](deploy/httpd-aiprint.conf) le publie sous `https://votre-domaine/aiprint/` avec Apache httpd. Dans l'application : menu ⋮, « Serveur des vignettes », adresse `votre-domaine/aiprint`.
+Le service n'écoute que sur `127.0.0.1:8091` et ne fait pas de HTTPS. [`deploy/httpd-aiprint.conf`](deploy/httpd-aiprint.conf) le publie sous `https://votre-domaine/aiprint/api/` avec Apache httpd. Dans l'application : menu ⋮, « Serveur des vignettes », adresse `votre-domaine/aiprint`.
 
 ### Réglages
 
@@ -62,4 +72,4 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt httpx
 
 ## Crédits
 
-[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0).
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0), [Noto Emoji](https://github.com/googlefonts/noto-emoji) (licence SIL OFL 1.1).

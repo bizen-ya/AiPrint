@@ -21,6 +21,7 @@ javac -nowarn --release 17 -d $D/classes -cp "$CP" app/src/test/java/org/bizen/a
 run() { java ${VIGNETTE:+-Dvignette=$VIGNETTE} -Drobolectric.offline=true -Drobolectric.dependency.dir=$D/sdk -cp "$D/classes:$CP" org.junit.runner.JUnitCore org.bizen.aiprint.$1 > $D/$1.txt 2>&1; }
 run ProtocolTest & P=$!
 run ScreenTest & S=$!
-R=0; wait $P || R=1; wait $S || R=1
+run KidsTest & K=$!
+R=0; wait $P || R=1; wait $S || R=1; wait $K || R=1
 grep -hE '^OK|^Tests run|^[0-9]+\)' $D/*.txt
 exit $R

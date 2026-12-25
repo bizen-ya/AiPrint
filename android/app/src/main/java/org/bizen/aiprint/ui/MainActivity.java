@@ -1,31 +1,21 @@
 package org.bizen.aiprint.ui;
 
-import android.Manifest;
-import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.bluetooth.BluetoothAdapter;
-import android.bluetooth.BluetoothManager;
 import android.content.ClipData;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
-import android.location.LocationManager;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.provider.Settings;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -41,20 +31,16 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.bizen.aiprint.R;
-import org.bizen.aiprint.ble.PrintController;
-import org.bizen.aiprint.ble.PrintException;
-import org.bizen.aiprint.ble.PrintJob;
 import org.bizen.aiprint.doc.Block;
 import org.bizen.aiprint.doc.BlockRenderer;
 import org.bizen.aiprint.doc.ImageStore;
 import org.bizen.aiprint.doc.Ticket;
 import org.bizen.aiprint.printer.MonoImage;
 import org.bizen.aiprint.printer.PrinterModel;
-import org.bizen.aiprint.printer.PrinterStatus;
 
 /** L'écran unique : le ticket tel qu'il sortira, les éléments à ajouter, et l'impression. */
-public final class MainActivity extends Activity implements BlockSheet.Host, Vignettes.Host {
-    private static final int REQ_PERMISSION = 1, REQ_BLUETOOTH = 2, REQ_PICK = 3;
+public final class MainActivity extends Activity implements BlockSheet.Host, Vignettes.Host, PrintFlow.Host {
+    private static final int REQ_PICK = 3;
     private static final int MAX_ROWS = 40000;
     private static final int MAX_COPIES = 20;
 
@@ -75,12 +61,10 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
     private ImageStore images;
     private BlockRenderer renderer;
     private Ticket ticket;
-    private PrinterStatus printerStatus;
-    private BluetoothAdapter adapter;
-    private PrintController printing;
+    private PrintFlow printing;
+    /** Largeur pour laquelle les aperçus sont calculés. */
+    private int paperDots;
     private int copies = 1;
-    /** À reprendre une fois l'autorisation donnée ou le Bluetooth allumé. */
-    private Runnable afterBluetooth;
 
     private ScrollView scroll;
     private LinearLayout paper;
@@ -101,10 +85,8 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
         prefs = new Prefs(this);
         images = new ImageStore(this);
         renderer = new BlockRenderer(this, images);
-        BluetoothManager bm = (BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE);
-        adapter = bm == null ? null : bm.getAdapter();
-        printing = new PrintController(this, adapter);
-        vignettes = new Vignettes(this, this);
+        printing = new PrintFlow(this, prefs, this);
+        vignettes = new Vignettes(this, this, "");
         ticket = Ticket.fromJson(prefs.ticket());
         images.keepOnly(ticket);
         setContentView(build());
@@ -121,6 +103,8 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
 
     @Override protected void onResume() {
         super.onResume();
+        // Seul un adulte sort du mode enfant, même en rouvrant l'application.
+        if (prefs.kidsMode()) startActivity(new Intent(this, KidsActivity.class));
         vignettes.resume();
     }
 
@@ -157,6 +141,9 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
         paper.setPadding(ui.dp(10), ui.dp(16), ui.dp(10), ui.dp(16));
         desk.addView(paper, new LinearLayout.LayoutParams(Math.min(ui.dp(360),
                 getResources().getDisplayMetrics().widthPixels - ui.dp(48)), ViewGroup.LayoutParams.WRAP_CONTENT));
+        length = ui.label("", 13, R.color.on_panel_soft);
+        length.setGravity(Gravity.CENTER);
+        desk.addView(length, ui.full(10));
         empty = ui.label("", 15, R.color.on_panel_soft);
         empty.setGravity(Gravity.CENTER);
         empty.setText(R.string.empty_hint);
@@ -212,9 +199,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
         chip.setAccessibilityDelegate(new Ui.ButtonRole());
         chip.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                if (printing.isBusy()) return;
-                if (prefs.printerAddress() == null) choosePrinter(null);
-                else showPrinter();
+                printing.showPrinter();
             }
         });
         bar.addView(chip);
@@ -230,28 +215,42 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
     private View ticketBar() {
         LinearLayout bar = ui.row();
         bar.setBackgroundColor(ui.color(R.color.panel));
-        bar.setPadding(ui.dp(16), 0, ui.dp(16), ui.dp(10));
-        TextView b = ui.label(getString(R.string.menu_new), 15, R.color.accent);
-        b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        b.setGravity(Gravity.CENTER_VERTICAL);
-        b.setMinHeight(ui.dp(44));
-        b.setPadding(ui.dp(12), 0, ui.dp(16), 0);
-        b.setCompoundDrawablePadding(ui.dp(6));
-        android.graphics.drawable.Drawable plus = getDrawable(R.drawable.ic_plus).mutate();
-        plus.setTint(ui.color(R.color.accent));
-        plus.setBounds(0, 0, ui.dp(20), ui.dp(20));
-        b.setCompoundDrawablesRelative(plus, null, null, null);
-        b.setBackground(ui.touchable(R.color.field, 12));
-        b.setAccessibilityDelegate(new Ui.ButtonRole());
-        b.setOnClickListener(new View.OnClickListener() {
+        bar.setPadding(ui.dp(12), 0, ui.dp(12), ui.dp(10));
+        newTicket = barButton(R.string.menu_new, R.drawable.ic_plus);
+        newTicket.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { newTicket(); }
         });
-        newTicket = b;
-        bar.addView(b);
-        length = ui.label("", 14, R.color.on_panel_soft);
-        length.setGravity(Gravity.END);
-        bar.addView(length, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        bar.addView(newTicket, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
+        View kids = barButton(R.string.kids_title, R.drawable.ic_smile);
+        kids.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (!printing.isBusy()) startActivity(new Intent(MainActivity.this, KidsActivity.class));
+            }
+        });
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+        p.leftMargin = ui.dp(10);
+        bar.addView(kids, p);
         return bar;
+    }
+
+    private View barButton(int text, int icon) {
+        LinearLayout b = ui.row();
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(ui.dp(10), 0, ui.dp(10), 0);
+        b.setBackground(ui.touchable(R.color.field, 12));
+        b.setAccessibilityDelegate(new Ui.ButtonRole());
+        ImageView i = new ImageView(this);
+        i.setImageResource(icon);
+        i.setImageTintList(android.content.res.ColorStateList.valueOf(ui.color(R.color.accent)));
+        b.addView(i, new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)));
+        TextView t = ui.label(getString(text), 15, R.color.accent);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setPadding(ui.dp(6), 0, 0, 0);
+        t.setMaxLines(1);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setAutoSizeTextTypeUniformWithConfiguration(9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        b.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(28)));
+        return b;
     }
 
     private void newTicket() {
@@ -283,7 +282,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
 
     // ---- Vignettes
 
-    @Override public void onVignetteProgress(String text) {
+    @Override public void onVignetteProgress(String text, int minutes) {
         drawingBar.setVisibility(text == null ? View.GONE : View.VISIBLE);
         if (text != null) drawingLabel.setText(text);
     }
@@ -379,7 +378,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
         TextView print = ui.button(R.string.print, true);
         print.setMinHeight(ui.dp(52));
         print.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { print(false); }
+            @Override public void onClick(View v) { print(); }
         });
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         p.leftMargin = ui.dp(10);
@@ -417,6 +416,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
     // ---- Le ticket
 
     private void rebuildPaper() {
+        paperDots = prefs.printerModel().widthDots;
         paper.removeAllViews();
         rendered.clear();
         for (Block b : ticket.blocks) {
@@ -504,7 +504,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
     private void refreshLength() {
         boolean none = ticket.blocks.isEmpty();
         empty.setVisibility(none ? View.VISIBLE : View.GONE);
-        length.setVisibility(none ? View.INVISIBLE : View.VISIBLE);
+        length.setVisibility(none ? View.GONE : View.VISIBLE);
         newTicket.setEnabled(!none);
         newTicket.setAlpha(none ? 0.4f : 1f);
         PrinterModel m = prefs.printerModel();
@@ -648,11 +648,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (request == REQ_BLUETOOTH) {
-            Runnable next = afterBluetooth;
-            afterBluetooth = null;
-            if (result == RESULT_OK && next != null) next.run();
-        }
+        printing.onResult(request, result);
         if (request == REQ_PICK && result == RESULT_OK && data != null) {
             List<Uri> uris = new ArrayList<>();
             ClipData clip = data.getClipData();
@@ -712,65 +708,11 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
         });
     }
 
-    // ---- Imprimante
+    // ---- Impression
 
     private void refreshChip() {
-        if (prefs.printerAddress() == null) {
-            chip.setText(R.string.printer_none);
-            return;
-        }
-        String name = prefs.printerModel().label.replace("Phomemo ", "");
-        if (printerStatus != null && printerStatus.batteryPercent != null)
-            name = getString(R.string.printer_battery, name, printerStatus.batteryPercent);
-        chip.setText(name);
-    }
-
-    private void showPrinter() {
-        new AlertDialog.Builder(this).setTitle(PrinterDialog.describe(this, prefs.printerModel()))
-                .setMessage(printerStatus == null ? "" : describeStatus(printerStatus))
-                .setPositiveButton(R.string.printer_check, new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int i) { checkPrinter(); }
-                })
-                .setNeutralButton(R.string.printer_change, new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int i) { choosePrinter(null); }
-                })
-                .setNegativeButton(R.string.close, null).show();
-    }
-
-    private String describeStatus(PrinterStatus s) {
-        String unknown = getString(R.string.state_unknown);
-        if (s.batteryPercent == null && s.paperPresent == null && s.firmware == null)
-            return getString(R.string.printer_connected_no_state);
-        return getString(R.string.printer_state,
-                s.batteryPercent == null ? unknown : s.batteryPercent + " %",
-                s.paperPresent == null ? unknown
-                        : getString(s.paperPresent ? R.string.state_paper_ok : R.string.state_paper_out),
-                s.coverClosed == null ? unknown
-                        : getString(s.coverClosed ? R.string.state_cover_closed : R.string.state_cover_open),
-                s.firmware == null ? unknown : s.firmware);
-    }
-
-    /** Choisit l'imprimante, puis exécute {@code next} s'il y en a un. */
-    private void choosePrinter(final Runnable next) {
-        withBluetooth(new Runnable() {
-            @Override public void run() {
-                new PrinterDialog(MainActivity.this, adapter, new PrinterDialog.OnChosen() {
-                    @Override public void onChosen(String address, PrinterModel model) {
-                        boolean resized = model.widthDots != prefs.printerModel().widthDots;
-                        prefs.setPrinter(address, model);
-                        printerStatus = null;
-                        refreshChip();
-                        if (resized) rebuildPaper();
-                        if (next == null) checkPrinter();
-                        else if (resized) runAfterRender(next);
-                        else next.run();
-                    }
-                    @Override public void onSearchFailed() {
-                        error(new PrintException(R.string.err_not_found), null);
-                    }
-                }).show();
-            }
-        });
+        String name = printing.printerName();
+        chip.setText(name == null ? getString(R.string.printer_none) : name);
     }
 
     private void runAfterRender(final Runnable next) {
@@ -779,180 +721,69 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
         });
     }
 
-    private PrintController.Request request() {
-        PrintController.Request r = new PrintController.Request();
-        r.model = prefs.printerModel();
-        r.address = prefs.printerAddress();
-        r.copies = copies;
-        r.feedLines = prefs.feedLines();
-        r.extraDelayMs = prefs.slow() ? 30 : 0;
-        return r;
-    }
-
-    private void checkPrinter() {
-        withBluetooth(new Runnable() {
-            @Override public void run() {
-                launch(request(), new Runnable() {
-                    @Override public void run() { checkPrinter(); }
-                });
-            }
-        });
-    }
-
-    private void print(final boolean force) {
+    private void print() {
         if (ticket.blocks.isEmpty()) {
             notice(R.string.empty_title, null);
             return;
         }
         // Laisse finir les rendus en cours pour imprimer exactement ce qui est affiché.
         runAfterRender(new Runnable() {
-            @Override public void run() { printNow(force); }
+            @Override public void run() {
+                if (!isDestroyed() && compose() != null) printing.print(new PrintFlow.Source() {
+                    @Override public MonoImage image() { return compose(); }
+                }, copies);
+            }
         });
     }
 
-    private void printNow(final boolean force) {
-        if (printing.isBusy() || isDestroyed()) return;
+    /** Le ticket entier, ou null après avoir expliqué ce qui empêche de l'imprimer. */
+    private MonoImage compose() {
+        int width = prefs.printerModel().widthDots;
         List<MonoImage> parts = new ArrayList<>();
         int rows = 0;
         for (Block b : ticket.blocks) {
             Rendered r = rendered.get(b);
             if (r == null || r.ink == null) {
                 notice(R.string.fix_blocks, null);
-                return;
+                return null;
+            }
+            if (r.ink.width != width) { // l'imprimante vient de changer, l'aperçu se refait
+                notice(R.string.preview_updating, null);
+                return null;
             }
             parts.add(r.ink);
             rows += r.ink.height;
         }
         if (rows > MAX_ROWS) {
             notice(R.string.ticket_too_long, null);
-            return;
+            return null;
         }
-        if (prefs.printerAddress() == null) {
-            choosePrinter(new Runnable() {
-                @Override public void run() { printNow(force); }
-            });
-            return;
-        }
-        final PrintController.Request r = request();
-        r.image = BlockRenderer.join(parts, r.model.widthDots);
-        r.force = force;
-        withBluetooth(new Runnable() {
-            @Override public void run() {
-                launch(r, new Runnable() {
-                    @Override public void run() { MainActivity.this.print(false); }
-                });
-            }
-        });
+        return BlockRenderer.join(parts, width);
     }
 
-    private void launch(final PrintController.Request r, final Runnable retry) {
-        if (printing.isBusy()) return;
-        hideNotice();
-        busy(true);
-        printing.start(r, new PrintController.Listener() {
-            @Override public void onStep(int messageRes, int percent) {
-                stepLabel.setText(messageRes);
-                progress.setIndeterminate(percent < 0);
-                if (percent >= 0) progress.setProgress(percent);
-            }
-            @Override public void onStatus(PrinterStatus s) {
-                printerStatus = s;
-                refreshChip();
-            }
-            @Override public void onDone(PrintJob.Result result) {
-                if (isDestroyed()) return;
-                busy(false);
-                if (r.image == null) {
-                    if (result == null) showPrinter();
-                } else if (result == PrintJob.Result.FINISHED) notice(R.string.result_done, null);
-                else if (result == PrintJob.Result.CANCELLED) notice(R.string.result_cancelled, null);
-                else notice(R.string.result_unconfirmed, null);
-            }
-            @Override public void onError(PrintException e) {
-                if (isDestroyed()) return;
-                busy(false);
-                error(e, retry);
-            }
-        });
+    @Override public void onStep(int messageRes, int percent) {
+        stepLabel.setText(messageRes);
+        progress.setIndeterminate(percent < 0);
+        if (percent >= 0) progress.setProgress(percent);
     }
 
-    private void busy(boolean on) {
+    @Override public void onMessage(int messageRes) { notice(messageRes, null); }
+
+    @Override public void onPrinterChanged() {
+        refreshChip();
+        int width = prefs.printerModel().widthDots;
+        if (width != paperDots) rebuildPaper();
+    }
+
+    @Override public void onBusy(boolean on) {
+        if (on) hideNotice();
         idleBar.setVisibility(on ? View.GONE : View.VISIBLE);
         busyBar.setVisibility(on ? View.VISIBLE : View.GONE);
-        // Android peut couper le Bluetooth d'une application mise en veille au milieu d'un ticket.
-        if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-    }
-
-    private void error(PrintException e, final Runnable retry) {
-        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(R.string.error_title)
-                .setMessage(e.messageRes).setNegativeButton(R.string.close, null);
-        if (retry != null) b.setPositiveButton(R.string.retry, new DialogInterface.OnClickListener() {
-            @Override public void onClick(DialogInterface d, int i) { retry.run(); }
-        });
-        if (e.canForce) b.setNeutralButton(R.string.print_anyway, new DialogInterface.OnClickListener() {
-            @Override public void onClick(DialogInterface d, int i) { print(true); }
-        });
-        else b.setNeutralButton(R.string.menu_diagnostic, new DialogInterface.OnClickListener() {
-            @Override public void onClick(DialogInterface d, int i) { Diagnostic.show(MainActivity.this); }
-        });
-        b.show();
-    }
-
-    // ---- Autorisations et Bluetooth
-
-    private static String[] permissions() {
-        return Build.VERSION.SDK_INT >= 31
-                ? new String[]{Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT}
-                : new String[]{Manifest.permission.ACCESS_FINE_LOCATION};
-    }
-
-    @SuppressLint("MissingPermission")
-    private void withBluetooth(Runnable next) {
-        if (adapter == null) {
-            error(new PrintException(R.string.err_no_bluetooth), null);
-            return;
-        }
-        for (String p : permissions()) {
-            if (checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) {
-                afterBluetooth = next;
-                requestPermissions(permissions(), REQ_PERMISSION);
-                return;
-            }
-        }
-        if (!adapter.isEnabled()) {
-            afterBluetooth = next;
-            startActivityForResult(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), REQ_BLUETOOTH);
-            return;
-        }
-        if (Build.VERSION.SDK_INT < 31) {
-            LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
-            if (lm != null && !lm.isLocationEnabled()) {
-                settingsDialog(R.string.err_location, new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
-                return;
-            }
-        }
-        next.run();
     }
 
     @Override
     public void onRequestPermissionsResult(int request, String[] names, int[] results) {
         super.onRequestPermissionsResult(request, names, results);
-        if (request != REQ_PERMISSION) return;
-        Runnable next = afterBluetooth;
-        afterBluetooth = null;
-        boolean ok = results.length > 0;
-        for (int r : results) ok &= r == PackageManager.PERMISSION_GRANTED;
-        if (ok && next != null) withBluetooth(next);
-        else if (!ok) settingsDialog(R.string.err_permission,
-                new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)));
-    }
-
-    private void settingsDialog(int message, final Intent settings) {
-        new AlertDialog.Builder(this).setTitle(R.string.error_title).setMessage(message)
-                .setNegativeButton(R.string.close, null)
-                .setPositiveButton(R.string.open_settings, new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int i) { startActivity(settings); }
-                }).show();
+        printing.onPermissions(request, results);
     }
 }

@@ -31,4 +31,11 @@ final class Prefs {
 
     boolean slow() { return p.getBoolean("slow", false); }
     void setSlow(boolean v) { p.edit().putBoolean("slow", v).apply(); }
+
+    boolean kidsMode() { return p.getBoolean("kids", false); }
+    void setKidsMode(boolean v) { p.edit().putBoolean("kids", v).commit(); }
+
+    /** Prénom écrit sur les étiquettes et les diplômes. Reste sur l'appareil. */
+    String kidName() { return p.getString("kid_name", ""); }
+    void setKidName(String v) { p.edit().putString("kid_name", v).apply(); }
 }

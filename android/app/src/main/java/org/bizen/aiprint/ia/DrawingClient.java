@@ -13,7 +13,10 @@ import org.json.JSONObject;
 
 /** Dialogue avec le service AiPrint du serveur, qui crée les vignettes. À appeler hors du fil principal. */
 public final class DrawingClient {
-    public static final String[] STYLES = {"trait", "autocollant", "gravure", "pictogramme"};
+    public static final String[] STYLES = {"trait", "autocollant", "gravure", "pictogramme",
+            "coloriage", "mignon"};
+    /** Styles du mode enfant. */
+    public static final int KIDS_COLORING = 4, KIDS_CUTE = 5;
     private static final int MAX_BYTES = 20 * 1024 * 1024;
 
     public static final class DrawingException extends Exception {
