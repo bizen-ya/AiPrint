@@ -1,14 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs de VersaPix ; swatch et mark : fond et icône des pastilles -->
 <resources>
-    <color name="desk">#DDE3E8</color>
+    <color name="desk">#F7F5F2</color>
     <color name="panel">#FFFFFF</color>
-    <color name="field">#EEF2F5</color>
-    <color name="on_panel">#17212B</color>
-    <color name="on_panel_soft">#5A6874</color>
-    <color name="accent">#0F5C8C</color>
-    <color name="on_accent">#FFFFFF</color>
-    <color name="danger">#B3261E</color>
+    <color name="field">#F5F2EE</color>
+    <color name="line">#E8E2DC</color>
+    <color name="on_panel">#38302B</color>
+    <color name="on_panel_soft">#71665E</color>
+    <color name="accent">#B84A24</color>
+    <color name="primary">#FFB596</color>
+    <color name="on_primary">#47210F</color>
+    <color name="tint">#FFF1EA</color>
+    <color name="edge">#FFBFA3</color>
+    <color name="good">#2C6F44</color>
+    <color name="danger">#A83232</color>
+    <color name="notice">#38302B</color>
+    <color name="on_notice">#FFFFFF</color>
+    <color name="on_notice_action">#FFB596</color>
+    <color name="swatch1">#FFE6DA</color>
+    <color name="mark1">#B84A24</color>
+    <color name="swatch2">#E3EEFA</color>
+    <color name="mark2">#2F69A3</color>
+    <color name="swatch3">#E2F2E6</color>
+    <color name="mark3">#2F7549</color>
+    <color name="swatch4">#F2E8F9</color>
+    <color name="mark4">#7E4BA3</color>
+    <color name="swatch5">#FBF0D2</color>
+    <color name="mark5">#82610F</color>
+    <color name="swatch6">#DEF1F0</color>
+    <color name="mark6">#1F7370</color>
     <color name="paper">#FFFFFF</color>
     <color name="ink">#1B1D22</color>
-    <color name="launcher_background">#0F5C8C</color>
+    <color name="launcher_background">#FFB596</color>
 </resources>

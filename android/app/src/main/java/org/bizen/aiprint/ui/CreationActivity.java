@@ -93,25 +93,16 @@ public final class CreationActivity extends LocalizedActivity implements PageVie
 
     private View build() {
         LinearLayout root = ui.column();
-        LinearLayout bar = ui.row();
-        bar.setBackgroundColor(ui.color(R.color.panel));
-        bar.setPadding(ui.dp(4), ui.dp(4), ui.dp(8), ui.dp(4));
-        View back = ui.icon(R.drawable.ic_back, R.string.kids_back, R.color.on_panel);
-        back.setOnClickListener(new View.OnClickListener() {
+        LinearLayout bar = ui.header(R.string.creation_title, new View.OnClickListener() {
             @Override public void onClick(View v) { if (!printing.isBusy()) finish(); }
         });
-        bar.addView(back);
-        TextView title = ui.label(getString(R.string.creation_title), 20, R.color.on_panel);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        title.setPadding(ui.dp(8), 0, 0, 0);
-        title.setMaxLines(1);
-        bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         undoButton = ui.icon(R.drawable.ic_undo, R.string.creation_undo, R.color.on_panel);
         undoButton.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { undo(); }
         });
         bar.addView(undoButton);
         TextView fresh = ui.button(R.string.creation_new, false);
+        fresh.setBackground(ui.touchable(R.color.panel, 24));
         fresh.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (page.elements.isEmpty() || printing.isBusy()) return;
@@ -129,8 +120,8 @@ public final class CreationActivity extends LocalizedActivity implements PageVie
         root.addView(view, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         LinearLayout bottom = ui.column();
-        bottom.setBackgroundColor(ui.color(R.color.panel));
-        bottom.setPadding(ui.dp(8), ui.dp(4), ui.dp(8), ui.dp(12));
+        ui.sheet(bottom);
+        bottom.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(14));
         android.widget.FrameLayout slot = new android.widget.FrameLayout(this);
         hint = ui.label("", 14, R.color.on_panel_soft);
         hint.setGravity(Gravity.CENTER);
@@ -225,13 +216,13 @@ public final class CreationActivity extends LocalizedActivity implements PageVie
             }
         }), cell(true));
         LinearLayout paper = ui.row();
-        paper.setBackground(ui.round(R.color.field, 12));
+        paper.setBackground(ui.round(R.color.field, 14));
         ImageButton shorter = ui.icon(R.drawable.ic_shorter, R.string.creation_shorter, R.color.accent);
         ImageButton longer = ui.icon(R.drawable.ic_longer, R.string.creation_longer, R.color.accent);
         shorter.setOnClickListener(height(-Creation.STEP));
         longer.setOnClickListener(height(Creation.STEP));
-        shorter.setBackground(ui.touchable(R.color.field, 12));
-        longer.setBackground(ui.touchable(R.color.field, 12));
+        shorter.setBackground(ui.touchable(R.color.field, 14));
+        longer.setBackground(ui.touchable(R.color.field, 14));
         paper.addView(shorter, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
         paper.addView(longer, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
         l.addView(paper, cell(true));
@@ -250,7 +241,7 @@ public final class CreationActivity extends LocalizedActivity implements PageVie
 
     private TextView wide(int text, View.OnClickListener action) {
         TextView t = ui.button(text, false);
-        t.setBackground(ui.touchable(R.color.field, 12));
+        t.setBackground(ui.touchable(R.color.field, 14));
         t.setPadding(ui.dp(4), 0, ui.dp(4), 0);
         t.setMaxLines(1);
         t.setAutoSizeTextTypeUniformWithConfiguration(9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
@@ -267,7 +258,7 @@ public final class CreationActivity extends LocalizedActivity implements PageVie
     private View idleBar() {
         idleBar = ui.row();
         TextView print = ui.button(R.string.print, true);
-        print.setMinHeight(ui.dp(52));
+        print.setMinHeight(ui.dp(56));
         print.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (page.elements.isEmpty() && page.frame == 0) {
@@ -396,7 +387,7 @@ public final class CreationActivity extends LocalizedActivity implements PageVie
 
     private LinearLayout sheetBody() {
         LinearLayout l = ui.column();
-        l.setBackground(ui.round(R.color.panel, 20));
+        l.setBackground(ui.round(R.color.panel, 28));
         l.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(8));
         return l;
     }
@@ -495,8 +486,8 @@ public final class CreationActivity extends LocalizedActivity implements PageVie
             TextView t = (TextView) tabs.getChildAt(i);
             boolean on = !searching && i == lastGroup;
             t.setSelected(on);
-            t.setBackground(on ? ui.round(R.color.accent, 22) : null);
-            t.setTextColor(ui.color(on ? R.color.on_accent : R.color.on_panel));
+            t.setBackground(on ? ui.option(true, 0, 22) : null);
+            t.setTextColor(ui.color(on ? R.color.accent : R.color.on_panel));
         }
     }
 
@@ -534,8 +525,8 @@ public final class CreationActivity extends LocalizedActivity implements PageVie
                 String typed = field.getText().toString().trim();
                 t.setTypeface(Fonts.get(CreationActivity.this, Fonts.IDS[i]));
                 t.setText(typed.isEmpty() ? getString(R.string.creation_sample) : typed.replace('\n', ' '));
-                t.setBackground(on ? ui.round(R.color.accent, 12) : null);
-                t.setTextColor(ui.color(on ? R.color.on_accent : R.color.on_panel));
+                t.setBackground(on ? ui.option(true, 0, 14) : null);
+                t.setTextColor(ui.color(on ? R.color.accent : R.color.on_panel));
                 return t;
             }
         };

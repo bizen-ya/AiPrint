@@ -140,11 +140,11 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         desk.setGravity(Gravity.CENTER_HORIZONTAL);
         desk.setPadding(ui.dp(24), ui.dp(20), ui.dp(24), ui.dp(20));
         paper = ui.column();
-        paper.setBackgroundColor(ui.color(R.color.paper));
-        paper.setElevation(ui.dp(3));
+        paper.setBackground(ui.round(R.color.paper, 6));
+        ui.shadow(paper, 6);
         paper.setMinimumHeight(ui.dp(120));
         paper.setPadding(ui.dp(10), ui.dp(16), ui.dp(10), ui.dp(16));
-        desk.addView(paper, new LinearLayout.LayoutParams(Math.min(ui.dp(360),
+        desk.addView(paper, new LinearLayout.LayoutParams(Math.min(ui.dp(getResources().getConfiguration().smallestScreenWidthDp >= 600 ? 460 : 360),
                 getResources().getDisplayMetrics().widthPixels - ui.dp(48)), ViewGroup.LayoutParams.WRAP_CONTENT));
         length = ui.label("", 13, R.color.on_panel_soft);
         length.setGravity(Gravity.CENTER);
@@ -156,28 +156,28 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         scroll.addView(desk);
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
-        root.addView(drawingBar());
+        root.addView(drawingBar(), ui.floating(drawingBar));
+        drawingBar.setBackground(ui.round(R.color.panel, 18));
 
         noticeBar = ui.row();
         noticeBar.setPadding(ui.dp(16), 0, ui.dp(4), 0);
-        noticeBar.setBackgroundColor(ui.color(R.color.on_panel));
-        notice = ui.label("", 14, R.color.panel);
+        notice = ui.label("", 14, R.color.on_notice);
         notice.setPadding(0, ui.dp(12), 0, ui.dp(12));
         noticeBar.addView(notice, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        noticeAction = ui.label(getString(R.string.undo), 14, R.color.panel);
-        noticeAction.setTypeface(Typeface.DEFAULT_BOLD);
+        noticeAction = ui.label(getString(R.string.undo), 14, R.color.on_notice_action);
+        noticeAction.setTypeface(ui.bold());
         noticeAction.setGravity(Gravity.CENTER);
         noticeAction.setMinHeight(ui.dp(48));
         noticeAction.setPadding(ui.dp(14), 0, ui.dp(14), 0);
         noticeBar.addView(noticeAction);
         noticeBar.setVisibility(View.GONE);
-        root.addView(noticeBar);
+        root.addView(noticeBar, ui.floating(noticeBar));
 
         LinearLayout bottom = ui.column();
-        bottom.setBackgroundColor(ui.color(R.color.panel));
-        bottom.setPadding(ui.dp(12), ui.dp(6), ui.dp(12), ui.dp(12));
+        ui.sheet(bottom);
+        bottom.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(14));
         bottom.addView(addBar());
-        bottom.addView(idleBar(), ui.full(6));
+        bottom.addView(idleBar(), ui.full(10));
         bottom.addView(busyBar(), ui.full(6));
         root.addView(bottom);
         return root;
@@ -185,20 +185,18 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
 
     private View topBar() {
         LinearLayout bar = ui.row();
-        bar.setBackgroundColor(ui.color(R.color.panel));
-        bar.setPadding(ui.dp(16), ui.dp(4), ui.dp(4), ui.dp(4));
-        TextView title = ui.label(getString(R.string.app_name), 20, R.color.on_panel);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        bar.setPadding(ui.dp(18), ui.dp(10), ui.dp(12), ui.dp(8));
+        TextView title = ui.title(getString(R.string.app_name), 24);
         title.setMaxLines(1);
         title.setGravity(Gravity.CENTER_VERTICAL);
-        title.setAutoSizeTextTypeUniformWithConfiguration(10, 20, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        title.setAutoSizeTextTypeUniformWithConfiguration(10, 24, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         bar.addView(title, new LinearLayout.LayoutParams(0, ui.dp(40), 1));
 
         chip = ui.label("", 14, R.color.on_panel);
         chip.setGravity(Gravity.CENTER_VERTICAL);
-        chip.setMinHeight(ui.dp(40));
+        chip.setMinHeight(ui.dp(44));
         chip.setPadding(ui.dp(12), 0, ui.dp(14), 0);
-        chip.setBackground(ui.touchable(R.color.field, 20));
+        chip.setBackground(ui.touchable(R.color.panel, 22));
         chip.setCompoundDrawablePadding(ui.dp(6));
         android.graphics.drawable.Drawable icon = getDrawable(R.drawable.ic_printer).mutate();
         icon.setTint(ui.color(R.color.accent));
@@ -210,9 +208,12 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
                 printing.showPrinter();
             }
         });
-        bar.addView(chip);
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cp.rightMargin = ui.dp(6);
+        bar.addView(chip, cp);
 
         View gallery = ui.icon(R.drawable.ic_image, R.string.menu_images, R.color.on_panel);
+        gallery.setBackground(ui.touchable(R.color.desk, 24));
         gallery.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openImages(); }
         });
@@ -220,6 +221,7 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         android.content.res.Configuration screen = getResources().getConfiguration();
         if (screen.screenWidthDp / screen.fontScale >= 340) bar.addView(gallery);
         final View menu = ui.icon(R.drawable.ic_menu, R.string.menu, R.color.on_panel);
+        menu.setBackground(ui.touchable(R.color.desk, 24));
         menu.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showMenu(menu); }
         });
@@ -233,47 +235,43 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
 
     private View ticketBar() {
         LinearLayout bar = ui.row();
-        bar.setBackgroundColor(ui.color(R.color.panel));
         bar.setPadding(ui.dp(12), 0, ui.dp(12), ui.dp(10));
-        newTicket = barButton(R.string.menu_new, R.drawable.ic_plus);
+        newTicket = barButton(R.string.menu_new, R.drawable.ic_plus, 0);
         newTicket.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { newTicket(); }
         });
-        bar.addView(newTicket, new LinearLayout.LayoutParams(0, ui.dp(48), 1.3f));
-        View create = barButton(R.string.creation_title, R.drawable.ic_edit);
+        bar.addView(newTicket, new LinearLayout.LayoutParams(0, ui.dp(56), 1.3f));
+        View create = barButton(R.string.creation_title, R.drawable.ic_edit, 3);
         create.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (!printing.isBusy()) startActivity(new Intent(MainActivity.this, CreationActivity.class));
             }
         });
-        LinearLayout.LayoutParams middle = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+        LinearLayout.LayoutParams middle = new LinearLayout.LayoutParams(0, ui.dp(56), 1);
         middle.leftMargin = ui.dp(8);
         bar.addView(create, middle);
-        View kids = barButton(R.string.kids_title, R.drawable.ic_smile);
+        View kids = barButton(R.string.kids_title, R.drawable.ic_smile, 2);
         kids.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (!printing.isBusy()) startActivity(new Intent(MainActivity.this, KidsActivity.class));
             }
         });
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ui.dp(48), 1.15f);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ui.dp(56), 1.15f);
         p.leftMargin = ui.dp(8);
         bar.addView(kids, p);
         return bar;
     }
 
-    private View barButton(int text, int icon) {
+    private View barButton(int text, int icon, int tone) {
         LinearLayout b = ui.row();
         b.setGravity(Gravity.CENTER);
         b.setPadding(ui.dp(4), 0, ui.dp(4), 0);
-        b.setBackground(ui.touchable(R.color.field, 12));
+        ui.card(b, 18);
         b.setAccessibilityDelegate(new Ui.ButtonRole());
-        ImageView i = new ImageView(this);
-        i.setImageResource(icon);
-        i.setImageTintList(android.content.res.ColorStateList.valueOf(ui.color(R.color.accent)));
-        b.addView(i, new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)));
-        TextView t = ui.label(getString(text), 15, R.color.accent);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        t.setPadding(ui.dp(5), 0, 0, 0);
+        b.addView(ui.badge(icon, tone, 34));
+        TextView t = ui.label(getString(text), 15, R.color.on_panel);
+        t.setTypeface(ui.bold());
+        t.setPadding(ui.dp(7), 0, 0, 0);
         t.setMaxLines(1);
         t.setGravity(Gravity.CENTER_VERTICAL);
         t.setAutoSizeTextTypeUniformWithConfiguration(7, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
@@ -292,8 +290,7 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
 
     private View drawingBar() {
         drawingBar = ui.row();
-        drawingBar.setBackgroundColor(ui.color(R.color.panel));
-        drawingBar.setPadding(ui.dp(16), 0, ui.dp(4), 0);
+        drawingBar.setPadding(ui.dp(16), ui.dp(4), ui.dp(6), ui.dp(4));
         ProgressBar wheel = new ProgressBar(this);
         drawingBar.addView(wheel, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
         drawingLabel = ui.label("", 14, R.color.on_panel);
@@ -370,18 +367,15 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
             final Block.Type type = types[i];
             LinearLayout b = ui.column();
             b.setGravity(Gravity.CENTER);
-            b.setPadding(0, ui.dp(8), 0, ui.dp(8));
-            b.setBackground(ui.touchable(R.color.panel, 12));
+            b.setPadding(0, ui.dp(6), 0, ui.dp(4));
+            b.setBackground(ui.touchable(R.color.panel, 16));
             b.setAccessibilityDelegate(new Ui.ButtonRole());
-            ImageView icon = new ImageView(this);
-            icon.setImageResource(icons[i]);
-            icon.setImageTintList(android.content.res.ColorStateList.valueOf(ui.color(R.color.accent)));
-            b.addView(icon, new LinearLayout.LayoutParams(ui.dp(26), ui.dp(26)));
+            b.addView(ui.badge(icons[i], i, 44));
             TextView t = ui.label(getString(labels[i]), 13, R.color.on_panel);
             t.setGravity(Gravity.CENTER);
             t.setMaxLines(1);
             t.setAutoSizeTextTypeUniformWithConfiguration(8, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-            LinearLayout.LayoutParams tp = ui.full(2);
+            LinearLayout.LayoutParams tp = ui.full(4);
             tp.height = ui.dp(24);
             b.addView(t, tp);
             b.setOnClickListener(new View.OnClickListener() {
@@ -415,7 +409,7 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         idleBar.addView(copiesLabel);
         idleBar.addView(more);
         TextView print = ui.button(R.string.print, true);
-        print.setMinHeight(ui.dp(52));
+        print.setMinHeight(ui.dp(56));
         print.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { print(); }
         });
@@ -531,7 +525,7 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
             r.view.setContentDescription(getString(names[b.type.ordinal()]) + " " + b.text);
         } else {
             TextView t = ui.label(error, 14, R.color.on_panel_soft);
-            t.setTextColor(0xFF5A6874); // toujours sur papier clair
+            t.setTextColor(0xFF71665E); // toujours sur papier clair
             t.setGravity(Gravity.CENTER);
             t.setPadding(ui.dp(8), ui.dp(14), ui.dp(8), ui.dp(14));
             r.view.addView(t);

@@ -312,4 +312,10 @@
     <string name="server_off">Disconnected</string>
     <string name="server_reconnect">Reconnect</string>
     <string name="server_change">Change the address or code</string>
+    <string name="kids_tab_create">Create</string>
+    <string name="kids_tab_draw">Drawings</string>
+    <string name="kids_tab_play">Activities</string>
+    <string name="kids_workshop_hint">Put pictures and words wherever you like</string>
+    <string name="kids_lucky_hint">A drawing picked at random, right away</string>
+    <string name="kids_gallery_empty">The drawings you invent will be kept here.</string>
 </resources>

@@ -312,4 +312,10 @@
     <string name="server_off">Getrennt</string>
     <string name="server_reconnect">Wieder verbinden</string>
     <string name="server_change">Adresse oder Code ändern</string>
+    <string name="kids_tab_create">Erfinden</string>
+    <string name="kids_tab_draw">Bilder</string>
+    <string name="kids_tab_play">Spiele</string>
+    <string name="kids_workshop_hint">Setze Bilder und Wörter, wohin du willst</string>
+    <string name="kids_lucky_hint">Ein zufälliges Bild, sofort</string>
+    <string name="kids_gallery_empty">Die Bilder, die du erfindest, bleiben hier.</string>
 </resources>

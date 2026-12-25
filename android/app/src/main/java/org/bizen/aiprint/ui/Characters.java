@@ -102,12 +102,11 @@ final class Characters {
         prefs.edit().putInt("hero", chosen).apply();
         for (int i = 0; i < tiles.length; i++) {
             boolean on = i == chosen;
-            int color = on ? R.color.on_accent : R.color.on_panel;
             tiles[i].setSelected(on);
-            tiles[i].setBackground(ui.round(on ? R.color.accent : R.color.field, 14));
+            tiles[i].setBackground(ui.option(on, R.color.field, 18));
             ((ImageView) tiles[i].getChildAt(0)).setImageDrawable(
-                    new IconDrawable(KidsArt.iconFont(activity), ICONS[i], ui.color(color)));
-            ((TextView) tiles[i].getChildAt(1)).setTextColor(ui.color(color));
+                    new IconDrawable(KidsArt.iconFont(activity), ICONS[i], ui.color(Ui.mark(i))));
+            ((TextView) tiles[i].getChildAt(1)).setTextColor(ui.color(on ? R.color.accent : R.color.on_panel));
         }
     }
 

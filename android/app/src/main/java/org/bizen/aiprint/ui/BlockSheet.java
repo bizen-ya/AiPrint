@@ -50,7 +50,7 @@ final class BlockSheet {
         dialog = new Dialog(c, R.style.Sheet);
 
         LinearLayout root = ui.column();
-        root.setBackground(ui.round(R.color.panel, 20));
+        root.setBackground(ui.round(R.color.panel, 28));
         root.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(16));
         root.addView(header());
         body = ui.column();
@@ -92,7 +92,7 @@ final class BlockSheet {
         int[] titles = {R.string.edit_text, R.string.edit_list, R.string.edit_image, R.string.edit_code, R.string.edit_line};
         LinearLayout l = ui.row();
         TextView t = ui.label(ui.c.getString(titles[b.type.ordinal()]), 18, R.color.on_panel);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(ui.black());
         l.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         add(l, R.drawable.ic_up, R.string.move_up, R.color.on_panel, new Runnable() {
             @Override public void run() { host.onMove(b, -1); }

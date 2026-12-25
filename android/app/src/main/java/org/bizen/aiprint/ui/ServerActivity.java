@@ -1,6 +1,5 @@
 package org.bizen.aiprint.ui;
 
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -38,19 +37,9 @@ public final class ServerActivity extends LocalizedActivity {
         ui = new Ui(this);
         server = new Server(this);
         LinearLayout root = ui.column();
-        LinearLayout bar = ui.row();
-        bar.setBackgroundColor(ui.color(R.color.panel));
-        bar.setPadding(ui.dp(4), ui.dp(4), ui.dp(8), ui.dp(4));
-        View back = ui.icon(R.drawable.ic_back, R.string.kids_back, R.color.on_panel);
-        back.setOnClickListener(new View.OnClickListener() {
+        root.addView(ui.header(R.string.menu_ia, new View.OnClickListener() {
             @Override public void onClick(View v) { finish(); }
-        });
-        bar.addView(back);
-        TextView title = ui.label(getString(R.string.menu_ia), 20, R.color.on_panel);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        title.setPadding(ui.dp(8), 0, 0, 0);
-        bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        root.addView(bar);
+        }));
         ScrollView scroll = new ScrollView(this);
         LinearLayout desk = ui.column();
         desk.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -86,6 +75,8 @@ public final class ServerActivity extends LocalizedActivity {
             form();
         } else {
             TextView change = ui.button(R.string.server_change, false);
+            change.setBackground(ui.touchable(R.color.panel, 16));
+            ui.shadow(change, 1.5f);
             change.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     editing = true;
@@ -100,20 +91,22 @@ public final class ServerActivity extends LocalizedActivity {
     /** État de la connexion, avec l'icône pour se déconnecter. */
     private View card(int state) {
         LinearLayout card = ui.row();
-        card.setBackground(ui.round(R.color.panel, 16));
+        card.setBackground(ui.round(R.color.panel, 24));
+        ui.shadow(card, 1.5f);
         card.setPadding(ui.dp(16), ui.dp(12), ui.dp(8), ui.dp(12));
-        ImageView i = new ImageView(this);
-        i.setImageResource(R.drawable.ic_server);
+        ImageView i = ui.badge(R.drawable.ic_server, 5, 48);
         boolean bad = !checking && (state == Server.UNREACHABLE || state == Server.REFUSED);
-        i.setImageTintList(android.content.res.ColorStateList.valueOf(
-                ui.color(bad ? R.color.danger : state == Server.NONE || state == Server.OFF ? R.color.on_panel_soft : R.color.accent)));
-        card.addView(i, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
+        if (state != Server.OK || checking) {
+            i.setBackground(ui.round(R.color.field, 15));
+            i.setImageTintList(android.content.res.ColorStateList.valueOf(ui.color(bad ? R.color.danger : R.color.on_panel_soft)));
+        }
+        card.addView(i, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         LinearLayout text = ui.column();
         text.setPadding(ui.dp(14), 0, ui.dp(8), 0);
         TextView t = ui.label(getString(state == Server.NONE ? R.string.server_none : state == Server.OFF ? R.string.server_off : checking ? R.string.server_checking
                 : state == Server.OK ? R.string.server_ok : state == Server.REFUSED ? R.string.ia_err_code : R.string.server_down),
                 17, bad ? R.color.danger : R.color.on_panel);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTypeface(ui.black());
         text.addView(t);
         if (state != Server.NONE) text.addView(ui.label(server.address().replace("https://", ""), 14, R.color.on_panel_soft), ui.full(2));
         if (bad) {

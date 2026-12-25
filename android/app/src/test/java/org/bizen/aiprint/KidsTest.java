@@ -99,6 +99,8 @@ public class KidsTest {
         KidsActivity a = Robolectric.buildActivity(KidsActivity.class).setup().get();
         View root = a.getWindow().getDecorView();
         ScreenTest.shot(prefix + "-1", a, null);
+        tab(root, "Dessins");
+        ScreenTest.shot(prefix + "-9", a, null);
         ScreenTest.tap(ScreenTest.byText(root, "Dinosaures"));
         ScreenTest.shot(prefix + "-2", a, null);
         ScreenTest.tap(ScreenTest.byText(root, "Diplodocus"));
@@ -112,16 +114,24 @@ public class KidsTest {
         ScreenTest.tap(ScreenTest.byText(root, "Coloriages"));
         ScreenTest.shot(prefix + "-4", a, null);
         a.onBackPressed();
+        a.onBackPressed(); // retour au premier onglet
         ScreenTest.tap(ScreenTest.byText(root, "Invente ton dessin"));
         ScreenTest.settle();
-        for (String w : new String[]{"une licorne", "un dragon", "un robot", "en pirate", "sur la lune", "un gâteau"})
-            ScreenTest.tap(ScreenTest.byText(root, w));
+        for (String w : new String[]{"une licorne", "un dragon", "un robot"}) ScreenTest.tap(ScreenTest.byText(root, w));
+        ScreenTest.shot(prefix + "-8", a, null);
+        word(root, R.string.kids_how, "en pirate");
+        word(root, R.string.kids_where, "sur la lune");
+        word(root, R.string.kids_with, "un gâteau");
         if (Lang.CODE.equals("fr")) assertNotNull(ScreenTest.byText(root, "Un dragon et un robot en pirate, sur la lune, avec un gâteau"));
         ScreenTest.shot(prefix + "-5", a, null);
         ScreenTest.tap(ScreenTest.byText(root, "Dessine-moi !"));
         ScreenTest.shot(prefix + "-6", a, null);
         a.onBackPressed();
         a.onBackPressed();
+        tab(root, "Mes dessins");
+        ScreenTest.shot(prefix + "-10", a, null);
+        tab(root, "Activités");
+        ScreenTest.shot(prefix + "-11", a, null);
         ScreenTest.tap(ScreenTest.byText(root, "Mon prénom"));
         ScreenTest.settle();
         ScreenTest.tap(ScreenTest.byText(root, "Étiquette"));
@@ -139,6 +149,18 @@ public class KidsTest {
         ScreenTest.tap(ScreenTest.byVisibleText(root, "Mode normal"));
         assertTrue(a.isFinishing());
         assertFalse(a.getSharedPreferences("aiprint", 0).getBoolean("kids", true));
+    }
+
+    private static void tab(View root, String name) throws Exception {
+        ScreenTest.tap(ScreenTest.byText(root, name));
+        ScreenTest.settle();
+    }
+
+    /** Passe à la question voulue, puis choisit un mot. */
+    private static void word(View root, int question, String word) throws Exception {
+        ScreenTest.tap(ScreenTest.byText(root, Lang.context("fr").getString(question).replaceAll(" *\\(.*", "")));
+        ScreenTest.settle();
+        ScreenTest.tap(ScreenTest.byText(root, word));
     }
 
     /** Une photo verticale part en JPEG carré, sans rester sur l'appareil. */
@@ -237,7 +259,7 @@ public class KidsTest {
             ScreenTest.tap(ScreenTest.byText(root, "Invente ton dessin"));
             ScreenTest.settle();
             ScreenTest.tap(ScreenTest.byText(root, "un dragon"));
-            ScreenTest.tap(ScreenTest.byText(root, "en pirate"));
+            word(root, R.string.kids_how, "en pirate");
             ScreenTest.tap(ScreenTest.byText(root, "Dessine-moi !"));
             ScreenTest.shot("e-ia-1", a, null);
             for (int i = 0; i < 20 && ScreenTest.byVisibleText(root, "Voir") == null; i++) {
