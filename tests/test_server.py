@@ -101,6 +101,15 @@ class ServerTest(unittest.TestCase):
         self.wait(id, "done")
         self.assertIn(b"1536x384", self.client.get(f"/api/images/{id}/image", headers=OK).content)
 
+    def test_fewer_things_for_little_ones(self):
+        dragons = "friendly little dragons, a wizard and a princess, with castles and a volcano"
+        sea = "smiling dolphins, turtles and fish, with corals and seaweed"
+        both = f"on the left, {dragons}; on the right, {sea}; in the middle, a happy child waves, with hills and stars behind"
+        self.assertEqual(prompts.shorter(dragons), "friendly little dragons and a wizard, with castles")
+        self.assertEqual(prompts.shorter(both), "on the left, friendly little dragons, with castles; "
+                         "on the right, smiling dolphins, with corals; in the middle, a happy child waves")
+        self.assertIn(both, prompts.build(both, "fresque", 9))
+
     def test_age(self):
         seen = set()
         for age in (3, 6, 9):

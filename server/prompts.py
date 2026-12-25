@@ -1,5 +1,7 @@
 """Consignes ajoutées à la description pour obtenir une image qui s'imprime bien en noir et blanc."""
 
+import re
+
 PAPER = "Pure black ink on a plain pure white background. No border, no frame, no text, no caption, no signature."
 SUBJECT = "One single subject, centered, large, filling the frame, nothing else around it. " + PAPER
 # Mode enfant : une petite scène, toujours gentille.
@@ -23,9 +25,11 @@ FRESCO_ONE = (
 # Tranche d'âge, désignée par son début. Sans âge, ou à 6 ans : les consignes habituelles.
 AGES = (3, 6, 9)
 FRESCO_AGES = {
-    3: "One continuous, very simple landscape for a three year old child: only four very large round friendly characters in a row, "
-       "evenly spaced from the left edge to the right edge, each with a complete simple body and two big eyes. Extremely thick outlines, "
-       "big plain shapes, almost nothing in the background, a few large simple objects, no patterns, no small details, no solid black areas. " + PAPER,
+    3: "One continuous, very simple landscape for a three year old child, with only a few of the characters named in the subject. "
+       "Each one is very large, chubby and easy to recognize at first glance, with its typical shape, a complete body with a head, "
+       "and a big smile. They stand side by side on one plain ground line, evenly spaced from the left edge to the right edge. "
+       "Thick bold outlines, big plain shapes to color, only two or three large simple objects behind them, no patterns, no small details, "
+       "hair and fur left white, no solid black areas. " + PAPER,
     9: "One continuous, rich and lively landscape for a ten year old child, filled evenly from the left edge to the right edge: "
        "about twelve friendly characters of different sizes, near and far, each doing something funny and different, with detailed scenery, "
        "decorative patterns on clothes and buildings and many amusing details to discover and color. Clean medium outlines. "
@@ -85,12 +89,28 @@ def character(style: str, seed: int) -> str:
     )
 
 
+def shorter(description: str) -> str:
+    """Pour les petits : l'application énumère trop de choses, on garde les premières de chaque thème."""
+    parts = description.split("; ")
+    for i, part in enumerate(parts):
+        side = re.match(r"on the (?:left|right), |", part).group()
+        heroes, _, things = part[len(side):].partition(", with ")
+        if part.startswith("in the middle, "):
+            parts[i] = ", ".join(part.split(", ")[:2])
+            continue
+        kept = re.split(r", | and ", heroes)[:1 if side else 2]
+        parts[i] = side + " and ".join(kept) + (", with " + re.split(r", | and ", things)[0] if things else "")
+    return "; ".join(parts)
+
+
 def build(description: str, style: str, age: int = 6) -> str:
     look, rules = STYLES[style]
     if style == "fresque" and not description.startswith("on the left, "):  # voir Fresco.request dans l'application
         rules = FRESCO_ONE
     if style == "fresque":
         rules = FRESCO_AGES.get(age, rules)
+        if age == 3:
+            description = shorter(description)
     elif rules is SCENE and age == 3:
         rules = SCENE_AGES[3] + SCENE
     elif rules is SCENE and age == 9:
