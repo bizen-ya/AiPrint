@@ -153,6 +153,56 @@ public class KidsTest {
         assertFalse(a.getSharedPreferences("aiprint", 0).getBoolean("kids", true));
     }
 
+    /** Une photo verticale part en JPEG carré, sans rester sur l'appareil. */
+    @Test public void photoBecomesCharacter() throws Exception {
+        final java.util.concurrent.atomic.AtomicReference<byte[]> sent = new java.util.concurrent.atomic.AtomicReference<>();
+        final StringBuffer calls = new StringBuffer();
+        com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", new com.sun.net.httpserver.HttpHandler() {
+            @Override public void handle(com.sun.net.httpserver.HttpExchange x) throws IOException {
+                byte[] in = x.getRequestBody().readAllBytes();
+                if (x.getRequestMethod().equals("POST")) sent.set(in);
+                calls.append(x.getRequestURI()).append(' ').append(x.getRequestHeaders().getFirst("Content-Type")).append('\n');
+                byte[] body = "{\"id\":\"a1\",\"state\":\"running\",\"remaining\":130}".getBytes();
+                x.sendResponseHeaders(202, body.length);
+                x.getResponseBody().write(body);
+                x.close();
+            }
+        });
+        server.start();
+        try {
+            android.app.Application app = RuntimeEnvironment.getApplication();
+            app.getSharedPreferences("service", 0).edit().putString("address", "http://127.0.0.1:" + server.getAddress().getPort()).putString("code", "abcd").commit();
+            KidsActivity a = Robolectric.buildActivity(KidsActivity.class).setup().get();
+            View root = a.getWindow().getDecorView();
+            ScreenTest.tap(ScreenTest.byText(root, "Deviens un personnage"));
+            ScreenTest.settle();
+            AlertDialog d = (AlertDialog) ShadowDialog.getLatestDialog();
+            ScreenTest.tap(ScreenTest.byText(d.getWindow().getDecorView(), "Pirate"));
+            ScreenTest.shot("e-photo-1", a, d);
+            ScreenTest.tap(d.getButton(AlertDialog.BUTTON_POSITIVE));
+            ScreenTest.settle();
+            org.robolectric.shadows.ShadowActivity.IntentForResult asked = Shadows.shadowOf(a).getNextStartedActivityForResult();
+            assertEquals("android.media.action.IMAGE_CAPTURE", asked.intent.getAction());
+            Bitmap photo = Bitmap.createBitmap(1200, 1600, Bitmap.Config.ARGB_8888);
+            photo.eraseColor(0xFF336699);
+            File file = new File(app.getCacheDir(), "photo.jpg");
+            try (FileOutputStream o = new FileOutputStream(file)) { photo.compress(Bitmap.CompressFormat.JPEG, 90, o); }
+            Shadows.shadowOf(a).receiveResult(asked.intent, Activity.RESULT_OK, null);
+            for (int i = 0; i < 20 && sent.get() == null; i++) ScreenTest.settle();
+            Bitmap got = BitmapFactory.decodeByteArray(sent.get(), 0, sent.get().length);
+            assertEquals(768, got.getWidth());
+            assertEquals(768, got.getHeight());
+            assertEquals((byte) 0xD8, sent.get()[1]);
+            assertTrue(sent.get().length < 1000 * 1000);
+            assertTrue(calls.toString(), calls.toString().contains("/api/characters?style=pirate image/jpeg"));
+            assertFalse(file.exists());
+            ScreenTest.shot("e-photo-2", a, null);
+        } finally {
+            server.stop(0);
+        }
+    }
+
     static View described(View v, String s) {
         if (s.contentEquals(String.valueOf(v.getContentDescription()))) return v;
         if (v instanceof android.view.ViewGroup) for (int i = 0; i < ((android.view.ViewGroup) v).getChildCount(); i++) {

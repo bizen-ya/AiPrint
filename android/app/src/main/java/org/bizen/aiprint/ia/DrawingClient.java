@@ -65,24 +65,29 @@ public final class DrawingClient {
         }
     }
 
-    public void check() throws DrawingException { call("GET", "/api/access", null); }
+    public void check() throws DrawingException { call("GET", "/api/access"); }
 
     public State create(String description, String style) throws DrawingException {
         try {
-            return state(call("POST", "/api/images",
-                    new JSONObject().put("description", description).put("style", style)));
+            String wish = new JSONObject().put("description", description).put("style", style).toString();
+            return state(call("POST", "/api/images", wish.getBytes(StandardCharsets.UTF_8), "application/json"));
         } catch (JSONException e) {
             throw new DrawingException(R.string.ia_err_answer, false);
         }
     }
 
-    public State state(String id) throws DrawingException { return state(call("GET", "/api/images/" + id, null)); }
-
-    public byte[] image(String id) throws DrawingException {
-        return call("GET", "/api/images/" + id + "/image", null);
+    /** Change une photo JPEG en personnage. Le serveur l'efface dès que le dessin est terminé. */
+    public State createCharacter(byte[] jpeg, String style) throws DrawingException {
+        return state(call("POST", "/api/characters?style=" + style, jpeg, "image/jpeg"));
     }
 
-    public void delete(String id) throws DrawingException { call("DELETE", "/api/images/" + id, null); }
+    public State state(String id) throws DrawingException { return state(call("GET", "/api/images/" + id)); }
+
+    public byte[] image(String id) throws DrawingException {
+        return call("GET", "/api/images/" + id + "/image");
+    }
+
+    public void delete(String id) throws DrawingException { call("DELETE", "/api/images/" + id); }
 
     private static State state(byte[] json) throws DrawingException {
         try {
@@ -92,7 +97,9 @@ public final class DrawingClient {
         }
     }
 
-    private byte[] call(String method, String path, JSONObject body) throws DrawingException {
+    private byte[] call(String method, String path) throws DrawingException { return call(method, path, null, null); }
+
+    private byte[] call(String method, String path, byte[] body, String type) throws DrawingException {
         HttpURLConnection c = null;
         int status;
         try {
@@ -104,8 +111,8 @@ public final class DrawingClient {
             c.setRequestProperty("Authorization", "Bearer " + code);
             if (body != null) {
                 c.setDoOutput(true);
-                c.setRequestProperty("Content-Type", "application/json");
-                c.getOutputStream().write(body.toString().getBytes(StandardCharsets.UTF_8));
+                c.setRequestProperty("Content-Type", type);
+                c.getOutputStream().write(body);
             }
             status = c.getResponseCode();
             if (status >= 200 && status < 300) return read(c.getInputStream());

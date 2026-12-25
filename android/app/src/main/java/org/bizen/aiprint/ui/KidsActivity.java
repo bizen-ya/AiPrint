@@ -71,6 +71,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
     private Gallery gallery;
     private PrintFlow printing;
     private Vignettes vignettes;
+    private Characters characters;
 
     private ViewGroup body;
     private TextView title, waitLabel, waitAction;
@@ -95,6 +96,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
         gallery = new Gallery(this);
         printing = new PrintFlow(this, prefs, this);
         vignettes = new Vignettes(this, this, "enfant_");
+        characters = new Characters(this, vignettes);
         prefs.setKidsMode(true);
         setContentView(frame());
         open(home());
@@ -321,23 +323,16 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
     private Screen home() {
         return new Screen(getString(R.string.kids_home)) {
             @Override View build() {
-                LinearLayout words = ui.row();
-                words.setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(16));
-                words.setBackground(ui.touchable(R.color.accent, 24));
-                words.setAccessibilityDelegate(new Ui.ButtonRole());
-                ImageView star = new ImageView(KidsActivity.this);
-                star.setImageResource(R.drawable.ic_sparkle);
-                star.setImageTintList(android.content.res.ColorStateList.valueOf(ui.color(R.color.on_accent)));
-                words.addView(star, new LinearLayout.LayoutParams(ui.dp(52), ui.dp(52)));
-                LinearLayout text = ui.column();
-                TextView big = ui.label(getString(R.string.kids_words), 21, R.color.on_accent);
-                big.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
-                text.addView(big);
-                text.addView(ui.label(getString(R.string.kids_words_hint), 15, R.color.on_accent));
-                text.setPadding(ui.dp(14), 0, 0, 0);
-                words.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-                words.setOnClickListener(new View.OnClickListener() {
+                View words = banner(R.drawable.ic_sparkle, R.string.kids_words, R.string.kids_words_hint,
+                        new View.OnClickListener() {
                     @Override public void onClick(View v) { open(words()); }
+                });
+                View hero = banner(R.drawable.ic_smile, R.string.kids_hero, R.string.kids_hero_hint, new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        if (!vignettes.isReady()) say(R.string.kids_hero_no_server);
+                        else if (vignettes.isDrawing()) onVignetteError(R.string.kids_busy);
+                        else characters.choose();
+                    }
                 });
 
                 List<View> tiles = new ArrayList<>();
@@ -355,7 +350,27 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
                 add(tiles, Catalog.NAME, names());
                 add(tiles, Catalog.DIPLOMA, diplomas());
                 add(tiles, Catalog.BOOKMARK, bookmarks());
-                return scrolling(words, grid(tiles, 150));
+                return scrolling(words, hero, grid(tiles, 150));
+            }
+
+            private View banner(int icon, int name, int hint, View.OnClickListener onClick) {
+                LinearLayout b = ui.row();
+                b.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(14));
+                b.setBackground(ui.touchable(R.color.accent, 24));
+                b.setAccessibilityDelegate(new Ui.ButtonRole());
+                ImageView i = new ImageView(KidsActivity.this);
+                i.setImageResource(icon);
+                i.setImageTintList(android.content.res.ColorStateList.valueOf(ui.color(R.color.on_accent)));
+                b.addView(i, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+                LinearLayout text = ui.column();
+                TextView big = ui.label(getString(name), 21, R.color.on_accent);
+                big.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+                text.addView(big);
+                text.addView(ui.label(getString(hint), 15, R.color.on_accent));
+                text.setPadding(ui.dp(14), 0, 0, 0);
+                b.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                b.setOnClickListener(onClick);
+                return b;
             }
 
             private void add(List<View> tiles, String icon, final Screen s) {
@@ -940,6 +955,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         printing.onResult(request, result);
+        characters.onResult(request, result, data);
     }
 
     @Override public void onRequestPermissionsResult(int request, String[] names, int[] results) {

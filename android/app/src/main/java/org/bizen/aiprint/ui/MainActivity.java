@@ -73,6 +73,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
     private ProgressBar progress;
     private BlockSheet sheet;
     private Vignettes vignettes;
+    private Characters characters;
     private View newTicket;
     private LinearLayout drawingBar;
     private TextView drawingLabel;
@@ -87,6 +88,8 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
         renderer = new BlockRenderer(this, images);
         printing = new PrintFlow(this, prefs, this);
         vignettes = new Vignettes(this, this, "");
+        characters = new Characters(this, vignettes);
+        vignettes.setCharacters(characters);
         ticket = Ticket.fromJson(prefs.ticket());
         images.keepOnly(ticket);
         setContentView(build());
@@ -658,6 +661,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         printing.onResult(request, result);
+        characters.onResult(request, result, data);
         if (request == REQ_PICK && result == RESULT_OK && data != null) {
             List<Uri> uris = new ArrayList<>();
             ClipData clip = data.getClipData();

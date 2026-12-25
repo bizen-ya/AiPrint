@@ -54,5 +54,10 @@
             android:exported="false"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize|stateHidden" />
+        <provider
+            android:name="org.bizen.aiprint.ui.PhotoProvider"
+            android:authorities="org.bizen.aiprint.photo"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

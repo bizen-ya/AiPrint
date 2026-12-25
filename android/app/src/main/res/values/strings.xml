@@ -95,7 +95,7 @@
     <string name="settings_feed">Papier sorti après l\'impression</string>
     <string name="settings_lines">Longueur</string>
     <string name="settings_slow">Envoi lent, à activer si des lignes manquent</string>
-    <string name="settings_about">Aucune publicité. AiPrint n\'utilise Internet que pour les vignettes : leur description part sur votre serveur, et nulle part ailleurs.</string>
+    <string name="settings_about">Aucune publicité. AiPrint n\'utilise Internet que pour les vignettes : la description, ou la photo à changer en personnage, part sur votre serveur et nulle part ailleurs.</string>
 
     <string name="step_search">Recherche de l\'imprimante…</string>
     <string name="step_connect">Connexion…</string>
@@ -245,4 +245,22 @@
     <string name="icons_play">Jeux et fêtes</string>
     <string name="icons_things">Objets</string>
     <string name="icons_signs">Symboles</string>
+
+    <string name="ia_photo">Depuis une photo</string>
+    <string name="hero_title">Quel personnage ?</string>
+    <string name="hero_private">La photo part seulement sur votre serveur, qui l\'efface dès que le dessin est terminé.</string>
+    <string name="hero_camera">Prendre une photo</string>
+    <string name="hero_gallery">Choisir</string>
+    <string name="hero_no_camera">Aucune application ne permet de prendre une photo.</string>
+    <string name="hero_manga">Manga</string>
+    <string name="hero_animal">Animal</string>
+    <string name="hero_comic">BD</string>
+    <string name="hero_super">Super-héros</string>
+    <string name="hero_pirate">Pirate</string>
+    <string name="hero_space">Astronaute</string>
+    <string name="hero_robot">Robot</string>
+    <string name="hero_wizard">Magicien</string>
+    <string name="kids_hero">Deviens un personnage</string>
+    <string name="kids_hero_hint">Prends une photo et choisis : manga, animal, pirate…</string>
+    <string name="kids_hero_no_server">Le dessinateur n\'est pas branché. Demande à un grand.</string>
 </resources>
