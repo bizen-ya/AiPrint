@@ -15,7 +15,7 @@ Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
 
 - des dessins par thème, des rosaces à colorier, des labyrinthes, des jeux, des étiquettes, des diplômes et des marque-pages, tous disponibles sans connexion
 - des mots illustrés à combiner, que le service dessine. Aucun texte libre ne part au serveur
-- une multiplication à résoudre pour en sortir
+- un bouton « Mode normal » pour en sortir ; l'application se rouvre dans le dernier mode utilisé
 
 Thèmes et mots se trouvent dans [`Catalog.java`](android/app/src/main/java/org/bizen/aiprint/kids/Catalog.java). Après avoir ajouté une icône, relancez `android/tools/police.py`.
 

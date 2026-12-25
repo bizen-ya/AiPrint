@@ -21,7 +21,7 @@ import org.robolectric.*;
 import org.robolectric.annotation.*;
 import org.robolectric.shadows.ShadowDialog;
 
-/** Mode enfant : toutes les pages se dessinent, les mots se combinent, seul un adulte sort. */
+/** Mode enfant : toutes les pages se dessinent, les mots se combinent, un bouton ramène au mode normal. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34, qualifiers = "fr-w800dp-h1280dp-hdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -107,8 +107,6 @@ public class KidsTest {
         assertNotNull(Shadows.shadowOf(a).getLastRequestedPermission());
         a.onBackPressed();
         a.onBackPressed();
-        a.onBackPressed(); // l'accueil ne se quitte pas
-        assertFalse(a.isFinishing());
         ScreenTest.tap(ScreenTest.byText(root, "Coloriages"));
         ScreenTest.shot(prefix + "-4", a, null);
         a.onBackPressed();
@@ -130,25 +128,13 @@ public class KidsTest {
         ScreenTest.field(d.getWindow().getDecorView()).setText("Léa");
         ScreenTest.tap(((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE));
         ScreenTest.shot(prefix + "-7", a, null);
-        // Sortie gardée par une multiplication.
-        ScreenTest.tap(described(root, "Sortir du mode enfant"));
-        ScreenTest.settle();
-        d = ShadowDialog.getLatestDialog();
-        ScreenTest.shot(prefix + "-8", a, d);
-        ScreenTest.field(d.getWindow().getDecorView()).setText("3");
-        ScreenTest.tap(((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE));
-        ScreenTest.settle();
-        assertFalse(a.isFinishing());
-        assertTrue(a.getSharedPreferences("aiprint", 0).getBoolean("kids", false));
-        // Rouvrir l'application ramène au mode enfant.
+        // Rouvrir l'application ramène au mode enfant ; un bouton suffit pour en sortir.
         MainActivity again = ScreenTest.launch(Robolectric.buildActivity(MainActivity.class));
         assertNotNull(Shadows.shadowOf(again).getNextStartedActivity());
-        String question = Shadows.shadowOf((AlertDialog) d).getTitle().toString();
-        java.util.regex.Matcher q = java.util.regex.Pattern.compile("(\\d+) × (\\d+)").matcher(question);
-        assertTrue(q.find());
-        ScreenTest.field(d.getWindow().getDecorView()).setText("" + Integer.parseInt(q.group(1)) * Integer.parseInt(q.group(2)));
-        ScreenTest.tap(((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE));
-        ScreenTest.settle();
+        a.onBackPressed();
+        a.onBackPressed();
+        assertFalse(a.isFinishing());
+        ScreenTest.tap(ScreenTest.byVisibleText(root, "Mode normal"));
         assertTrue(a.isFinishing());
         assertFalse(a.getSharedPreferences("aiprint", 0).getBoolean("kids", true));
     }

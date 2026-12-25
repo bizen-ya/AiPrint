@@ -106,7 +106,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
 
     @Override protected void onResume() {
         super.onResume();
-        // Seul un adulte sort du mode enfant, même en rouvrant l'application.
+        // L'application se rouvre dans le dernier mode utilisé.
         if (prefs.kidsMode()) startActivity(new Intent(this, KidsActivity.class));
         vignettes.resume();
     }

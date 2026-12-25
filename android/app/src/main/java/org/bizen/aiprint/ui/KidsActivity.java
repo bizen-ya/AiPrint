@@ -75,7 +75,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
 
     private ViewGroup body;
     private TextView title, waitLabel, waitAction;
-    private View back, waitWheel;
+    private View back, exit, waitWheel;
     private LinearLayout waitBar;
     /** Vrai quand la barre montre un simple message, qui disparaît tout seul. */
     private boolean messageShown;
@@ -139,13 +139,14 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
         bar.addView(back);
         title = ui.label("", 22, R.color.on_panel);
         title.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
-        title.setMaxLines(1);
+        title.setMaxLines(2);
+        title.setGravity(Gravity.CENTER_VERTICAL);
         title.setPadding(ui.dp(10), 0, 0, 0);
         title.setAutoSizeTextTypeUniformWithConfiguration(14, 22, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-        bar.addView(title, new LinearLayout.LayoutParams(0, ui.dp(34), 1));
-        View exit = ui.icon(R.drawable.ic_lock, R.string.kids_exit, R.color.on_panel_soft);
+        bar.addView(title, new LinearLayout.LayoutParams(0, ui.dp(56), 1));
+        exit = ui.button(R.string.kids_exit, false);
         exit.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { askExit(); }
+            @Override public void onClick(View v) { leave(); }
         });
         bar.addView(exit);
         root.addView(bar);
@@ -183,10 +184,15 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
         body.addView(s.build());
         title.setText(s.title);
         back.setVisibility(stack.size() > 1 ? View.VISIBLE : View.GONE);
+        exit.setVisibility(stack.size() > 1 ? View.GONE : View.VISIBLE);
     }
 
     private void goBack() {
-        if (printing.isBusy() || stack.size() < 2) return;
+        if (printing.isBusy()) return;
+        if (stack.size() < 2) {
+            leave();
+            return;
+        }
         stack.pop();
         show();
     }
@@ -194,24 +200,11 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() { goBack(); }
 
-    /** Une multiplication à deux chiffres garde la porte. */
-    private void askExit() {
+    /** Simple bascule : l'enfant comme l'adulte peut changer de mode. */
+    private void leave() {
         if (printing.isBusy()) return;
-        final int a = 12 + random.nextInt(8), b = 6 + random.nextInt(4);
-        final EditText answer = ui.field(R.string.kids_exit_ok, "", false);
-        answer.setHint("");
-        answer.setInputType(InputType.TYPE_CLASS_NUMBER);
-        dialog(getString(R.string.kids_exit_question, a, b), answer, R.string.kids_exit_ok, new Check() {
-            @Override public boolean accept(String typed) {
-                if (!typed.equals(String.valueOf(a * b))) {
-                    answer.setError(getString(R.string.kids_exit_wrong));
-                    return false;
-                }
-                prefs.setKidsMode(false);
-                finish();
-                return true;
-            }
-        });
+        prefs.setKidsMode(false);
+        finish();
     }
 
     private interface Check {

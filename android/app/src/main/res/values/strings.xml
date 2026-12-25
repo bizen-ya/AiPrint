@@ -160,10 +160,7 @@
     <string name="ia_err_failed">Le serveur n\'a pas réussi à créer la vignette. Réessayez.</string>
 
     <string name="kids_title">Mode enfant</string>
-    <string name="kids_exit">Sortir du mode enfant</string>
-    <string name="kids_exit_question">Pour les grands : combien font %1$d × %2$d ?</string>
-    <string name="kids_exit_ok">Sortir</string>
-    <string name="kids_exit_wrong">Ce n\'est pas ça</string>
+    <string name="kids_exit">Mode normal</string>
     <string name="kids_back">Retour</string>
     <string name="kids_home">Que veux-tu imprimer ?</string>
     <string name="kids_words">Invente ton dessin</string>
