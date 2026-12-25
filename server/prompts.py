@@ -26,7 +26,11 @@ CHARACTERS = {
         "muzzle and fur, no human face and no human skin",
         "Keep only the pose, the clothes and the glasses if there are any.",
     ),
-    "bd": ("a funny comic strip character with a round nose and a big smile, in classic Franco-Belgian comic style", KEEP),
+    "bd": (
+        "a funny comic strip character with a big head and a small body, a large round potato nose, simple dot eyes "
+        "and a huge smile, exaggerated cartoon proportions, in classic Franco-Belgian comic style, not a realistic portrait",
+        "Keep only the hairstyle and the glasses if there are any.",
+    ),
     "superheros": ("a friendly superhero with a mask, a cape and a simple star emblem, comic book ink drawing", KEEP),
     "pirate": ("a cheerful cartoon pirate with a pirate hat and a small parrot on the shoulder", KEEP),
     "astronaute": ("a cheerful cartoon astronaut in a space suit with an open helmet, a few stars around", KEEP),

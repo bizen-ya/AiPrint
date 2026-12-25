@@ -271,4 +271,17 @@
         <item>Wunderbar!</item>
         <item>Sehr gut!</item>
     </string-array>
+
+    <string name="menu_images">Meine Bilder</string>
+    <string name="images_empty">Hier werden die von deinem Server gezeichneten Bilder aufbewahrt.</string>
+    <string name="images_add">Zum Bon hinzufügen</string>
+    <string name="images_delete_ask">Dieses Bild löschen? Es ist dann verloren.</string>
+    <string name="kids_delete_ask">Dieses Bild löschen? Es ist dann weg.</string>
+    <string name="kids_failed_short">Dein Bild hat nicht geklappt</string>
+    <string name="ia_err_save">Das Bild konnte nicht gespeichert werden. Prüfe den freien Speicher auf dem Gerät.</string>
+    <string name="notify_channel">Fertige Bilder</string>
+    <string name="notify_ready">Dein Bild ist fertig</string>
+    <string name="notify_failed">Das Bild konnte nicht gezeichnet werden</string>
+    <string name="notify_open">Zum Ansehen antippen</string>
+    <string name="notify_retry">Antippen, um AiPrint zu öffnen</string>
 </resources>

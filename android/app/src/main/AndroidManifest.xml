@@ -3,6 +3,9 @@
 
     <!-- Seulement pour demander des vignettes au serveur choisi par l'utilisateur (paquet ia). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Pour annoncer une image terminée en arrière-plan. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Jusqu'à Android 11, chercher un appareil Bluetooth exige la localisation. -->
@@ -54,6 +57,16 @@
             android:exported="false"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="org.bizen.aiprint.ui.ImagesActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden"
+            android:exported="false"
+            android:launchMode="singleTop" />
+        <!-- Va chercher l'image terminée quand l'application n'est plus à l'écran. -->
+        <service
+            android:name="org.bizen.aiprint.ia.FetchService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <provider
             android:name="org.bizen.aiprint.ui.PhotoProvider"
             android:authorities="org.bizen.aiprint.photo"
