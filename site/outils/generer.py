@@ -39,3 +39,13 @@ for code, t in textes.items():
 
 # Sans la règle Apache, /aiprint/ affiche la page française.
 (SORTIE / "index.html").write_text((SORTIE / "fr" / "index.html").read_text())
+
+# Appelé par /sitemap.xml, l'index de tout le site.
+liens = "".join(
+    f'  <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{l}/"/>\n' for l in textes
+) + f'  <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>\n'
+(SORTIE / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    + "".join(f"<url>\n  <loc>{SITE}{l}/</loc>\n{liens}</url>\n" for l in textes)
+    + "</urlset>\n")

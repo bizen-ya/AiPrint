@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Une sitemap par application : chacune gère la sienne. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://www.bizen.org/sitemap-accueil.xml</loc></sitemap>
+  <sitemap><loc>https://www.bizen.org/versapix/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://www.bizen.org/aiprint/sitemap.xml</loc></sitemap>
+</sitemapindex>

@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /versapix/api/
+Disallow: /versapix/auth/
+Disallow: /aiprint/api/
+
+Sitemap: https://www.bizen.org/sitemap.xml
