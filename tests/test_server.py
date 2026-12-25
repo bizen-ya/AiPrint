@@ -101,6 +101,16 @@ class ServerTest(unittest.TestCase):
         self.wait(id, "done")
         self.assertIn(b"1536x384", self.client.get(f"/api/images/{id}/image", headers=OK).content)
 
+    def test_age(self):
+        seen = set()
+        for age in (3, 6, 9):
+            for style in ("fresque", "coloriage"):
+                id = self.ask("dragons", style=style, age=age).json()["id"]
+                self.wait(id, "done")
+                seen.add(self.client.get(f"/api/images/{id}/image", headers=OK).content)
+        self.assertEqual(len(seen), 6)
+        self.assertEqual(self.ask("dragons", style="fresque", age=5).status_code, 422)
+
     def test_character_from_photo(self):
         def send(photo, style="manga", headers=OK):
             return self.client.post(f"/api/characters?style={style}", content=photo, headers=headers)

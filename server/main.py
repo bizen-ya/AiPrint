@@ -2,7 +2,7 @@
 import logging
 import secrets
 from contextlib import asynccontextmanager
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse
@@ -55,6 +55,7 @@ Found = Annotated[Job, Depends(find)]
 class Wish(BaseModel):
     description: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=400)]
     style: str = "trait"
+    age: Literal[prompts.AGES] = 6  # début de la tranche d'âge, pour le mode enfant
 
     @field_validator("style")
     @classmethod
@@ -87,7 +88,7 @@ def access():
 
 @app.post("/api/images", status_code=202, dependencies=[Access])
 def create(wish: Wish):
-    return add(wish.description, wish.style)
+    return add(wish.description, wish.style, age=wish.age)
 
 
 @app.post("/api/characters", status_code=202, dependencies=[Access])
@@ -105,9 +106,9 @@ async def character(request: Request, style: str):
     return add("", style, bytes(photo))
 
 
-def add(description: str, style: str, photo: bytes | None = None) -> dict:
+def add(description: str, style: str, photo: bytes | None = None, age: int = 6) -> dict:
     try:
-        return manager.view(manager.add(description, style, photo))
+        return manager.view(manager.add(description, style, photo, age))
     except QueueFull:
         raise HTTPException(429, "Trop de vignettes en attente. Réessayez plus tard.") from None
 
