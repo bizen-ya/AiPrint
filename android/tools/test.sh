@@ -26,6 +26,7 @@ run ScreenTest & S=$!
 run KidsTest & K=$!
 run CreationTest & C=$!
 run LanguageTest & G=$!
-R=0; wait $P || R=1; wait $S || R=1; wait $K || R=1; wait $C || R=1; wait $G || R=1
+run ImagesTest & I=$!
+R=0; wait $P || R=1; wait $S || R=1; wait $K || R=1; wait $C || R=1; wait $G || R=1; wait $I || R=1
 grep -hE '^OK|^Tests run|^[0-9]+\)' $D/*.txt
 exit $R

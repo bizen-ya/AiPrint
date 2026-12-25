@@ -2,4 +2,7 @@
 <!-- Android 11 et avant : le code d'accès au serveur ne part pas dans les sauvegardes. -->
 <full-backup-content>
     <exclude domain="sharedpref" path="service.xml" />
+    <!-- Trop lourds pour une sauvegarde de 25 Mo, qui échouerait en entier. -->
+    <exclude domain="file" path="vignettes" />
+    <exclude domain="file" path="enfant" />
 </full-backup-content>

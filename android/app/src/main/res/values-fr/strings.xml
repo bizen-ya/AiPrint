@@ -284,4 +284,17 @@
         <item>Magnifique !</item>
         <item>Très bien !</item>
     </string-array>
+
+    <string name="menu_images">Mes images</string>
+    <string name="images_empty">Les images dessinées par votre serveur seront gardées ici.</string>
+    <string name="images_add">Ajouter au ticket</string>
+    <string name="images_delete_ask">Supprimer cette image ? Elle sera perdue.</string>
+    <string name="kids_delete_ask">Supprimer ce dessin ? Il sera perdu.</string>
+    <string name="kids_failed_short">Ton dessin n\'a pas marché</string>
+    <string name="ia_err_save">L\'image n\'a pas pu être enregistrée. Vérifiez la place libre sur l\'appareil.</string>
+    <string name="notify_channel">Images prêtes</string>
+    <string name="notify_ready">Votre image est prête</string>
+    <string name="notify_failed">L\'image n\'a pas pu être dessinée</string>
+    <string name="notify_open">Touchez pour la voir</string>
+    <string name="notify_retry">Touchez pour ouvrir AiPrint</string>
 </resources>

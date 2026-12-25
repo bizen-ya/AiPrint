@@ -34,6 +34,8 @@ import org.bizen.aiprint.doc.Block;
 import org.bizen.aiprint.doc.BlockRenderer;
 import org.bizen.aiprint.doc.ImageStore;
 import org.bizen.aiprint.doc.Ticket;
+import org.bizen.aiprint.ia.Pending;
+import org.bizen.aiprint.kids.Gallery;
 import org.bizen.aiprint.printer.MonoImage;
 import org.bizen.aiprint.printer.PrinterModel;
 
@@ -86,7 +88,7 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         images = new ImageStore(this);
         renderer = new BlockRenderer(this, images);
         printing = new PrintFlow(this, prefs, this);
-        vignettes = new Vignettes(this, this, "");
+        vignettes = new Vignettes(this, this, Pending.NORMAL);
         characters = new Characters(this, vignettes);
         vignettes.setCharacters(characters);
         ticket = Ticket.fromJson(prefs.ticket());
@@ -186,7 +188,10 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         bar.setPadding(ui.dp(16), ui.dp(4), ui.dp(4), ui.dp(4));
         TextView title = ui.label(getString(R.string.app_name), 20, R.color.on_panel);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        title.setMaxLines(1);
+        title.setGravity(Gravity.CENTER_VERTICAL);
+        title.setAutoSizeTextTypeUniformWithConfiguration(10, 20, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        bar.addView(title, new LinearLayout.LayoutParams(0, ui.dp(40), 1));
 
         chip = ui.label("", 14, R.color.on_panel);
         chip.setGravity(Gravity.CENTER_VERTICAL);
@@ -206,12 +211,23 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         });
         bar.addView(chip);
 
+        View gallery = ui.icon(R.drawable.ic_image, R.string.menu_images, R.color.on_panel);
+        gallery.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openImages(); }
+        });
+        // Sur un petit écran en gros caractères, il reste l'entrée du menu.
+        android.content.res.Configuration screen = getResources().getConfiguration();
+        if (screen.screenWidthDp / screen.fontScale >= 340) bar.addView(gallery);
         final View menu = ui.icon(R.drawable.ic_menu, R.string.menu, R.color.on_panel);
         menu.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showMenu(menu); }
         });
         bar.addView(menu);
         return bar;
+    }
+
+    private void openImages() {
+        if (!printing.isBusy()) startActivity(new Intent(this, ImagesActivity.class));
     }
 
     private View ticketBar() {
@@ -298,14 +314,17 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         if (text != null) drawingLabel.setText(text);
     }
 
-    @Override public void onVignetteReady(final byte[] png, final String description, final int style) {
+    @Override public void onVignetteReady(String file) { addImage(Pending.gallery(this, Pending.NORMAL), file); }
+
+    /** Ajoute au ticket une image de la galerie. */
+    private void addImage(final Gallery gallery, final String file) {
         renderThread.execute(new Runnable() {
             @Override public void run() {
                 Block block = null;
                 try {
-                    block = images.importDrawing(png);
-                    block.text = description;
-                    block.style = style;
+                    block = images.importDrawing(gallery.read(file));
+                    block.text = gallery.description(file);
+                    block.style = gallery.style(file);
                 } catch (IOException | OutOfMemoryError e) {
                     // signalé ci-dessous
                 }
@@ -620,6 +639,7 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
 
     private void showMenu(View anchor) {
         PopupMenu m = new PopupMenu(this, anchor);
+        m.getMenu().add(Menu.NONE, 5, 0, R.string.menu_images);
         m.getMenu().add(Menu.NONE, 1, 1, R.string.menu_ia);
         m.getMenu().add(Menu.NONE, 2, 2, R.string.menu_settings);
         m.getMenu().add(Menu.NONE, 3, 3, R.string.menu_diagnostic);
@@ -630,6 +650,7 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
                 if (item.getItemId() == 2) showSettings();
                 else if (item.getItemId() == 3) Diagnostic.show(MainActivity.this);
                 else if (item.getItemId() == 4) chooseLanguage();
+                else if (item.getItemId() == 5) openImages();
                 else vignettes.configure();
                 return true;
             }
@@ -696,6 +717,11 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
     @SuppressWarnings("deprecation")
     private void receive(Intent intent) {
         if (intent == null || (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
+        String image = intent.getStringExtra(ImagesActivity.IMAGE);
+        if (image != null) {
+            addImage(new Gallery(this, intent.getBooleanExtra(ImagesActivity.FROM_KIDS, false) ? Gallery.KIDS : Gallery.NORMAL), image);
+            return;
+        }
         List<Uri> uris = new ArrayList<>();
         if (Intent.ACTION_SEND.equals(intent.getAction())) {
             Uri uri = intent.getParcelableExtra(Intent.EXTRA_STREAM);

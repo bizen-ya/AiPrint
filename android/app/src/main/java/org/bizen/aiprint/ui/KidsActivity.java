@@ -32,6 +32,7 @@ import java.util.concurrent.Executors;
 import org.bizen.aiprint.R;
 import org.bizen.aiprint.doc.BlockRenderer;
 import org.bizen.aiprint.ia.DrawingClient;
+import org.bizen.aiprint.ia.Pending;
 import org.bizen.aiprint.kids.Catalog;
 import org.bizen.aiprint.kids.Gallery;
 import org.bizen.aiprint.kids.KidsArt;
@@ -58,6 +59,8 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         boolean varies = true;
         /** Premier tirage, ou -1 pour le hasard. */
         long first = -1;
+        /** Dessin de la galerie, que l'on peut supprimer. */
+        String file;
 
         abstract MonoImage draw(KidsArt art, long seed);
     }
@@ -93,13 +96,18 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         super.onCreate(state);
         ui = new Ui(this);
         prefs = new Prefs(this);
-        gallery = new Gallery(this);
+        gallery = new Gallery(this, Gallery.KIDS);
         printing = new PrintFlow(this, prefs, this);
-        vignettes = new Vignettes(this, this, "enfant_");
+        vignettes = new Vignettes(this, this, Pending.KIDS);
         characters = new Characters(this, vignettes);
         prefs.setKidsMode(true);
         setContentView(frame());
         open(home());
+        String ready = state == null ? getIntent().getStringExtra(ImagesActivity.IMAGE) : null;
+        if (ready != null && gallery.files().contains(ready)) { // ouvert depuis l'annonce
+            vignettes.seen();
+            open(saved(ready));
+        }
     }
 
     @Override protected void onResume() {
@@ -569,13 +577,25 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                         @Override public void onClick(View v) { open(saved(file)); }
                     });
                     t.removeViewAt(1);
-                    ((ImageView) t.getChildAt(0)).setImageBitmap(gallery.thumbnail(file));
+                    thumbnail(file, (ImageView) t.getChildAt(0));
                     t.setContentDescription(getString(R.string.kids_gallery) + " " + (tiles.size() + 1));
                     tiles.add(t);
                 }
                 return scrolling(grid(tiles, 130));
             }
         };
+    }
+
+    private void thumbnail(final String file, final ImageView into) {
+        into.setImageDrawable(null);
+        renderThread.execute(new Runnable() {
+            @Override public void run() {
+                final Bitmap b = gallery.thumbnail(file);
+                main.post(new Runnable() {
+                    @Override public void run() { into.setImageBitmap(b); }
+                });
+            }
+        });
     }
 
     // ---- Page à imprimer
@@ -585,7 +605,18 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
             @Override MonoImage draw(KidsArt a, long seed) { return gallery.print(file, prefs.printerModel().widthDots); }
         };
         s.varies = false;
+        s.file = file;
         return preview(getString(R.string.kids_gallery), s);
+    }
+
+    private void confirmDelete(final String file) {
+        new AlertDialog.Builder(this).setMessage(R.string.kids_delete_ask).setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int i) {
+                        gallery.delete(file);
+                        goBack();
+                    }
+                }).show();
     }
 
     private Screen drawing(final Catalog.Drawing d) {
@@ -644,6 +675,13 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                         }
                     });
                     row.addView(other);
+                }
+                if (sheet.file != null) {
+                    View delete = ui.icon(R.drawable.ic_delete, R.string.delete, R.color.danger);
+                    delete.setOnClickListener(new View.OnClickListener() {
+                        @Override public void onClick(View v) { if (!printing.isBusy()) confirmDelete(sheet.file); }
+                    });
+                    row.addView(delete);
                 }
                 TextView print = ui.button(R.string.kids_print, true);
                 print.setTextSize(20);
@@ -868,26 +906,13 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 : getString(R.string.kids_minutes, minutes), null);
     }
 
-    @Override public void onVignetteReady(final byte[] png, String description, int style) {
-        renderThread.execute(new Runnable() {
-            @Override public void run() {
-                final String file = gallery.add(png);
-                main.post(new Runnable() {
-                    @Override public void run() {
-                        if (isDestroyed()) return;
-                        if (file == null) {
-                            say(R.string.kids_failed);
-                            return;
-                        }
-                        showBar(getString(R.string.kids_ready), new View.OnClickListener() {
-                            @Override public void onClick(View v) {
-                                if (printing.isBusy()) return;
-                                waitBar.setVisibility(View.GONE);
-                                open(saved(file));
-                            }
-                        });
-                    }
-                });
+    @Override public void onVignetteReady(final String file) {
+        if (stack.size() == 1) show(); // « Mes dessins » apparaît avec le premier dessin
+        showBar(getString(R.string.kids_ready), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (printing.isBusy()) return;
+                waitBar.setVisibility(View.GONE);
+                open(saved(file));
             }
         });
     }

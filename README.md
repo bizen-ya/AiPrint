@@ -33,6 +33,7 @@ L'application envoie une description, le serveur dessine une image de 512 × 512
 - Une image à la fois ; les autres attendent leur tour
 - Un seul code d'accès, partagé par vos appareils
 - Une photo peut être changée en personnage dessiné. Elle est effacée du serveur dès que le dessin est terminé
+- L'application va chercher l'image même fermée, prévient par une notification et la garde dans « Mes images » (200 par mode au plus, sur l'appareil)
 - Les descriptions ne sont jamais écrites dans le journal. Les images restent en mémoire, un jour au plus
 
 ### Installer

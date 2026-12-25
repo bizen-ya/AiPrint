@@ -271,4 +271,17 @@
         <item>Beautiful!</item>
         <item>Very good!</item>
     </string-array>
+
+    <string name="menu_images">My pictures</string>
+    <string name="images_empty">Pictures drawn by your server will be kept here.</string>
+    <string name="images_add">Add to ticket</string>
+    <string name="images_delete_ask">Delete this picture? It cannot be recovered.</string>
+    <string name="kids_delete_ask">Delete this drawing? It will be gone.</string>
+    <string name="kids_failed_short">Your drawing did not work</string>
+    <string name="ia_err_save">The picture could not be saved. Check the free space on the device.</string>
+    <string name="notify_channel">Pictures ready</string>
+    <string name="notify_ready">Your picture is ready</string>
+    <string name="notify_failed">The picture could not be drawn</string>
+    <string name="notify_open">Tap to see it</string>
+    <string name="notify_retry">Tap to open AiPrint</string>
 </resources>

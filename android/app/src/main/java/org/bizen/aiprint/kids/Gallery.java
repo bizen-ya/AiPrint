@@ -6,6 +6,8 @@ import android.graphics.BitmapFactory;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,14 +15,16 @@ import org.bizen.aiprint.doc.BlockRenderer;
 import org.bizen.aiprint.printer.Dither;
 import org.bizen.aiprint.printer.MonoImage;
 
-/** Les derniers dessins inventés par l'enfant, gardés sur l'appareil. */
+/** Les derniers dessins créés par le serveur dans un mode, gardés sur l'appareil. */
 public final class Gallery {
-    private static final int KEEP = 40;
+    private static final int KEEP = 200;
+
+    public static final String NORMAL = "vignettes", KIDS = "enfant";
 
     private final File dir;
 
-    public Gallery(Context c) {
-        dir = new File(c.getFilesDir(), "enfant");
+    public Gallery(Context c, String mode) {
+        dir = new File(c.getFilesDir(), mode);
         dir.mkdirs();
     }
 
@@ -36,12 +40,14 @@ public final class Gallery {
     public int count() { return files().size(); }
 
     /** Garde le dessin et rend son nom, ou null si l'image est illisible. */
-    public String add(byte[] png) {
+    public synchronized String add(byte[] png, String description, int style) {
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inJustDecodeBounds = true;
         BitmapFactory.decodeByteArray(png, 0, png.length, o);
         if (o.outWidth <= 0 || o.outWidth > 4096 || o.outHeight > 4096) return null;
-        String name = String.format(java.util.Locale.ROOT, "%015d.png", System.currentTimeMillis());
+        String name = null;
+        for (long t = System.currentTimeMillis(); name == null || new File(dir, name).exists(); t++)
+            name = String.format(java.util.Locale.ROOT, "%015d.png", t);
         File part = new File(dir, name + ".part");
         try (FileOutputStream out = new FileOutputStream(part)) {
             out.write(png);
@@ -49,15 +55,55 @@ public final class Gallery {
             part.delete();
             return null;
         }
+        try (FileOutputStream out = new FileOutputStream(note(name))) {
+            out.write((style + "\n" + description).getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            // l'image passe avant sa description
+        }
         if (!part.renameTo(new File(dir, name))) return null;
         List<String> names = files();
-        for (int i = KEEP; i < names.size(); i++) new File(dir, names.get(i)).delete();
+        for (int i = KEEP; i < names.size(); i++) delete(names.get(i));
         return name;
+    }
+
+    public void delete(String name) {
+        new File(dir, name).delete();
+        note(name).delete();
+    }
+
+    private File note(String name) { return new File(dir, name.replace(".png", ".txt")); }
+
+    private String[] details(String name) {
+        try {
+            String[] s = new String(Files.readAllBytes(note(name).toPath()), StandardCharsets.UTF_8).split("\n", 2);
+            if (s.length == 2) return s;
+        } catch (IOException e) {
+            // dessin d'une ancienne version, sans description
+        }
+        return new String[]{"0", ""};
+    }
+
+    /** Ce qui avait été demandé, ou une chaîne vide. */
+    public String description(String name) { return details(name)[1]; }
+
+    public int style(String name) {
+        try {
+            return Integer.parseInt(details(name)[0]);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    /** Le fichier d'origine. Refuse tout nom qui ne vient pas de {@link #files}. */
+    public byte[] read(String name) throws IOException {
+        if (!name.matches("\\d{15}\\.png")) throw new IOException("nom refusé");
+        return Files.readAllBytes(new File(dir, name).toPath());
     }
 
     public Bitmap thumbnail(String name) {
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inSampleSize = 2;
+        o.inPreferredConfig = Bitmap.Config.RGB_565;
         return BitmapFactory.decodeFile(new File(dir, name).getPath(), o);
     }
 

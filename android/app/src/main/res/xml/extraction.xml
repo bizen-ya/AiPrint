@@ -3,6 +3,9 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="service.xml" />
+        <!-- Trop lourds pour une sauvegarde de 25 Mo, qui échouerait en entier. -->
+        <exclude domain="file" path="vignettes" />
+        <exclude domain="file" path="enfant" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="service.xml" />
