@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+android/build/
+# Clé de signature et secrets : jamais dans le dépôt
+*.p12
+*.jks
+*.env
+mot-de-passe*
+*.apk

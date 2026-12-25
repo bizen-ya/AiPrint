@@ -1,0 +1,97 @@
+"""Le service entier, avec un faux moteur qui rend une petite image."""
+import os
+import stat
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+folder = Path(tempfile.mkdtemp())
+(folder / "code").write_text("abcd-efgh-ijkl-mnop\n")
+engine = folder / "moteur"
+engine.write_text(f"""#!{sys.executable}
+import os, sys, time
+a = sys.argv
+prompt = a[a.index("--prompt") + 1]
+gpu = os.environ.get("GGML_VK_VISIBLE_DEVICES") != ""
+if "lent" in prompt: time.sleep(60)
+if "casse" in prompt or ("gpu-en-panne" in prompt and gpu): sys.exit(3)
+open(a[a.index("--output") + 1], "wb").write(b"\\x89PNG" + prompt.encode())
+""")
+engine.chmod(engine.stat().st_mode | stat.S_IEXEC)
+os.environ |= {"AIPRINT_CODE_FILE": str(folder / "code"), "AIPRINT_ENGINE": str(engine),
+               "AIPRINT_WORK_DIR": str(folder / "travail"), "AIPRINT_MAX_QUEUE": "2"}
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from server.main import app  # noqa: E402
+
+OK = {"Authorization": "Bearer ABCD EFGH-ijkl-mnop"}
+
+
+class ServerTest(unittest.TestCase):
+    def setUp(self):
+        self.client = TestClient(app)
+        self.client.__enter__()
+        self.addCleanup(self.client.__exit__, None, None, None)
+
+    def ask(self, text, **more):
+        return self.client.post("/api/images", json={"description": text, **more}, headers=OK)
+
+    def wait(self, id, *states):
+        for _ in range(100):
+            job = self.client.get(f"/api/images/{id}", headers=OK).json()
+            if job["state"] in states:
+                return job
+            time.sleep(0.05)
+        self.fail(job)
+
+    def test_code_is_required(self):
+        self.assertEqual(self.client.get("/api/health").status_code, 200)
+        for headers in ({}, {"Authorization": "Bearer faux"}, {"Authorization": "Bearer é".encode()}):
+            self.assertEqual(self.client.get("/api/access", headers=headers).status_code, 401)
+            self.assertEqual(self.client.post("/api/images", json={"description": "x"}, headers=headers).status_code, 401)
+        self.assertEqual(self.client.get("/api/access", headers=OK).status_code, 200)
+
+    def test_image(self):
+        answer = self.ask("un chat", style="gravure")
+        self.assertEqual(answer.status_code, 202)
+        id = answer.json()["id"]
+        self.wait(id, "done")
+        image = self.client.get(f"/api/images/{id}/image", headers=OK)
+        self.assertEqual(image.headers["content-type"], "image/png")
+        self.assertIn(b"woodcut", image.content)
+        self.assertIn("un chat".encode(), image.content)
+        self.assertEqual(self.client.get(f"/api/images/{id}/image").status_code, 401)
+        self.assertEqual(self.client.delete(f"/api/images/{id}", headers=OK).status_code, 204)
+        self.assertEqual(self.client.get(f"/api/images/{id}", headers=OK).status_code, 404)
+
+    def test_cpu_replaces_a_broken_gpu(self):
+        self.wait(self.ask("gpu-en-panne").json()["id"], "done")
+
+    def test_failure(self):
+        id = self.ask("casse").json()["id"]
+        self.wait(id, "failed")
+        self.assertEqual(self.client.get(f"/api/images/{id}/image", headers=OK).status_code, 409)
+
+    def test_queue_and_cancel(self):
+        first = self.ask("lent").json()["id"]
+        job = self.wait(first, "running")
+        self.assertGreater(job["remaining"], 0)
+        second, third = self.ask("lent").json()["id"], self.ask("a").json()["id"]
+        self.assertEqual(self.ask("b").status_code, 429)
+        self.client.delete(f"/api/images/{second}", headers=OK)
+        self.client.delete(f"/api/images/{first}", headers=OK)
+        self.wait(first, "cancelled")
+        self.wait(third, "done")
+
+    def test_bad_requests(self):
+        self.assertEqual(self.ask("  ").status_code, 422)
+        self.assertEqual(self.ask("x" * 401).status_code, 422)
+        self.assertEqual(self.ask("x", style="autre").status_code, 422)
+
+
+if __name__ == "__main__":
+    unittest.main()

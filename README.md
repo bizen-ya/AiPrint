@@ -1,0 +1,65 @@
+# AiPrint
+
+Une application Android sans publicité pour la mini-imprimante thermique Phomemo M02 Pro, et un petit service facultatif qui dessine des vignettes par IA sur votre propre serveur.
+
+| Dossier | Contenu |
+| --- | --- |
+| [`android/`](android/) | L'application. Voir [son README](android/README.md) pour la construire ou ajouter une imprimante |
+| `server/` | Le service de vignettes (FastAPI) |
+| `deploy/` | Installation du service avec Podman et httpd |
+| `tests/` | Tests du service |
+
+## Le service de vignettes
+
+L'application envoie une description, le serveur dessine une image de 512 × 512 px en noir et blanc, l'application l'ajoute au ticket. Tout se passe sur le serveur : aucun service en ligne, aucune clé payante.
+
+- Modèle : FLUX.2 klein 4B, avec le moteur stable-diffusion.cpp, sur GPU via Vulkan, sinon sur processeur
+- Une image à la fois ; les autres attendent leur tour
+- Un seul code d'accès, partagé par vos appareils
+- Les descriptions ne sont jamais écrites dans le journal. Les images restent en mémoire, un jour au plus
+
+### Installer
+
+Avec Podman sans root, depuis le dossier du dépôt :
+
+```sh
+podman build -t aiprint .
+python3 -c 'import secrets; c = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(16)); print("-".join(c[i:i+4] for i in range(0, 16, 4)), end="")' \
+  | podman secret create aiprint-code -
+cp deploy/aiprint.container ~/.config/containers/systemd/
+systemctl --user daemon-reload
+systemctl --user start aiprint
+```
+
+La construction compile le moteur (15 à 40 minutes, sauf s'il est déjà dans le cache de Podman) et télécharge 5,1 Go de modèles.
+
+Pour lire le code à saisir dans l'application :
+
+```sh
+podman secret inspect --showsecret --format '{{.SecretData}}' aiprint-code
+```
+
+Le service n'écoute que sur `127.0.0.1:8091` et ne fait pas de HTTPS. [`deploy/httpd-aiprint.conf`](deploy/httpd-aiprint.conf) le publie sous `https://votre-domaine/aiprint/` avec Apache httpd. Dans l'application : menu ⋮, « Serveur des vignettes », adresse `votre-domaine/aiprint`.
+
+### Réglages
+
+| Variable | Défaut | Rôle |
+| --- | --- | --- |
+| `AIPRINT_DEVICE` | `gpu` | `cpu` : ne pas utiliser le GPU. Avec `gpu`, le processeur prend le relais en cas d'échec |
+| `AIPRINT_GPU_GB` | `4` | Mémoire GPU utilisable, en Gio |
+| `AIPRINT_SIDE` | `512` | Côté de l'image, en pixels |
+| `AIPRINT_STEPS` | `4` | Étapes de calcul |
+| `AIPRINT_TIMEOUT` | `1800` | Durée maximale d'une image, en secondes |
+| `AIPRINT_MAX_QUEUE` | `10` | Images en attente au maximum |
+| `AIPRINT_KEEP_MINUTES` | `1440` | Durée de conservation d'une image |
+
+### Tester
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt httpx
+.venv/bin/python tests/test_server.py
+```
+
+## Crédits
+
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0).

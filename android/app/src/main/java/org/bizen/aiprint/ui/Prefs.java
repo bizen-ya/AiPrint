@@ -1,0 +1,34 @@
+package org.bizen.aiprint.ui;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import org.bizen.aiprint.printer.PrinterCatalog;
+import org.bizen.aiprint.printer.PrinterModel;
+
+/** Réglages et ticket en cours, gardés d'une ouverture à l'autre. */
+final class Prefs {
+    private final SharedPreferences p;
+
+    Prefs(Context c) { p = c.getSharedPreferences("aiprint", Context.MODE_PRIVATE); }
+
+    String ticket() { return p.getString("ticket", "[]"); }
+    void setTicket(String json) { p.edit().putString("ticket", json).apply(); }
+
+    /** Adresse de l'imprimante choisie, ou null. */
+    String printerAddress() { return p.getString("address", null); }
+
+    PrinterModel printerModel() {
+        PrinterModel m = PrinterCatalog.byId(p.getString("model", ""));
+        return m == null ? PrinterCatalog.defaultModel() : m;
+    }
+
+    void setPrinter(String address, PrinterModel model) {
+        p.edit().putString("address", address).putString("model", model.id).apply();
+    }
+
+    int feedLines() { return p.getInt("feed", 4); }
+    void setFeedLines(int v) { p.edit().putInt("feed", v).apply(); }
+
+    boolean slow() { return p.getBoolean("slow", false); }
+    void setSlow(boolean v) { p.edit().putBoolean("slow", v).apply(); }
+}
