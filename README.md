@@ -19,6 +19,10 @@ Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
 
 Thèmes et mots se trouvent dans [`Catalog.java`](android/app/src/main/java/org/bizen/aiprint/kids/Catalog.java). Après avoir ajouté une icône, relancez `android/tools/police.py`.
 
+## Le mode création
+
+Une page libre où l'on pose des icônes et des textes, à déplacer, agrandir et tourner au doigt : 1 366 icônes avec recherche en français, 24 polices décoratives, des cadres. Sans connexion. `android/tools/police.py` prépare les icônes et les polices.
+
 ## Le service de vignettes
 
 L'application envoie une description, le serveur dessine une image de 512 × 512 px en noir et blanc, l'application l'ajoute au ticket. Tout se passe sur le serveur : aucun service en ligne, aucune clé payante.
@@ -26,6 +30,7 @@ L'application envoie une description, le serveur dessine une image de 512 × 512
 - Modèle : FLUX.2 klein 4B, avec le moteur stable-diffusion.cpp, sur GPU via Vulkan, sinon sur processeur
 - Une image à la fois ; les autres attendent leur tour
 - Un seul code d'accès, partagé par vos appareils
+- Une photo peut être changée en personnage dessiné. Elle est effacée du serveur dès que le dessin est terminé
 - Les descriptions ne sont jamais écrites dans le journal. Les images restent en mémoire, un jour au plus
 
 ### Installer
@@ -72,4 +77,4 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt httpx
 
 ## Crédits
 
-[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0), [Noto Emoji](https://github.com/googlefonts/noto-emoji) (licence SIL OFL 1.1).
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0), [Noto Emoji](https://github.com/googlefonts/noto-emoji) (licence SIL OFL 1.1), noms français des icônes : [Emojibase](https://emojibase.dev) (licence MIT). Les polices décoratives viennent de Google Fonts ; leurs licences sont dans [`licences.txt`](android/app/src/main/assets/polices/licences.txt).

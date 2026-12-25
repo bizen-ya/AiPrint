@@ -32,6 +32,7 @@ class Job:
     description: str
     style: str
     seed: int
+    photo: bytes | None = field(default=None, repr=False)  # effacée dès que le dessin est terminé
     id: str = field(default_factory=lambda: secrets.token_urlsafe(12))
     state: str = "waiting"  # waiting, running, done, failed, cancelled
     started: float = 0
@@ -41,6 +42,10 @@ class Job:
     @property
     def path(self) -> Path:
         return config.WORK_DIR / f"{self.id}.png"
+
+    @property
+    def reference(self) -> Path:
+        return config.WORK_DIR / f"{self.id}.jpg"
 
 
 def _die_with_parent() -> None:
@@ -53,7 +58,8 @@ class Manager:
         self.waiting: deque[Job] = deque()
         self.jobs: dict[str, Job] = {}
         self.current: Job | None = None
-        self.seconds = float(FIRST_GUESS)
+        # Durée de la dernière image, sans et avec photo de référence.
+        self.seconds = {False: float(FIRST_GUESS), True: FIRST_GUESS * 1.6}
         self.stopping = False
         self.thread: threading.Thread | None = None
 
@@ -80,12 +86,12 @@ class Manager:
     def alive(self) -> bool:
         return self.thread is not None and self.thread.is_alive()
 
-    def add(self, description: str, style: str) -> Job:
+    def add(self, description: str, style: str, photo: bytes | None = None) -> Job:
         with self.lock:
             self._clean()
             if len(self.waiting) >= config.MAX_QUEUE:
                 raise QueueFull
-            job = Job(description, style, secrets.randbelow(2**31))
+            job = Job(description, style, secrets.randbelow(2**31), photo)
             self.jobs[job.id] = job
             self.waiting.append(job)
             self.lock.notify_all()
@@ -99,7 +105,7 @@ class Manager:
         with self.lock:
             if job in self.waiting:
                 self.waiting.remove(job)
-                job.state, job.ended = "cancelled", time.time()
+                job.state, job.ended, job.photo = "cancelled", time.time(), None
             job.cancel.set()
             if job.state in ("done", "failed"):
                 job.path.unlink(missing_ok=True)
@@ -109,14 +115,17 @@ class Manager:
         """État montré à l'application. « remaining » : secondes estimées avant la fin."""
         with self.lock:
             now = time.time()
-            left = max(3.0, self.seconds - (now - self.current.started)) if self.current else 0.0
+            left = max(3.0, self._guess(self.current) - (now - self.current.started)) if self.current else 0.0
             if job.state == "waiting":
-                ahead = self.waiting.index(job)
-                return {"id": job.id, "state": "waiting", "remaining": round(left + (ahead + 1) * self.seconds)}
+                before = list(self.waiting)[:self.waiting.index(job) + 1]
+                return {"id": job.id, "state": "waiting", "remaining": round(left + sum(map(self._guess, before)))}
             if job.state == "running":
                 return {"id": job.id, "state": "running", "remaining": round(left),
-                        "progress": min(0.97, (now - job.started) / self.seconds)}
+                        "progress": min(0.97, (now - job.started) / self._guess(job))}
             return {"id": job.id, "state": job.state}
+
+    def _guess(self, job: Job) -> float:
+        return self.seconds[job.photo is not None]
 
     def _clean(self) -> None:
         limit = time.time() - config.KEEP_MINUTES * 60
@@ -138,15 +147,17 @@ class Manager:
             try:
                 self._draw(job)
                 state = "done"
-                self.seconds = time.time() - job.started
-                log.info("image créée en %.0f s", self.seconds)  # jamais la description
+                self.seconds[job.photo is not None] = time.time() - job.started
+                log.info("image créée en %.0f s", time.time() - job.started)  # jamais la description
             except EngineError as exc:
                 log.error("%s", exc)
             except Exception:
                 log.exception("erreur imprévue")
+            finally:
+                job.reference.unlink(missing_ok=True)
             with self.lock:
                 job.state = "cancelled" if job.cancel.is_set() else state
-                job.ended = time.time()
+                job.ended, job.photo = time.time(), None
                 self.current = None
 
     def _draw(self, job: Job) -> None:
@@ -165,11 +176,14 @@ class Manager:
             "--diffusion-model", str(config.MODELS_DIR / "dit.gguf"),
             "--llm", str(config.MODELS_DIR / "llm.gguf"),
             "--vae", str(config.MODELS_DIR / "vae.safetensors"),
-            "--prompt", prompts.build(job.description, job.style),
+            "--prompt", prompts.character(job.style, job.seed) if job.photo else prompts.build(job.description, job.style),
             "--cfg-scale", "1.0", "--steps", str(config.STEPS), "--seed", str(job.seed),
             "--width", str(config.SIDE), "--height", str(config.SIDE),
             "--output", str(job.path),
         ]
+        if job.photo:
+            job.reference.write_bytes(job.photo)
+            command += ["--ref-image", str(job.reference)]
         env = dict(os.environ)
         if device == "cpu":
             env["GGML_VK_VISIBLE_DEVICES"] = ""  # cache tous les GPU
@@ -193,5 +207,7 @@ class Manager:
                     process.kill()
                     process.wait()
         if process.returncode or not job.path.exists():
-            tail = journal.read_text(errors="replace")[-2000:].replace(job.description, "…")
+            tail = journal.read_text(errors="replace")[-2000:]
+            if job.description:
+                tail = tail.replace(job.description, "…")
             raise EngineError(f"sd-cli s'est arrêté avec le code {process.returncode} :\n{tail}")

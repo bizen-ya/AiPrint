@@ -18,3 +18,6 @@ TIMEOUT = int(os.environ.get("AIPRINT_TIMEOUT", "1800"))  # secondes par image
 
 MAX_QUEUE = int(os.environ.get("AIPRINT_MAX_QUEUE", "10"))
 KEEP_MINUTES = float(os.environ.get("AIPRINT_KEEP_MINUTES", "1440"))
+
+# Photo à changer en personnage, en octets.
+MAX_PHOTO = 1000 * 1000

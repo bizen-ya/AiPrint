@@ -32,6 +32,10 @@ final class Prefs {
     boolean slow() { return p.getBoolean("slow", false); }
     void setSlow(boolean v) { p.edit().putBoolean("slow", v).apply(); }
 
+    /** Page du mode créatif ; l'enfant a la sienne. */
+    String creation(boolean kid) { return p.getString(kid ? "creation_enfant" : "creation", ""); }
+    void setCreation(boolean kid, String json) { p.edit().putString(kid ? "creation_enfant" : "creation", json).apply(); }
+
     boolean kidsMode() { return p.getBoolean("kids", false); }
     void setKidsMode(boolean v) { p.edit().putBoolean("kids", v).commit(); }
 

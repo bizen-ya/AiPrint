@@ -17,7 +17,8 @@ prompt = a[a.index("--prompt") + 1]
 gpu = os.environ.get("GGML_VK_VISIBLE_DEVICES") != ""
 if "lent" in prompt: time.sleep(60)
 if "casse" in prompt or ("gpu-en-panne" in prompt and gpu): sys.exit(3)
-open(a[a.index("--output") + 1], "wb").write(b"\\x89PNG" + prompt.encode())
+photo = open(a[a.index("--ref-image") + 1], "rb").read() if "--ref-image" in a else b""
+open(a[a.index("--output") + 1], "wb").write(b"\\x89PNG" + prompt.encode() + photo)
 """)
 engine.chmod(engine.stat().st_mode | stat.S_IEXEC)
 os.environ |= {"AIPRINT_CODE_FILE": str(folder / "code"), "AIPRINT_ENGINE": str(engine),
@@ -26,7 +27,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from server.main import app  # noqa: E402
+from server import config, prompts  # noqa: E402
+from server.main import app, manager  # noqa: E402
 
 OK = {"Authorization": "Bearer ABCD EFGH-ijkl-mnop"}
 
@@ -67,6 +69,33 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(self.client.get(f"/api/images/{id}/image").status_code, 401)
         self.assertEqual(self.client.delete(f"/api/images/{id}", headers=OK).status_code, 204)
         self.assertEqual(self.client.get(f"/api/images/{id}", headers=OK).status_code, 404)
+
+    def test_every_style(self):
+        for style in prompts.STYLES:
+            id = self.ask("un chat", style=style).json()["id"]
+            self.wait(id, "done")
+
+    def test_character_from_photo(self):
+        def send(photo, style="manga", headers=OK):
+            return self.client.post(f"/api/characters?style={style}", content=photo, headers=headers)
+        photo = b"\xff\xd8\xff" + b"photo" * 100
+        id = send(photo).json()["id"]
+        self.wait(id, "done")
+        image = self.client.get(f"/api/images/{id}/image", headers=OK).content
+        self.assertIn(b"manga", image)
+        self.assertTrue(image.endswith(photo))
+        self.assertEqual(list((folder / "travail").glob("*.jpg")), [])  # la photo n'est pas gardée
+        self.assertIsNone(manager.get(id).photo)
+        self.assertEqual(send(photo, headers={}).status_code, 401)
+        self.assertEqual(send(photo, style="trait").status_code, 422)
+        self.assertEqual(send(b"GIF89a").status_code, 422)
+        self.assertEqual(send(photo + b"x" * config.MAX_PHOTO).status_code, 413)
+
+    def test_every_character(self):
+        for style in prompts.CHARACTERS:
+            for seed in range(len(prompts.ANIMALS)):
+                self.assertNotIn("{", prompts.character(style, seed))
+        self.assertIn("cartoon cat", prompts.character("animal", 1))
 
     def test_cpu_replaces_a_broken_gpu(self):
         self.wait(self.ask("gpu-en-panne").json()["id"], "done")

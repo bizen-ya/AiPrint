@@ -43,6 +43,7 @@ final class Vignettes {
     /** Distingue la demande de cet écran de celle des autres. */
     private final String slot;
     private boolean visible;
+    private Characters characters;
 
     Vignettes(Activity activity, Host host, String slot) {
         this.slot = slot;
@@ -76,6 +77,13 @@ final class Vignettes {
 
     void close() { network.shutdown(); }
 
+    /** Personnage d'après une photo, si le serveur est réglé et libre. */
+    private void askPhoto() {
+        if (characters != null) characters.choose();
+    }
+
+    void setCharacters(Characters c) { characters = c; }
+
     /** Demande une description, après avoir réglé l'adresse du serveur si besoin. */
     void ask(String description, int style) {
         if (pending() != null) {
@@ -97,7 +105,10 @@ final class Vignettes {
             @Override public void set(int v) { chosen[0] = v; }
         }), ui.full(12));
         l.addView(ui.label(activity.getString(R.string.ia_private), 13, R.color.on_panel_soft), ui.full(12));
-        final AlertDialog d = dialog(R.string.ia_title, l, R.string.ia_create).create();
+        final AlertDialog d = dialog(R.string.ia_title, l, R.string.ia_create)
+                .setNeutralButton(R.string.ia_photo, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface x, int i) { askPhoto(); }
+                }).create();
         d.setOnShowListener(new DialogInterface.OnShowListener() {
             @Override public void onShow(DialogInterface x) {
                 d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener() {
@@ -189,12 +200,33 @@ final class Vignettes {
     boolean isDrawing() { return pending() != null; }
 
     void create(final String description, final int style) {
+        send(description, style, new Request() {
+            @Override public DrawingClient.State send(DrawingClient c) throws DrawingException {
+                return c.create(description, DrawingClient.STYLES[style]);
+            }
+        });
+    }
+
+    /** Personnage d'après une photo. */
+    void create(final byte[] jpeg, final String style) {
+        send("", 0, new Request() {
+            @Override public DrawingClient.State send(DrawingClient c) throws DrawingException {
+                return c.createCharacter(jpeg, style);
+            }
+        });
+    }
+
+    private interface Request {
+        DrawingClient.State send(DrawingClient c) throws DrawingException;
+    }
+
+    private void send(final String description, final int style, final Request request) {
         host.onVignetteProgress(activity.getString(R.string.ia_sending), -1);
         final DrawingClient client = client();
         network.execute(new Runnable() {
             @Override public void run() {
                 try {
-                    DrawingClient.State s = client.create(description, DrawingClient.STYLES[style]);
+                    DrawingClient.State s = request.send(client);
                     prefs.edit().putString(slot + "pending", s.id).putString(slot + "description", description)
                             .putInt(slot + "style", style).apply();
                     progress(s);
@@ -271,7 +303,7 @@ final class Vignettes {
         });
     }
 
-    private void fail(final int message) {
+    void fail(final int message) {
         prefs.edit().remove(slot + "pending").apply();
         main.post(new Runnable() {
             @Override public void run() {
