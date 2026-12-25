@@ -5,7 +5,6 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -43,7 +42,9 @@ import org.bizen.aiprint.printer.MonoImage;
 /** Mode enfant : des dessins à choisir, des mots à combiner, et rien à régler. */
 public final class KidsActivity extends LocalizedActivity implements PrintFlow.Host, Vignettes.Host {
     private static final int INK = 0xFF1B1D22;
-    private static final int[] PASTELS = {0xFFFFD9A8, 0xFFBFE8C4, 0xFFB9DCF7, 0xFFF9C9DD, 0xFFFFEB9C, 0xFFD6CCF5, 0xFFB5E9E3};
+    /** Onglets : créer, dessins, activités, mes dessins. */
+    private static final String[] TAB_ICONS = {"🪄", "🎨", "🎲", "💖"};
+    private static final int[] TAB_NAMES = {R.string.kids_tab_create, R.string.kids_tab_draw, R.string.kids_tab_play, R.string.kids_gallery};
 
     /** Un écran, qu'on peut reconstruire quand la tablette tourne. */
     private abstract static class Screen {
@@ -83,6 +84,8 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     private Characters characters;
 
     private ViewGroup body;
+    private LinearLayout nav;
+    private int tab;
     private TextView title, waitLabel, waitAction;
     private View back, exit, waitWheel;
     private LinearLayout waitBar;
@@ -95,7 +98,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     // Mots choisis
     private final List<Catalog.Word> who = new ArrayList<>(), with = new ArrayList<>();
     private Catalog.Word how, where;
-    private int drawStyle, frescoLength = 1;
+    private int drawStyle, frescoLength = 1, step;
     private View heroBanner;
 
     @Override
@@ -109,7 +112,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         characters = new Characters(this, vignettes);
         prefs.setKidsMode(true);
         setContentView(frame());
-        open(home());
+        open(tab(0));
         String ready = state == null ? getIntent().getStringExtra(ImagesActivity.IMAGE) : null;
         if (ready != null && gallery.files().contains(ready)) { // ouvert depuis l'annonce
             vignettes.seen();
@@ -144,22 +147,27 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     private View frame() {
         LinearLayout root = ui.column();
         LinearLayout bar = ui.row();
-        bar.setBackgroundColor(ui.color(R.color.panel));
-        bar.setPadding(ui.dp(8), ui.dp(6), ui.dp(8), ui.dp(6));
-        back = ui.icon(R.drawable.ic_back, R.string.kids_back, R.color.accent);
-        back.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(56), ui.dp(56)));
+        bar.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(6));
+        back = ui.icon(R.drawable.ic_back, R.string.kids_back, R.color.on_panel);
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ui.dp(56), ui.dp(56));
+        bp.rightMargin = ui.dp(14);
+        back.setLayoutParams(bp);
+        back.setBackground(ui.touchable(R.color.panel, 28));
+        ui.shadow(back, 1.5f);
         back.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { goBack(); }
         });
         bar.addView(back);
-        title = ui.label("", 22, R.color.on_panel);
-        title.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+        title = ui.title("", 28);
         title.setMaxLines(2);
         title.setGravity(Gravity.CENTER_VERTICAL);
-        title.setPadding(ui.dp(10), 0, 0, 0);
-        title.setAutoSizeTextTypeUniformWithConfiguration(14, 22, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-        bar.addView(title, new LinearLayout.LayoutParams(0, ui.dp(56), 1));
+        title.setAutoSizeTextTypeUniformWithConfiguration(15, 28, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        bar.addView(title, new LinearLayout.LayoutParams(0, ui.dp(64), 1));
         exit = ui.button(R.string.kids_exit, false);
+        exit.setBackground(ui.touchable(R.color.panel, 24));
+        ((TextView) exit).setTextSize(14);
+        ((TextView) exit).setTextColor(ui.color(R.color.on_panel_soft));
+        exit.setPadding(ui.dp(14), 0, ui.dp(14), 0);
         exit.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { leave(); }
         });
@@ -170,19 +178,74 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         root.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         waitBar = ui.row();
-        waitBar.setBackgroundColor(ui.color(R.color.on_panel));
-        waitBar.setPadding(ui.dp(16), ui.dp(4), ui.dp(8), ui.dp(4));
-        waitBar.setMinimumHeight(ui.dp(56));
-        waitWheel = new ProgressBar(this);
+        waitBar.setPadding(ui.dp(16), ui.dp(6), ui.dp(8), ui.dp(6));
+        waitBar.setMinimumHeight(ui.dp(60));
+        ProgressBar wheel = new ProgressBar(this);
+        wheel.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.color(R.color.on_notice_action)));
+        waitWheel = wheel;
         waitBar.addView(waitWheel, new LinearLayout.LayoutParams(ui.dp(28), ui.dp(28)));
-        waitLabel = ui.label("", 16, R.color.panel);
+        waitLabel = ui.label("", 16, R.color.on_notice);
+        waitLabel.setTypeface(ui.bold());
         waitLabel.setPadding(ui.dp(12), ui.dp(6), ui.dp(8), ui.dp(6));
         waitBar.addView(waitLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         waitAction = ui.button(R.string.kids_see, true);
         waitBar.addView(waitAction);
         waitBar.setVisibility(View.GONE);
-        root.addView(waitBar);
+        root.addView(waitBar, ui.floating(waitBar));
+
+        nav = ui.row();
+        ui.sheet(nav);
+        nav.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(10));
+        nav.setGravity(Gravity.CENTER);
+        for (int i = 0; i < TAB_NAMES.length; i++) {
+            final int index = i;
+            LinearLayout t = ui.column();
+            t.setGravity(Gravity.CENTER);
+            t.setAccessibilityDelegate(new Ui.ButtonRole());
+            t.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { choose(index); }
+            });
+            ImageView icon = new ImageView(this);
+            icon.setPadding(ui.dp(18), ui.dp(5), ui.dp(18), ui.dp(5));
+            t.addView(icon, new LinearLayout.LayoutParams(ui.dp(68), ui.dp(40)));
+            TextView name = ui.label(getString(TAB_NAMES[i]), 14, R.color.on_panel_soft);
+            name.setGravity(Gravity.CENTER);
+            name.setMaxLines(1);
+            name.setAutoSizeTextTypeUniformWithConfiguration(9, 14, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            LinearLayout.LayoutParams np = ui.full(3);
+            np.height = ui.dp(22);
+            t.addView(name, np);
+            nav.addView(t, new LinearLayout.LayoutParams(Math.min(ui.dp(150), (getResources().getDisplayMetrics().widthPixels - ui.dp(16)) / 4),
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        root.addView(nav);
         return root;
+    }
+
+    /** Change d'onglet, en oubliant les écrans ouverts dans le précédent. */
+    private void choose(int index) {
+        if (printing.isBusy()) return;
+        if (messageShown) hide.run();
+        tab = index;
+        stack.clear();
+        stack.push(tab(index));
+        show();
+    }
+
+    private Screen tab(int index) { return index == 0 ? create() : index == 1 ? themes() : index == 2 ? activities() : gallery(); }
+
+    private void paintTabs() {
+        for (int i = 0; i < nav.getChildCount(); i++) {
+            ViewGroup t = (ViewGroup) nav.getChildAt(i);
+            boolean on = i == tab;
+            t.setSelected(on);
+            ImageView icon = (ImageView) t.getChildAt(0);
+            icon.setBackground(on ? ui.round(R.color.primary, 20) : null);
+            icon.setImageDrawable(new IconDrawable(KidsArt.iconFont(this), TAB_ICONS[i], ui.color(on ? R.color.on_primary : R.color.on_panel_soft)));
+            TextView name = (TextView) t.getChildAt(1);
+            name.setTextColor(ui.color(on ? R.color.on_panel : R.color.on_panel_soft));
+            name.setTypeface(on ? ui.black() : ui.bold());
+        }
     }
 
     private void open(Screen s) {
@@ -200,12 +263,17 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         title.setText(s.title);
         back.setVisibility(stack.size() > 1 ? View.VISIBLE : View.GONE);
         exit.setVisibility(stack.size() > 1 ? View.GONE : View.VISIBLE);
+        nav.setVisibility(stack.size() > 1 ? View.GONE : View.VISIBLE);
+        paintTabs();
+        body.getChildAt(0).setAlpha(0);
+        body.getChildAt(0).animate().alpha(1).setDuration(140);
     }
 
     private void goBack() {
         if (printing.isBusy()) return;
         if (stack.size() < 2) {
-            leave();
+            if (tab == 0) leave();
+            else choose(0);
             return;
         }
         stack.pop();
@@ -249,43 +317,59 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
 
     // ---- Tuiles
 
-    private Drawable pastel(int color, boolean chosen) {
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(color);
-        d.setCornerRadius(ui.dp(22));
-        if (chosen) d.setStroke(ui.dp(5), ui.color(R.color.accent));
+    /** Carte blanche ; choisie, elle prend la couleur d'accent. */
+    private Drawable back(boolean chosen) {
+        GradientDrawable d = ui.round(chosen ? R.color.tint : R.color.panel, 24);
+        if (chosen) d.setStroke(ui.dp(4), ui.color(R.color.primary));
         return d;
     }
 
-    private LinearLayout tile(String icon, String name, int color, int iconDp, View.OnClickListener onClick) {
+    /** Dessin en couleur sur sa pastille, dans une carte. {@code tone} : une des six teintes. */
+    private float scale() { return getResources().getConfiguration().smallestScreenWidthDp >= 600 ? 1.35f : 1; }
+
+    private LinearLayout tile(String icon, String name, int tone, int iconDp, View.OnClickListener onClick) {
         LinearLayout t = ui.column();
-        t.setGravity(Gravity.CENTER);
-        t.setPadding(ui.dp(6), ui.dp(12), ui.dp(6), ui.dp(10));
-        t.setBackground(pastel(color, false));
+        t.setGravity(Gravity.CENTER_HORIZONTAL);
+        t.setPadding(ui.dp(9), ui.dp(9), ui.dp(9), ui.dp(11));
+        t.setBackground(back(false));
+        t.setForeground(ripple(24));
+        ui.shadow(t, 1.5f);
         t.setAccessibilityDelegate(new Ui.ButtonRole());
         t.setOnClickListener(onClick);
-        ImageView i = new ImageView(this);
-        i.setImageDrawable(new IconDrawable(KidsArt.iconFont(this), icon, INK));
-        i.setScaleType(ImageView.ScaleType.FIT_XY);
-        t.addView(i, new LinearLayout.LayoutParams(ui.dp(iconDp), ui.dp(iconDp)));
-        TextView l = ui.label(name, 15, R.color.ink);
-        l.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        l.setGravity(Gravity.CENTER);
-        l.setMaxLines(2);
-        l.setMinLines(name.indexOf(' ') > 0 && name.length() > 11 ? 2 : 1);
+        t.addView(art(icon, tone, 17, 11), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(iconDp * scale() + 22)));
+        TextView l = ui.label(name, scale() > 1 ? 17 : 15, R.color.on_panel);
+        l.setTypeface(ui.bold());
+        l.setGravity(Gravity.CENTER_HORIZONTAL);
+        l.setMaxLines(3);
+        l.setMinLines(scale() == 1 && name.indexOf(' ') > 0 && name.length() > 11 ? 2 : 1);
         t.addView(l, ui.full(8));
         return t;
     }
 
+    private ImageView art(String icon, int tone, float radiusDp, float paddingDp) {
+        ImageView i = new ImageView(this);
+        i.setImageDrawable(new IconDrawable(KidsArt.iconFont(this), icon, ui.color(Ui.mark(tone))));
+        i.setBackground(ui.round(Ui.swatch(tone), radiusDp));
+        int p = ui.dp(paddingDp);
+        i.setPadding(p, p, p, p);
+        i.setScaleType(ImageView.ScaleType.FIT_XY);
+        return i;
+    }
+
+    private Drawable ripple(float radiusDp) {
+        return new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22B84A24), null, ui.round(R.color.panel, radiusDp));
+    }
+
     /** Range des tuiles en colonnes d'au moins {@code minDp}. */
     private View grid(List<? extends View> tiles, int minDp) {
-        int columns = Math.max(3, (getResources().getConfiguration().screenWidthDp - 24) / minDp);
+        int columns = Math.max(minDp >= 150 && getResources().getConfiguration().fontScale > 1.15f ? 2 : 3,
+                (int) ((getResources().getConfiguration().screenWidthDp - 32) / (minDp * scale())));
         LinearLayout l = ui.column();
         LinearLayout row = null;
         for (int i = 0; i < tiles.size(); i++) {
             if (i % columns == 0) {
                 row = new LinearLayout(this);
-                l.addView(row, ui.full(i == 0 ? 0 : 10));
+                l.addView(row, ui.full(i == 0 ? 0 : 12));
             }
             fitWords(tiles.get(i), columns);
             row.addView(tiles.get(i), cell(i % columns));
@@ -298,7 +382,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     private void fitWords(View tile, int columns) {
         if (((ViewGroup) tile).getChildCount() < 2) return;
         TextView t = (TextView) ((ViewGroup) tile).getChildAt(1);
-        int room = (getResources().getDisplayMetrics().widthPixels - ui.dp(24 + 10 * (columns - 1))) / columns - ui.dp(14);
+        int room = (getResources().getDisplayMetrics().widthPixels - ui.dp(32 + 12 * (columns - 1))) / columns - ui.dp(20);
         float longest = 0;
         for (String word : t.getText().toString().split(" ")) longest = Math.max(longest, t.getPaint().measureText(word));
         if (longest > room) t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, t.getTextSize() * room / longest);
@@ -306,15 +390,16 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
 
     private LinearLayout.LayoutParams cell(int column) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
-        if (column > 0) p.leftMargin = ui.dp(10);
+        if (column > 0) p.leftMargin = ui.dp(12);
         return p;
     }
 
     private View scrolling(View... views) {
         ScrollView s = new ScrollView(this);
         LinearLayout l = ui.column();
-        l.setPadding(ui.dp(12), ui.dp(14), ui.dp(12), ui.dp(20));
-        for (int i = 0; i < views.length; i++) if (views[i] != null) l.addView(views[i], ui.full(i == 0 ? 0 : 12));
+        l.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(24));
+        s.setVerticalScrollBarEnabled(false);
+        for (int i = 0; i < views.length; i++) if (views[i] != null) l.addView(views[i], ui.full(i == 0 ? 0 : 14));
         s.addView(l);
         return s;
     }
@@ -328,75 +413,149 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
 
     // ---- Accueil et thèmes
 
-    private Screen home() {
+    /** Premier onglet : tout ce qu'on invente. */
+    private Screen create() {
         return new Screen(getString(R.string.kids_home)) {
             @Override View build() {
-                View words = banner(R.drawable.ic_sparkle, R.string.kids_words, R.string.kids_words_hint,
-                        new View.OnClickListener() {
-                    @Override public void onClick(View v) { open(words()); }
+                boolean wide = getResources().getConfiguration().screenWidthDp >= 600;
+                View words = feature(wide);
+                View fresco = card(1, "🏰", "🐉", "🌟", R.string.kids_fresco, R.string.kids_fresco_hint, wide, new View.OnClickListener() {
+                    @Override public void onClick(View v) { open(frescoWords()); }
                 });
-                View hero = banner(R.drawable.ic_smile, R.string.kids_hero, R.string.kids_hero_hint, new View.OnClickListener() {
+                heroBanner = card(3, "🧙", "📷", "🌟", R.string.kids_hero, R.string.kids_hero_hint, wide, new View.OnClickListener() {
                     @Override public void onClick(View v) {
                         if (!vignettes.isReady()) say(R.string.kids_hero_no_server);
                         else if (vignettes.isDrawing()) onVignetteError(R.string.kids_busy);
                         else characters.choose();
                     }
                 });
-
-                List<View> tiles = new ArrayList<>();
-                tiles.add(tile(Catalog.WORKSHOP, getString(R.string.kids_workshop), pastel(6), 60, new View.OnClickListener() {
+                View workshop = card(2, Catalog.WORKSHOP, "🌸", "💎", R.string.kids_workshop, R.string.kids_workshop_hint, wide, new View.OnClickListener() {
                     @Override public void onClick(View v) {
-                        startActivity(new Intent(KidsActivity.this, CreationActivity.class)
-                                .putExtra(CreationActivity.FROM_KIDS, true));
+                        startActivity(new Intent(KidsActivity.this, CreationActivity.class).putExtra(CreationActivity.FROM_KIDS, true));
                     }
-                }));
-                if (gallery.count() > 0) add(tiles, Catalog.GALLERY, gallery());
+                });
+                View lucky = card(4, "🎁", "🎈", "🎉", R.string.kids_surprise, R.string.kids_lucky_hint, wide, new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        Catalog.Theme t = Catalog.THEMES[random.nextInt(Catalog.THEMES.length)];
+                        open(drawing(t.drawings[random.nextInt(t.drawings.length)]));
+                    }
+                });
+                onServerChanged();
+                return scrolling(words, pair(fresco, heroBanner), pair(workshop, lucky));
+            }
+
+            private View pair(View a, View b) {
+                LinearLayout row = new LinearLayout(KidsActivity.this);
+                row.addView(a, cell(0));
+                row.addView(b, cell(1));
+                return row;
+            }
+
+            /** Le bouton principal de l'application. */
+            private View feature(boolean wide) {
+                LinearLayout b = ui.row();
+                b.setPadding(ui.dp(wide ? 28 : 20), ui.dp(wide ? 26 : 18), ui.dp(wide ? 28 : 16), ui.dp(wide ? 26 : 18));
+                b.setBackground(ui.touchable(R.color.primary, 28));
+                ui.shadow(b, 2);
+                b.setAccessibilityDelegate(new Ui.ButtonRole());
+                LinearLayout text = ui.column();
+                TextView big = ui.title(getString(R.string.kids_words), wide ? 34 : 24);
+                big.setTextColor(ui.color(R.color.on_primary));
+                text.addView(big);
+                text.addView(ui.label(getString(R.string.kids_words_hint), wide ? 19 : 15, R.color.on_primary), ui.full(6));
+                b.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                b.addView(picture("🦄", "🚀", "🌟", R.color.on_primary), new LinearLayout.LayoutParams(ui.dp(wide ? 260 : 108), ui.dp(wide ? 170 : 100)));
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) { open(words()); }
+                });
+                return b;
+            }
+
+            private View card(int tone, String big, String left, String right, int name, int hint, boolean wide, View.OnClickListener onClick) {
+                LinearLayout t = ui.column();
+                t.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(16));
+                t.setBackground(back(false));
+                t.setForeground(ripple(24));
+                ui.shadow(t, 1.5f);
+                t.setAccessibilityDelegate(new Ui.ButtonRole());
+                t.setOnClickListener(onClick);
+                View art = picture(big, left, right, Ui.mark(tone));
+                art.setBackground(ui.round(Ui.swatch(tone), 18));
+                t.addView(art, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(wide ? Math.max(150, Math.min(230, getResources().getConfiguration().screenHeightDp * 0.17f)) : 104)));
+                TextView l = ui.title(getString(name), wide ? 21 : 17);
+                l.setPadding(ui.dp(4), 0, ui.dp(4), 0);
+                t.addView(l, ui.full(12));
+                if (wide) {
+                    TextView h = ui.label(getString(hint), 15, R.color.on_panel_soft);
+                    h.setPadding(ui.dp(4), 0, ui.dp(4), 0);
+                    t.addView(h, ui.full(4));
+                }
+                return t;
+            }
+
+            /** Un grand dessin entre deux petits. */
+            private View picture(final String big, final String left, final String right, int colorRes) {
+                final android.graphics.Typeface font = KidsArt.iconFont(KidsActivity.this);
+                final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                p.setColor(ui.color(colorRes));
+                return new View(KidsActivity.this) {
+                    @Override protected void onDraw(android.graphics.Canvas c) {
+                        float w = getWidth(), h = getHeight(), side = Math.min(h * 0.72f, w * 0.5f), small = Math.min(h * 0.32f, w * 0.22f);
+                        float x = (w - side) / 2, gap = Math.min(x - small - w * 0.02f, h * 0.16f);
+                        c.drawPath(KidsArt.iconPath(font, big, box(x, (h - side) / 2, side)), p);
+                        c.save();
+                        c.rotate(-12, x - gap - small / 2, h * 0.28f);
+                        c.drawPath(KidsArt.iconPath(font, left, box(x - gap - small, h * 0.12f, small)), p);
+                        c.restore();
+                        c.save();
+                        c.rotate(12, x + side + gap + small / 2, h * 0.76f);
+                        c.drawPath(KidsArt.iconPath(font, right, box(x + side + gap, h * 0.6f, small)), p);
+                        c.restore();
+                    }
+
+                    private android.graphics.RectF box(float x, float y, float side) { return new android.graphics.RectF(x, y, x + side, y + side); }
+                };
+            }
+        };
+    }
+
+    /** Deuxième onglet : des dessins prêts à imprimer. */
+    private Screen themes() {
+        return new Screen(getString(R.string.kids_tab_draw)) {
+            @Override View build() {
+                List<View> tiles = new ArrayList<>();
                 for (Catalog.Theme t : Catalog.THEMES) add(tiles, t.icon, drawings(t));
                 add(tiles, Catalog.MANDALA, mandalas());
+                return scrolling(grid(tiles, 150));
+            }
+        };
+    }
+
+    /** Troisième onglet : à jouer, à découper, à offrir. */
+    private Screen activities() {
+        return new Screen(getString(R.string.kids_tab_play)) {
+            @Override View build() {
+                List<View> tiles = new ArrayList<>();
                 add(tiles, Catalog.MAZE, mazes());
                 add(tiles, Catalog.GAMES, games());
                 add(tiles, Catalog.NAME, names());
                 add(tiles, Catalog.DIPLOMA, diplomas());
                 add(tiles, Catalog.BOOKMARK, bookmarks());
-                View fresco = banner(R.drawable.ic_image, R.string.kids_fresco, R.string.kids_fresco_hint, new View.OnClickListener() {
-                    @Override public void onClick(View v) { open(frescoWords()); }
-                });
-                heroBanner = hero;
-                onServerChanged();
-                return scrolling(words, fresco, hero, grid(tiles, 150));
-            }
-
-            private View banner(int icon, int name, int hint, View.OnClickListener onClick) {
-                LinearLayout b = ui.row();
-                b.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(14));
-                b.setBackground(ui.touchable(R.color.accent, 24));
-                b.setAccessibilityDelegate(new Ui.ButtonRole());
-                ImageView i = new ImageView(KidsActivity.this);
-                i.setImageResource(icon);
-                i.setImageTintList(android.content.res.ColorStateList.valueOf(ui.color(R.color.on_accent)));
-                b.addView(i, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-                LinearLayout text = ui.column();
-                TextView big = ui.label(getString(name), 21, R.color.on_accent);
-                big.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
-                text.addView(big);
-                text.addView(ui.label(getString(hint), 15, R.color.on_accent));
-                text.setPadding(ui.dp(14), 0, 0, 0);
-                b.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-                b.setOnClickListener(onClick);
-                return b;
-            }
-
-            private void add(List<View> tiles, String icon, final Screen s) {
-                tiles.add(tile(icon, s.title, pastel(tiles.size()), 60, new View.OnClickListener() {
-                    @Override public void onClick(View v) { open(s); }
-                }));
+                return scrolling(grid(tiles, 180));
             }
         };
     }
 
+    private void add(List<View> tiles, String icon, final Screen s) {
+        tiles.add(tile(icon, s.title, pastel(tiles.size()), 72, new View.OnClickListener() {
+            @Override public void onClick(View v) { open(s); }
+        }));
+    }
+
     private String name(String french) { return Names.of(this, french); }
 
-    private static int pastel(int i) { return PASTELS[i % PASTELS.length]; }
+    /** Teinte d'une tuile, pour que ses voisines soient différentes. */
+    private static int pastel(int i) { return i % 6; }
 
     private Screen drawings(final Catalog.Theme theme) {
         return new Screen(name(theme.name)) {
@@ -421,18 +580,25 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                         @Override MonoImage draw(KidsArt a, long seed) { return a.mandala(seed); }
                     };
                     sheet.first = 100 + i;
-                    LinearLayout t = tile(Catalog.MANDALA, getString(R.string.kids_mandala, i + 1), pastel(i), 84,
+                    LinearLayout t = tile(Catalog.MANDALA, getString(R.string.kids_mandala, i + 1), pastel(i), 104,
                             new View.OnClickListener() {
                         @Override public void onClick(View v) {
                             open(preview(getString(R.string.kids_mandalas), sheet));
                         }
                     });
-                    ((ImageView) t.getChildAt(0)).setImageBitmap(BlockRenderer.preview(art.mandala(sheet.first), INK));
+                    picture((ImageView) t.getChildAt(0), BlockRenderer.preview(art.mandala(sheet.first), INK));
                     tiles.add(t);
                 }
                 return scrolling(grid(tiles, 130));
             }
         };
+    }
+
+    /** Montre l'image elle-même, sur du papier blanc. */
+    private void picture(ImageView into, Bitmap b) {
+        into.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        into.setBackground(ui.round(R.color.paper, 17));
+        into.setImageBitmap(b);
     }
 
     private Screen mazes() {
@@ -486,6 +652,8 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         String name = prefs.kidName();
         TextView b = ui.button(R.string.kids_name_none, false);
         if (!name.isEmpty()) b.setText(getString(R.string.kids_name_button, name));
+        b.setBackground(ui.touchable(R.color.panel, 18));
+        ui.shadow(b, 1.5f);
         b.setMinHeight(ui.dp(56));
         b.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { askName(null); }
@@ -584,18 +752,41 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         return new Screen(getString(R.string.kids_gallery)) {
             @Override View build() {
                 List<View> tiles = new ArrayList<>();
+                if (gallery.count() == 0) return emptyGallery();
                 for (final String file : gallery.files()) {
-                    LinearLayout t = tile(Catalog.GALLERY, "", 0xFFFFFFFF, 96, new View.OnClickListener() {
+                    LinearLayout t = tile(Catalog.GALLERY, "", 0, 116, new View.OnClickListener() {
                         @Override public void onClick(View v) { open(saved(file)); }
                     });
                     t.removeViewAt(1);
+                    t.setPadding(ui.dp(9), ui.dp(9), ui.dp(9), ui.dp(9));
                     thumbnail(file, (ImageView) t.getChildAt(0));
                     t.setContentDescription(getString(R.string.kids_gallery) + " " + (tiles.size() + 1));
                     tiles.add(t);
                 }
-                return scrolling(grid(tiles, 130));
+                return scrolling(grid(tiles, 170));
             }
         };
+    }
+
+    private View emptyGallery() {
+        LinearLayout l = ui.column();
+        l.setGravity(Gravity.CENTER);
+        l.setPadding(ui.dp(32), 0, ui.dp(32), ui.dp(24));
+        l.addView(art(Catalog.GALLERY, 0, 44, 32), new LinearLayout.LayoutParams(ui.dp(140), ui.dp(140)));
+        TextView t = ui.label(getString(R.string.kids_gallery_empty), 18, R.color.on_panel_soft);
+        t.setGravity(Gravity.CENTER);
+        l.addView(t, ui.full(18));
+        TextView go = ui.button(R.string.kids_words, true);
+        go.setMinHeight(ui.dp(60));
+        go.setTextSize(18);
+        go.setPadding(ui.dp(28), 0, ui.dp(28), 0);
+        go.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { open(words()); }
+        });
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        p.topMargin = ui.dp(18);
+        l.addView(go, p);
+        return l;
     }
 
     private void thumbnail(final String file, final ImageView into) {
@@ -604,7 +795,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
             @Override public void run() {
                 final Bitmap b = gallery.thumbnail(file);
                 main.post(new Runnable() {
-                    @Override public void run() { into.setImageBitmap(b); }
+                    @Override public void run() { picture(into, b); }
                 });
             }
         });
@@ -660,8 +851,8 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 desk.setGravity(Gravity.CENTER_HORIZONTAL);
                 desk.setPadding(ui.dp(20), ui.dp(18), ui.dp(20), ui.dp(18));
                 final ImageView paper = new ImageView(KidsActivity.this);
-                paper.setBackgroundColor(ui.color(R.color.paper));
-                paper.setElevation(ui.dp(3));
+                paper.setBackground(ui.round(R.color.paper, 8));
+                ui.shadow(paper, 6);
                 paper.setAdjustViewBounds(true);
                 paper.setPadding(ui.dp(12), ui.dp(16), ui.dp(12), ui.dp(16));
                 paper.setContentDescription(title);
@@ -680,15 +871,15 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                     under.topMargin = ui.dp(12);
                     if (sheet.file == null) desk.addView(nameButton(), under);
                 } else {
-                    int width = Math.min(ui.dp(420), getResources().getDisplayMetrics().widthPixels - ui.dp(40));
+                    int width = Math.min(ui.dp(420 * scale()), getResources().getDisplayMetrics().widthPixels - ui.dp(40));
                     desk.addView(paper, new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT));
                 }
                 scroll.addView(desk);
                 l.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
                 LinearLayout bottom = ui.column();
-                bottom.setBackgroundColor(ui.color(R.color.panel));
-                bottom.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
+                ui.sheet(bottom);
+                bottom.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(16));
                 if (format != null)
                     bottom.addView(ui.choices(new int[]{R.string.kids_format_big, R.string.kids_format_small,
                             R.string.kids_format_card}, format[0], new Ui.OnValue() {
@@ -717,18 +908,25 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                     row.addView(delete);
                 }
                 TextView print = ui.button(R.string.kids_print, true);
-                print.setTextSize(20);
+                print.setTextSize(21);
                 print.setMinHeight(ui.dp(64));
                 print.setOnClickListener(new View.OnClickListener() {
                     @Override public void onClick(View v) { print(sheet, seed); }
                 });
-                row.addView(print, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                row.addView(print, main(row));
                 bottom.addView(row, ui.full(format == null ? 0 : 10));
                 l.addView(bottom);
                 draw(sheet, seed, paper);
                 return l;
             }
         };
+    }
+
+    /** Place du bouton principal, écarté de ceux qui le précèdent. */
+    private LinearLayout.LayoutParams main(LinearLayout row) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        if (row.getChildCount() > 0) p.leftMargin = ui.dp(10);
+        return p;
     }
 
     private void draw(final Sheet sheet, final long seed, final ImageView paper) {
@@ -778,7 +976,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 tiles.clear();
                 LinearLayout l = ui.column();
                 for (final Fresco.World w : Fresco.WORLDS) {
-                    View t = tile(w.icon, name(w.name), pastel(0), 60, new View.OnClickListener() {
+                    View t = tile(w.icon, name(w.name), pastel(tiles.size()), 60, new View.OnClickListener() {
                         @Override public void onClick(View v) {
                             if (!picked.remove(w)) {
                                 if (picked.size() == 2) picked.remove(0);
@@ -793,8 +991,8 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 l.addView(scrolling(ui.label(getString(R.string.kids_fresco_choose), 19, R.color.on_panel), grid(tiles, 130)),
                         new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
                 LinearLayout bottom = ui.column();
-                bottom.setBackgroundColor(ui.color(R.color.panel));
-                bottom.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
+                ui.sheet(bottom);
+                bottom.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(16));
                 bottom.addView(ui.choices(new int[]{R.string.kids_length_short, R.string.kids_length_medium,
                         R.string.kids_length_long}, frescoLength, new Ui.OnValue() {
                     @Override public void set(int v) { frescoLength = v; }
@@ -820,7 +1018,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                         if (!picked.isEmpty()) open(fresco(new ArrayList<>(picked), new int[]{4, 7, 11}[frescoLength]));
                     }
                 });
-                row.addView(go, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                row.addView(go, main(row));
                 bottom.addView(row, ui.full(10));
                 l.addView(bottom);
                 ask = ui.button(R.string.kids_fresco_ask, false);
@@ -841,7 +1039,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 for (int i = 0; i < tiles.size(); i++) {
                     boolean on = picked.contains(tiles.get(i).getTag());
                     tiles.get(i).setSelected(on);
-                    tiles.get(i).setBackground(pastel(KidsActivity.pastel(i), on));
+                    tiles.get(i).setBackground(back(on));
                 }
                 ask.setAlpha(picked.isEmpty() || !vignettes.isReady() ? 0.4f : 1f);
                 go.setEnabled(!picked.isEmpty());
@@ -866,31 +1064,53 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     private Screen words() {
         return new Screen(getString(R.string.kids_words)) {
             private TextView phrase, draw;
-            private LinearLayout chosen;
+            private final int[] STEPS = {R.string.kids_who, R.string.kids_how, R.string.kids_where, R.string.kids_with};
+            private LinearLayout chosen, steps;
             private final List<View> tiles = new ArrayList<>();
 
             @Override View build() {
-                tiles.clear();
+                draw = null;
+                step = 0;
                 LinearLayout l = ui.column();
                 LinearLayout top = ui.column();
-                top.setBackgroundColor(ui.color(R.color.panel));
-                top.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(12));
+                top.setPadding(ui.dp(16), 0, ui.dp(16), ui.dp(10));
                 chosen = ui.row();
                 chosen.setMinimumHeight(ui.dp(52));
                 top.addView(chosen);
                 phrase = ui.label("", 18, R.color.on_panel);
+                phrase.setTypeface(ui.bold());
                 phrase.setMinLines(2);
                 top.addView(phrase, ui.full(6));
                 l.addView(top);
 
-                View list = scrolling(heading(R.string.kids_who), group(Catalog.WHO, 0), heading(R.string.kids_how),
-                        group(Catalog.HOW, 1), heading(R.string.kids_where), group(Catalog.WHERE, 2),
-                        heading(R.string.kids_with), group(Catalog.WITH, 3));
+                final android.widget.FrameLayout list = new android.widget.FrameLayout(KidsActivity.this);
+                steps = ui.row();
+                for (int i = 0; i < STEPS.length; i++) {
+                    final int index = i;
+                    TextView t = ui.label(getString(STEPS[i]).replaceAll(" *\\(.*", ""), 16, R.color.on_panel);
+                    t.setGravity(Gravity.CENTER);
+                    t.setMaxLines(1);
+                    t.setPadding(ui.dp(4), 0, ui.dp(4), 0);
+                    t.setAutoSizeTextTypeUniformWithConfiguration(9, 16, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+                    t.setAccessibilityDelegate(new Ui.ButtonRole());
+                    t.setOnClickListener(new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            step = index;
+                            showStep(list);
+                        }
+                    });
+                    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ui.dp(48),
+                            2 + t.getText().length()); // une question courte laisse sa place aux autres
+                    if (i > 0) p.leftMargin = ui.dp(6);
+                    steps.addView(t, p);
+                }
+                top.addView(steps, ui.full(8));
                 l.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+                showStep(list);
 
                 LinearLayout bottom = ui.column();
-                bottom.setBackgroundColor(ui.color(R.color.panel));
-                bottom.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
+                ui.sheet(bottom);
+                bottom.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(16));
                 bottom.addView(ui.choices(new int[]{R.string.kids_style_line, R.string.kids_style_cute}, drawStyle,
                         new Ui.OnValue() {
                     @Override public void set(int v) { drawStyle = v; }
@@ -911,23 +1131,25 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 draw.setOnClickListener(new View.OnClickListener() {
                     @Override public void onClick(View v) { drawWords(); }
                 });
-                row.addView(draw, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                row.addView(draw, main(row));
                 bottom.addView(row, ui.full(10));
                 l.addView(bottom);
                 refresh();
                 return l;
             }
 
-            private View heading(int text) {
-                TextView t = ui.label(getString(text), 19, R.color.on_panel);
-                t.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
-                return t;
+            /** Une seule question à l'écran : qui, comment, où, ou avec quoi. */
+            private void showStep(ViewGroup list) {
+                tiles.clear();
+                list.removeAllViews();
+                list.addView(scrolling(group(new Catalog.Word[][]{Catalog.WHO, Catalog.HOW, Catalog.WHERE, Catalog.WITH}[step], step)));
+                if (chosen != null && draw != null) refresh();
             }
 
             private View group(Catalog.Word[] words, final int kind) {
                 List<View> mine = new ArrayList<>();
                 for (final Catalog.Word w : words) {
-                    View t = tile(w.icon, name(w.french), pastel(kind), 48, new View.OnClickListener() {
+                    View t = tile(w.icon, name(w.french), pastel(mine.size()), 52, new View.OnClickListener() {
                         @Override public void onClick(View v) {
                             choose(w, kind);
                             refresh();
@@ -945,16 +1167,21 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 for (View t : tiles) {
                     boolean on = all.contains(t.getTag());
                     t.setSelected(on);
-                    int kind = kindOf((Catalog.Word) t.getTag());
-                    t.setBackground(pastel(KidsActivity.pastel(kind), on));
+                    t.setBackground(KidsActivity.this.back(on));
+                }
+                boolean[] done = {!who.isEmpty(), how != null, where != null, !with.isEmpty()};
+                for (int i = 0; i < done.length; i++) {
+                    TextView t = (TextView) steps.getChildAt(i);
+                    boolean here = i == step;
+                    t.setSelected(here);
+                    t.setBackground(ui.round(here ? R.color.on_panel : done[i] ? R.color.tint : R.color.panel, 16));
+                    t.setTextColor(ui.color(here ? R.color.desk : done[i] ? R.color.accent : R.color.on_panel));
+                    t.setTypeface(ui.bold());
                 }
                 chosen.removeAllViews();
                 for (Catalog.Word w : all) {
-                    ImageView i = new ImageView(KidsActivity.this);
-                    i.setImageDrawable(new IconDrawable(KidsArt.iconFont(KidsActivity.this), w.icon, INK));
-                    i.setBackground(pastel(KidsActivity.pastel(kindOf(w)), false));
-                    i.setPadding(ui.dp(7), ui.dp(7), ui.dp(7), ui.dp(7));
-                    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48));
+                    ImageView i = art(w.icon, KidsActivity.pastel(kindOf(w)), 15, 8);
+                    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ui.dp(50), ui.dp(50));
                     p.rightMargin = ui.dp(6);
                     chosen.addView(i, p);
                 }

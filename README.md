@@ -17,6 +17,7 @@ Une liste partagée depuis une autre application, Google Keep par exemple, devie
 
 Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
 
+- quatre onglets : créer, dessins, activités et mes dessins
 - des dessins par thème, des rosaces à colorier, des labyrinthes, des jeux, des étiquettes, des diplômes et des marque-pages, tous disponibles sans connexion
 - une longue fresque à colorier et à compléter, dessinée par l'application à partir d'un ou deux mots, nouvelle à chaque fois et sans connexion ; ou, au choix, dessinée par le service en quatre minutes environ
 - des mots illustrés à combiner, que le service dessine. Aucun texte libre ne part au serveur
@@ -88,4 +89,4 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt httpx
 
 ## Crédits
 
-[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0), [Noto Emoji](https://github.com/googlefonts/noto-emoji) (licence SIL OFL 1.1), noms des icônes : [Emojibase](https://emojibase.dev) (licence MIT). Les polices décoratives viennent de Google Fonts ; leurs licences sont dans [`licences.txt`](android/app/src/main/assets/polices/licences.txt).
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0), [Noto Emoji](https://github.com/googlefonts/noto-emoji) (licence SIL OFL 1.1), noms des icônes : [Emojibase](https://emojibase.dev) (licence MIT). L'interface utilise la police [Figtree](https://github.com/erikdkennedy/figtree) (licence SIL OFL 1.1). Les polices décoratives viennent de Google Fonts ; leurs licences sont dans [`licences.txt`](android/app/src/main/assets/polices/licences.txt).

@@ -118,28 +118,18 @@ public final class ImagesActivity extends LocalizedActivity implements PrintFlow
 
     private View build() {
         LinearLayout root = ui.column();
-        LinearLayout bar = ui.row();
-        bar.setBackgroundColor(ui.color(R.color.panel));
-        bar.setPadding(ui.dp(4), ui.dp(4), ui.dp(8), ui.dp(4));
-        View back = ui.icon(R.drawable.ic_back, R.string.kids_back, R.color.on_panel);
-        back.setOnClickListener(new View.OnClickListener() {
+        LinearLayout bar = ui.header(0, new View.OnClickListener() {
             @Override public void onClick(View v) { goBack(); }
         });
-        bar.addView(back);
-        title = ui.label("", 20, R.color.on_panel);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        title.setPadding(ui.dp(8), ui.dp(4), ui.dp(8), ui.dp(4));
-        title.setMaxLines(2);
+        title = (TextView) bar.getChildAt(1);
         title.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         root.addView(bar);
         body = new FrameLayout(this);
         root.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         messageBar = ui.row();
-        messageBar.setBackgroundColor(ui.color(R.color.on_panel));
         messageBar.setPadding(ui.dp(16), 0, ui.dp(8), 0);
         messageBar.setMinimumHeight(ui.dp(52));
-        message = ui.label("", 15, R.color.panel);
+        message = ui.label("", 15, R.color.on_notice);
         message.setPadding(0, ui.dp(10), ui.dp(8), ui.dp(10));
         messageBar.addView(message, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         messageAction = ui.button(R.string.cancel, true);
@@ -148,7 +138,7 @@ public final class ImagesActivity extends LocalizedActivity implements PrintFlow
         });
         messageBar.addView(messageAction);
         messageBar.setVisibility(View.GONE);
-        root.addView(messageBar);
+        root.addView(messageBar, ui.floating(messageBar));
         return root;
     }
 
@@ -160,12 +150,12 @@ public final class ImagesActivity extends LocalizedActivity implements PrintFlow
         if (shown != null) {
             String text = shown.from == normal ? shown.from.description(shown.name) : "";
             title.setText(text.isEmpty() ? getString(R.string.menu_images) : text);
-            title.setTextSize(text.isEmpty() ? 20 : 16);
+            title.setTextSize(text.isEmpty() ? 23 : 17);
             body.addView(single(shown));
             return;
         }
         title.setText(R.string.menu_images);
-        title.setTextSize(20);
+        title.setTextSize(23);
         if (items.isEmpty()) {
             TextView t = ui.label(getString(R.string.images_empty), 16, R.color.on_panel_soft);
             t.setGravity(Gravity.CENTER);
@@ -196,8 +186,9 @@ public final class ImagesActivity extends LocalizedActivity implements PrintFlow
                 if (v == null) {
                     v = new ImageView(ImagesActivity.this);
                     v.setLayoutParams(new AbsListView.LayoutParams(side, side));
-                    v.setBackground(ui.round(R.color.paper, 12));
-                    v.setPadding(ui.dp(6), ui.dp(6), ui.dp(6), ui.dp(6));
+                    v.setBackground(ui.round(R.color.paper, 20));
+                    ui.shadow(v, 1.5f);
+                    v.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
                 }
                 Item item = items.get(i);
                 v.setTag(item.name);
@@ -238,8 +229,8 @@ public final class ImagesActivity extends LocalizedActivity implements PrintFlow
         desk.setGravity(Gravity.CENTER_HORIZONTAL);
         desk.setPadding(ui.dp(20), ui.dp(18), ui.dp(20), ui.dp(18));
         final ImageView paper = new ImageView(this);
-        paper.setBackgroundColor(ui.color(R.color.paper));
-        paper.setElevation(ui.dp(3));
+        paper.setBackground(ui.round(R.color.paper, 6));
+        ui.shadow(paper, 6);
         paper.setAdjustViewBounds(true);
         paper.setPadding(ui.dp(12), ui.dp(16), ui.dp(12), ui.dp(16));
         desk.addView(paper, new LinearLayout.LayoutParams(Math.min(ui.dp(420),
@@ -248,8 +239,8 @@ public final class ImagesActivity extends LocalizedActivity implements PrintFlow
         l.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         LinearLayout bottom = ui.column();
-        bottom.setBackgroundColor(ui.color(R.color.panel));
-        bottom.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(12));
+        ui.sheet(bottom);
+        bottom.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(14));
         LinearLayout row = ui.row();
         TextView add = ui.button(R.string.images_add, false);
         add.setOnClickListener(new View.OnClickListener() {
@@ -269,7 +260,7 @@ public final class ImagesActivity extends LocalizedActivity implements PrintFlow
         row.addView(delete);
         bottom.addView(row);
         TextView print = ui.button(R.string.print, true);
-        print.setMinHeight(ui.dp(52));
+        print.setMinHeight(ui.dp(56));
         print.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { print(item); }
         });

@@ -151,7 +151,7 @@ public class ImagesTest {
         ScreenTest.tap(((AlertDialog) ShadowDialog.getLatestDialog()).getButton(AlertDialog.BUTTON_POSITIVE));
         ScreenTest.settle();
         assertEquals(0, new Gallery(app, Gallery.KIDS).count());
-        assertNull(ScreenTest.byText(root, "Mes dessins"));
+        assertNotNull(ScreenTest.byVisibleText(root, "Mode normal"));
     }
 
     @Test public void failures() throws Exception {

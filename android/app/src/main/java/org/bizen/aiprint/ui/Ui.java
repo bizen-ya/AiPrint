@@ -43,6 +43,89 @@ final class Ui {
         return new RippleDrawable(ColorStateList.valueOf(ripple), round(colorRes, radiusDp), round(colorRes, radiusDp));
     }
 
+    /** Carte blanche très arrondie, à l'ombre à peine visible. */
+    void card(View v, float radiusDp) {
+        v.setBackground(touchable(R.color.panel, radiusDp));
+        shadow(v, 1.5f);
+    }
+
+    void shadow(View v, float dp) {
+        v.setElevation(dp(dp));
+        v.setOutlineSpotShadowColor(0xFF5A3A20);
+        v.setOutlineAmbientShadowColor(0xFF5A3A20);
+    }
+
+    /** Fond de ce qui est choisi, ou de ce qui peut l'être. */
+    GradientDrawable option(boolean on, int offRes, float radiusDp) {
+        GradientDrawable d = round(on ? R.color.tint : offRes, radiusDp);
+        if (on) d.setStroke(dp(2), color(R.color.edge));
+        return d;
+    }
+
+    private static final int[] SWATCHES = {R.color.swatch1, R.color.swatch2, R.color.swatch3, R.color.swatch4, R.color.swatch5, R.color.swatch6};
+    private static final int[] MARKS = {R.color.mark1, R.color.mark2, R.color.mark3, R.color.mark4, R.color.mark5, R.color.mark6};
+
+    /** Une teinte par sujet : le fond de la pastille, puis son icône. */
+    static int swatch(int i) { return SWATCHES[i % SWATCHES.length]; }
+
+    static int mark(int i) { return MARKS[i % MARKS.length]; }
+
+    /** Pastille colorée avec une icône au trait. */
+    android.widget.ImageView badge(int drawable, int tone, int sizeDp) {
+        android.widget.ImageView i = new android.widget.ImageView(c);
+        i.setImageResource(drawable);
+        i.setImageTintList(ColorStateList.valueOf(color(mark(tone))));
+        i.setBackground(round(swatch(tone), sizeDp * 0.31f));
+        int p = dp(sizeDp * 0.25f);
+        i.setPadding(p, p, p, p);
+        i.setLayoutParams(new LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp)));
+        return i;
+    }
+
+    Typeface bold() { return c.getResources().getFont(R.font.figtree_bold); }
+
+    Typeface black() { return c.getResources().getFont(R.font.figtree_black); }
+
+    TextView title(CharSequence s, float sp) {
+        TextView t = label(s, sp, R.color.on_panel);
+        t.setTypeface(black());
+        t.setLetterSpacing(-0.02f);
+        return t;
+    }
+
+    /** Panneau du bas, arrondi en haut. */
+    void sheet(View v) {
+        GradientDrawable d = round(R.color.panel, 0);
+        float r = dp(26);
+        d.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        v.setBackground(d);
+        shadow(v, 10);
+    }
+
+    /** Message flottant, au-dessus du panneau du bas. */
+    LinearLayout.LayoutParams floating(View bar) {
+        bar.setBackground(round(R.color.notice, 18));
+        shadow(bar, 4);
+        LinearLayout.LayoutParams p = full(0);
+        p.setMargins(dp(12), dp(4), dp(12), dp(10));
+        return p;
+    }
+
+    /** Haut d'un écran : retour et titre, sans barre. */
+    LinearLayout header(int text, View.OnClickListener onBack) {
+        LinearLayout bar = row();
+        bar.setPadding(dp(12), dp(10), dp(12), dp(8));
+        View back = icon(R.drawable.ic_back, R.string.kids_back, R.color.on_panel);
+        shadow(back, 1.5f);
+        back.setOnClickListener(onBack);
+        bar.addView(back);
+        TextView t = title(text == 0 ? "" : c.getString(text), 23);
+        t.setPadding(dp(14), 0, dp(8), 0);
+        t.setMaxLines(2);
+        bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        return bar;
+    }
+
     LinearLayout row() {
         LinearLayout l = new LinearLayout(c);
         l.setGravity(Gravity.CENTER_VERTICAL);
@@ -60,16 +143,17 @@ final class Ui {
         t.setText(s);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color(colorRes));
+        t.setTypeface(c.getResources().getFont(R.font.figtree_regular));
         return t;
     }
 
     TextView button(int text, boolean primary) {
-        TextView t = label(c.getString(text), 16, primary ? R.color.on_accent : R.color.accent);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        TextView t = label(c.getString(text), 16, primary ? R.color.on_primary : R.color.on_panel);
+        t.setTypeface(bold());
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(dp(48));
         t.setPadding(dp(18), 0, dp(18), 0);
-        t.setBackground(touchable(primary ? R.color.accent : R.color.panel, 12));
+        t.setBackground(touchable(primary ? R.color.primary : R.color.field, primary ? 16 : 14));
         t.setAccessibilityDelegate(new ButtonRole());
         return t;
     }
@@ -93,7 +177,8 @@ final class Ui {
         e.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
         e.setTextColor(color(R.color.on_panel));
         e.setHintTextColor(color(R.color.on_panel_soft));
-        e.setBackground(round(R.color.field, 12));
+        e.setBackground(round(R.color.field, 14));
+        e.setTypeface(c.getResources().getFont(R.font.figtree_regular));
         e.setPadding(dp(14), dp(12), dp(14), dp(12));
         int type = android.text.InputType.TYPE_CLASS_TEXT;
         if (multiline) {
@@ -110,7 +195,7 @@ final class Ui {
     /** Choix exclusif entre quelques options courtes. */
     View choices(int[] labels, int selected, final OnValue onValue) {
         final LinearLayout l = row();
-        l.setBackground(round(R.color.field, 12));
+        l.setBackground(round(R.color.field, 14));
         for (int i = 0; i < labels.length; i++) {
             final int index = i;
             TextView t = label(c.getString(labels[i]), 14, R.color.on_panel);
@@ -135,8 +220,9 @@ final class Ui {
             TextView t = (TextView) l.getChildAt(i);
             boolean on = i == index;
             t.setSelected(on);
-            t.setBackground(on ? round(R.color.accent, 12) : null);
-            t.setTextColor(color(on ? R.color.on_accent : R.color.on_panel));
+            t.setBackground(on ? option(true, 0, 14) : null);
+            t.setTypeface(on ? bold() : c.getResources().getFont(R.font.figtree_regular));
+            t.setTextColor(color(on ? R.color.accent : R.color.on_panel));
         }
     }
 
@@ -159,8 +245,8 @@ final class Ui {
 
     private void paintToggle(TextView t, boolean on) {
         t.setSelected(on);
-        t.setBackground(round(on ? R.color.accent : R.color.field, 12));
-        t.setTextColor(color(on ? R.color.on_accent : R.color.on_panel));
+        t.setBackground(option(on, R.color.field, 14));
+        t.setTextColor(color(on ? R.color.accent : R.color.on_panel));
     }
 
     View slider(int text, final int min, int max, final int step, int value, final OnValue onValue) {

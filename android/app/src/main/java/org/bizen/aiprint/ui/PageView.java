@@ -83,7 +83,7 @@ final class PageView extends View {
 
     private void drawSelection(Canvas c) {
         paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(0xFF1C7FC0); // lisible sur le papier, clair dans les deux thèmes
+        paint.setColor(0xFFB84A24); // lisible sur le papier, clair dans les deux thèmes
         paint.setStrokeWidth(ui.dp(1.5f) / scale);
         if (centered && mode == MOVE) c.drawLine(Creation.WIDTH / 2f, 0, Creation.WIDTH / 2f, page.height, paint);
         RectF b = selectionBox();

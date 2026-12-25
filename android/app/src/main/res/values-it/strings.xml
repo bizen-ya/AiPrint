@@ -312,4 +312,10 @@
     <string name="server_off">Scollegato</string>
     <string name="server_reconnect">Ricollega</string>
     <string name="server_change">Cambia l\'indirizzo o il codice</string>
+    <string name="kids_tab_create">Crea</string>
+    <string name="kids_tab_draw">Disegni</string>
+    <string name="kids_tab_play">Attività</string>
+    <string name="kids_workshop_hint">Metti disegni e testo dove vuoi</string>
+    <string name="kids_lucky_hint">Un disegno a caso, subito</string>
+    <string name="kids_gallery_empty">I disegni che inventi resteranno qui.</string>
 </resources>

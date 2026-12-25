@@ -114,7 +114,7 @@ public final class Fresco {
     /** Demande au serveur, faite seulement de nos propres mots. */
     public static String request(List<World> worlds) {
         return worlds.size() < 2 ? worlds.get(0).english
-                : "on the left, " + worlds.get(0).english + "; on the right, " + worlds.get(1).english + "; in the middle, a character from each side wave at each other";
+                : "on the left, " + worlds.get(0).english + "; on the right, " + worlds.get(1).english + "; in the middle, a happy child waves, with hills and stars behind";
     }
 
     /** Pour l'imprimante : la longueur de la frise suit celle du papier. */
