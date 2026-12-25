@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="{{code}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{titre}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="https://www.bizen.org/aiprint/{{code}}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AiPrint">
+<meta property="og:locale" content="{{locale}}">
+<meta property="og:title" content="{{titre}}">
+<meta property="og:description" content="{{og}}">
+<meta property="og:url" content="https://www.bizen.org/aiprint/{{code}}/">
+<meta property="og:image" content="https://www.bizen.org/aiprint/partage-{{code}}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dde3e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10202c" media="(prefers-color-scheme: dark)">
+{{alternatives}}
+<link rel="icon" href="/icones/aiprint.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/aiprint/aiprint.css">
+</head>
+<body>
+<header>
+  <a href="/">bizen.org</a>
+  <a class="marque" href="/aiprint/{{code}}/"><img src="/icones/aiprint.svg" alt="" width="32" height="32">AiPrint</a>
+  {{menu}}
+</header>
+
+<main>
+<section class="debut">
+  <div class="propos">
+    <h1>{{h1}}</h1>
+    <p class="chapeau">{{chapeau}}</p>
+    <p><a class="bouton" href="/aiprint/AiPrint.apk" download="AiPrint-{{version}}.apk">{{telecharger}}</a></p>
+    <p class="detail">{{detail}}</p>{{note}}
+  </div>
+  <div class="imprimante">
+    <div class="boitier"></div>
+    <div class="sortie">
+      <img class="ticket" src="/aiprint/ticket.png" width="576" height="1081" alt="{{ticket_alt}}">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>{{h_composer}}</h2>
+  <p class="chapeau">{{p_composer}}</p>
+  <div class="ecrans">
+    <figure>
+      <img src="/aiprint/ecran-texte.webp" width="640" height="1282" loading="lazy" alt="{{alt_texte}}">
+      <figcaption>{{f_texte}}</figcaption>
+    </figure>
+    <figure>
+      <img src="/aiprint/ecran-image.webp" width="640" height="1282" loading="lazy" alt="{{alt_image}}">
+      <figcaption>{{f_image}}</figcaption>
+    </figure>
+    <figure>
+      <img src="/aiprint/ecran-ticket.webp" width="640" height="1282" loading="lazy" alt="{{alt_ticket}}">
+      <figcaption>{{f_ticket}}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="deux creation">
+  <div>
+    <h2>{{h_creer}}</h2>
+    <p class="chapeau">{{p_creer}}</p>
+    <p>{{p_icones}}</p>
+  </div>
+  <div class="paire">
+    <img src="/aiprint/creation-icones.webp" width="700" height="1120" loading="lazy" alt="{{alt_icones}}">
+    <img src="/aiprint/creation-page.webp" width="700" height="1120" loading="lazy" alt="{{alt_page}}">
+  </div>
+</section>
+
+<section class="enfant">
+  <h2>{{h_enfant}}</h2>
+  <p class="chapeau">{{p_enfant}}</p>
+  <div class="bandes">
+    <img src="/aiprint/enfant-dragon.png" width="576" height="700" loading="lazy" alt="{{alt_dragon}}">
+    <img src="/aiprint/enfant-labyrinthe.png" width="576" height="978" loading="lazy" alt="{{alt_laby}}">
+    <img src="/aiprint/enfant-rosace.png" width="576" height="576" loading="lazy" alt="{{alt_rosace}}">
+    <img src="/aiprint/enfant-bravo.png" width="576" height="870" loading="lazy" alt="{{alt_bravo}}">
+    <img src="/aiprint/enfant-mots.png" width="576" height="886" loading="lazy" alt="{{alt_mots}}">
+  </div>
+</section>
+
+<section class="prive">
+  <h2>{{h_prive}}</h2>
+  <p>{{p_prive}}</p>
+  <h3>{{h_ia}}</h3>
+  <p>{{p_ia}}</p>
+  <h3>{{h_envoi}}</h3>
+  <p>{{p_envoi}}</p>
+</section>
+
+<section class="deux">
+  <div>
+    <h2>{{h_installer}}</h2>
+    <ol>
+      <li>{{i1}}</li>
+      <li>{{i2}}</li>
+      <li>{{i3}}</li>
+      <li>{{i4}}</li>
+    </ol>
+    <p class="detail">{{p_store}}</p>
+  </div>
+  <div>
+    <h2>{{h_imprimantes}}</h2>
+    <dl>
+      <div><dt>Phomemo M02 Pro</dt><dd class="oui">{{testee}}</dd></div>
+      <div><dt>Phomemo M02S</dt><dd>{{non_testee}}</dd></div>
+      <div><dt>Phomemo M02</dt><dd>{{non_testee}}</dd></div>
+      <div><dt>Phomemo T02</dt><dd>{{non_testee}}</dd></div>
+    </dl>
+    <h3>{{h_absente}}</h3>
+    <p>{{p_absente}}</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>{{independante}}</p>
+  <p><a href="/">{{autres}}</a></p>
+</footer>
+</body>
+</html>
