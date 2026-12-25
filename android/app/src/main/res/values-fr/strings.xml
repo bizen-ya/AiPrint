@@ -331,4 +331,13 @@
     <string name="kids_workshop_hint">Place des dessins et du texte où tu veux</string>
     <string name="kids_lucky_hint">Un dessin choisi au hasard, tout de suite</string>
     <string name="kids_gallery_empty">Les dessins que tu inventes seront gardés ici.</string>
+    <string name="kids_age">Âge</string>
+    <string name="kids_age_young">3-5 ans</string>
+    <string name="kids_age_middle">6-8 ans</string>
+    <string name="kids_age_old">9-12 ans</string>
+    <string name="page_fresco_count">Cherche et compte</string>
+    <string name="page_fresco_story">Écris la suite de l\'histoire</string>
+    <string name="kids_profile">L\'enfant</string>
+    <string name="kids_name">Prénom</string>
+    <string name="kids_age_hint">L\'âge change les fresques, les labyrinthes, les jeux et les dessins inventés. Le prénom reste sur cet appareil.</string>
 </resources>

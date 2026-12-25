@@ -32,6 +32,7 @@ class Job:
     description: str
     style: str
     seed: int
+    age: int = 6
     photo: bytes | None = field(default=None, repr=False)  # effacée dès que le dessin est terminé
     id: str = field(default_factory=lambda: secrets.token_urlsafe(12))
     state: str = "waiting"  # waiting, running, done, failed, cancelled
@@ -113,12 +114,12 @@ class Manager:
     def alive(self) -> bool:
         return self.thread is not None and self.thread.is_alive()
 
-    def add(self, description: str, style: str, photo: bytes | None = None) -> Job:
+    def add(self, description: str, style: str, photo: bytes | None = None, age: int = 6) -> Job:
         with self.lock:
             self._clean()
             if len(self.waiting) >= config.MAX_QUEUE:
                 raise QueueFull
-            job = Job(description, style, secrets.randbelow(2**31), photo)
+            job = Job(description, style, secrets.randbelow(2**31), age, photo)
             self.jobs[job.id] = job
             self.waiting.append(job)
             self.lock.notify_all()
@@ -219,7 +220,7 @@ class Manager:
             "--diffusion-model", str(config.MODELS_DIR / "dit.gguf"),
             "--llm", str(config.MODELS_DIR / "llm.gguf"),
             "--vae", str(config.MODELS_DIR / "vae.safetensors"),
-            "--prompt", prompts.character(job.style, job.seed) if job.photo else prompts.build(job.description, job.style),
+            "--prompt", prompts.character(job.style, job.seed) if job.photo else prompts.build(job.description, job.style, job.age),
             "--cfg-scale", "1.0", "--steps", str(config.STEPS), "--seed", str(job.seed),
             "--width", str(width), "--height", str(height),
             "--output", str(job.path),

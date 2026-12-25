@@ -318,4 +318,13 @@
     <string name="kids_workshop_hint">Setze Bilder und Wörter, wohin du willst</string>
     <string name="kids_lucky_hint">Ein zufälliges Bild, sofort</string>
     <string name="kids_gallery_empty">Die Bilder, die du erfindest, bleiben hier.</string>
+    <string name="kids_age">Alter</string>
+    <string name="kids_age_young">3-5 Jahre</string>
+    <string name="kids_age_middle">6-8 Jahre</string>
+    <string name="kids_age_old">9-12 Jahre</string>
+    <string name="page_fresco_count">Suche und zähle</string>
+    <string name="page_fresco_story">Schreib die Geschichte weiter</string>
+    <string name="kids_profile">Das Kind</string>
+    <string name="kids_name">Vorname</string>
+    <string name="kids_age_hint">Das Alter ändert die Riesenbilder, Labyrinthe, Spiele und erfundenen Bilder. Der Name bleibt auf diesem Gerät.</string>
 </resources>

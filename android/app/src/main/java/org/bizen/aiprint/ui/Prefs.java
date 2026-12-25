@@ -43,6 +43,10 @@ final class Prefs {
     boolean kidsMode() { return p.getBoolean("kids", false); }
     void setKidsMode(boolean v) { p.edit().putBoolean("kids", v).commit(); }
 
+    /** Tranche d'âge du mode enfant : 0 pour 3 à 5 ans, 1 pour 6 à 8 ans, 2 pour 9 à 12 ans. */
+    int kidAge() { return Math.max(0, Math.min(2, p.getInt("kid_age", 1))); }
+    void setKidAge(int v) { p.edit().putInt("kid_age", v).apply(); }
+
     /** Prénom écrit sur les étiquettes et les diplômes. Reste sur l'appareil. */
     String kidName() { return p.getString("kid_name", ""); }
     void setKidName(String v) { p.edit().putString("kid_name", v).apply(); }

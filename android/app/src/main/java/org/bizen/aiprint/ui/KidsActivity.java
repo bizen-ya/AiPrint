@@ -44,6 +44,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     private static final int INK = 0xFF1B1D22;
     /** Onglets : créer, dessins, activités, mes dessins. */
     private static final String[] TAB_ICONS = {"🪄", "🎨", "🎲", "💖"};
+    private static final int[] AGES = {R.string.kids_age_young, R.string.kids_age_middle, R.string.kids_age_old};
     private static final int[] TAB_NAMES = {R.string.kids_tab_create, R.string.kids_tab_draw, R.string.kids_tab_play, R.string.kids_gallery};
 
     /** Un écran, qu'on peut reconstruire quand la tablette tourne. */
@@ -84,7 +85,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     private Characters characters;
 
     private ViewGroup body;
-    private LinearLayout nav;
+    private LinearLayout nav, profile;
     private int tab;
     private TextView title, waitLabel, waitAction;
     private View back, exit, waitWheel;
@@ -159,10 +160,28 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         });
         bar.addView(back);
         title = ui.title("", 28);
-        title.setMaxLines(2);
+        title.setMaxLines(3);
         title.setGravity(Gravity.CENTER_VERTICAL);
-        title.setAutoSizeTextTypeUniformWithConfiguration(15, 28, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        title.setAutoSizeTextTypeUniformWithConfiguration(12, 28, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         bar.addView(title, new LinearLayout.LayoutParams(0, ui.dp(64), 1));
+        profile = ui.row();
+        profile.setPadding(ui.dp(5), ui.dp(5), ui.dp(5), ui.dp(5));
+        profile.setBackground(ui.touchable(R.color.panel, 24));
+        profile.setAccessibilityDelegate(new Ui.ButtonRole());
+        profile.setTooltipText(getString(R.string.kids_profile));
+        profile.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { editProfile(); }
+        });
+        TextView letter = ui.label("", 18, R.color.mark4);
+        letter.setTypeface(ui.black());
+        letter.setGravity(Gravity.CENTER);
+        letter.setBackground(ui.round(R.color.swatch4, 19));
+        profile.addView(letter, new LinearLayout.LayoutParams(ui.dp(38), ui.dp(38)));
+        TextView who = ui.label("", 15, R.color.on_panel);
+        who.setTypeface(ui.bold());
+        who.setPadding(ui.dp(10), 0, ui.dp(12), 0);
+        profile.addView(who);
+        bar.addView(profile);
         exit = ui.button(R.string.kids_exit, false);
         exit.setBackground(ui.touchable(R.color.panel, 24));
         ((TextView) exit).setTextSize(14);
@@ -171,7 +190,9 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         exit.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { leave(); }
         });
-        bar.addView(exit);
+        LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        ep.leftMargin = ui.dp(8);
+        bar.addView(exit, ep);
         root.addView(bar);
 
         body = new android.widget.FrameLayout(this);
@@ -265,6 +286,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         exit.setVisibility(stack.size() > 1 ? View.GONE : View.VISIBLE);
         nav.setVisibility(stack.size() > 1 ? View.GONE : View.VISIBLE);
         paintTabs();
+        paintProfile();
         body.getChildAt(0).setAlpha(0);
         body.getChildAt(0).animate().alpha(1).setDuration(140);
     }
@@ -466,7 +488,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 b.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
                 b.addView(picture("🦄", "🚀", "🌟", R.color.on_primary), new LinearLayout.LayoutParams(ui.dp(wide ? 260 : 108), ui.dp(wide ? 170 : 100)));
                 b.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) { open(words()); }
+                    @Override public void onClick(View v) { openWords(); }
                 });
                 return b;
             }
@@ -607,7 +629,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 List<View> tiles = new ArrayList<>();
                 int[] levels = {R.string.kids_easy, R.string.kids_medium, R.string.kids_hard};
                 for (int l = 0; l < 3; l++) for (final String[] m : Catalog.MAZES) {
-                    final int level = l;
+                    final int level = l + prefs.kidAge();
                     String name = getString(levels[l]);
                     tiles.add(item(m[0], name, pastel(l), new Sheet() {
                         @Override MonoImage draw(KidsArt a, long seed) { return a.maze(m[0], m[1], m[2], level, seed); }
@@ -633,19 +655,72 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 };
                 dots.varies = false;
                 tiles.add(item(Catalog.GAMES, getString(R.string.kids_dots), pastel(1), dots));
-                for (final Catalog.Theme t : Catalog.THEMES) {
+                final int age = prefs.kidAge();
+                if (age > 0) for (final Catalog.Theme t : Catalog.THEMES) { // il faut savoir lire
                     if (!art.hasWordSearch(t)) continue;
                     tiles.add(item(Catalog.SEARCH, getString(R.string.kids_search, name(t.name)), pastel(2), new Sheet() {
-                        @Override MonoImage draw(KidsArt a, long seed) { return a.wordSearch(t, seed); }
+                        @Override MonoImage draw(KidsArt a, long seed) { return a.wordSearch(t, seed, age == 2); }
                     }));
                 }
                 for (final Catalog.Theme t : Catalog.THEMES)
                     tiles.add(item(t.icon, getString(R.string.kids_memory, name(t.name)), pastel(3), new Sheet() {
-                        @Override MonoImage draw(KidsArt a, long seed) { return a.memory(t, seed); }
+                        @Override MonoImage draw(KidsArt a, long seed) { return a.memory(t, seed, age == 0 ? 2 : age == 1 ? 3 : 4, age == 0 ? 3 : age == 1 ? 4 : 5); }
                     }));
                 return scrolling(grid(tiles, 150));
             }
         };
+    }
+
+    /** Prénom et tranche d'âge de l'enfant : un seul endroit pour les voir et les changer. */
+    private void paintProfile() {
+        String name = prefs.kidName();
+        String age = getString(AGES[prefs.kidAge()]);
+        profile.setContentDescription(getString(R.string.kids_profile) + " : " + (name.isEmpty() ? "" : name + ", ") + age);
+        TextView letter = (TextView) profile.getChildAt(0);
+        letter.setText(name.isEmpty() ? "☺" : name.substring(0, name.offsetByCodePoints(0, 1)).toUpperCase(java.util.Locale.ROOT));
+        TextView text = (TextView) profile.getChildAt(1);
+        text.setText(name.isEmpty() ? age : name + " · " + age);
+        text.setVisibility(getResources().getConfiguration().screenWidthDp >= 600 ? View.VISIBLE : View.GONE);
+    }
+
+    private void editProfile() {
+        if (printing.isBusy()) return;
+        final int[] age = {prefs.kidAge()};
+        final EditText field = nameField();
+        LinearLayout l = ui.column();
+        l.setPadding(ui.dp(24), ui.dp(12), ui.dp(24), 0);
+        l.addView(heading(R.string.kids_name));
+        l.addView(field, ui.full(6));
+        l.addView(heading(R.string.kids_age), ui.full(18));
+        l.addView(ui.choices(AGES, age[0], new Ui.OnValue() {
+            @Override public void set(int v) { age[0] = v; }
+        }), ui.full(6));
+        l.addView(ui.label(getString(R.string.kids_age_hint), 14, R.color.on_panel_soft), ui.full(12));
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(l);
+        new AlertDialog.Builder(this).setTitle(R.string.kids_profile).setView(scroll).setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.kids_ok, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int i) {
+                        prefs.setKidName(field.getText().toString().trim());
+                        prefs.setKidAge(age[0]);
+                        show();
+                    }
+                }).show();
+    }
+
+    private TextView heading(int text) {
+        TextView t = ui.label(getString(text), 16, R.color.on_panel);
+        t.setTypeface(ui.bold());
+        return t;
+    }
+
+    private EditText nameField() {
+        EditText field = ui.field(R.string.kids_name_none, prefs.kidName(), false);
+        field.setHint("");
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS
+                | InputType.TYPE_TEXT_VARIATION_PERSON_NAME);
+        field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(16)});
+        return field;
     }
 
     private View nameButton() {
@@ -662,11 +737,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     }
 
     private void askName(final Runnable next) {
-        final EditText field = ui.field(R.string.kids_name_none, prefs.kidName(), false);
-        field.setHint("");
-        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS
-                | InputType.TYPE_TEXT_VARIATION_PERSON_NAME);
-        field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(16)});
+        final EditText field = nameField();
         dialog(getString(R.string.kids_name_question), field, R.string.kids_ok, new Check() {
             @Override public boolean accept(String typed) {
                 prefs.setKidName(typed);
@@ -781,7 +852,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         go.setTextSize(18);
         go.setPadding(ui.dp(28), 0, ui.dp(28), 0);
         go.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { open(words()); }
+            @Override public void onClick(View v) { openWords(); }
         });
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         p.topMargin = ui.dp(18);
@@ -1027,7 +1098,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                     @Override public void onClick(View v) {
                         if (!vignettes.isReady()) say(R.string.kids_hero_no_server);
                         else if (vignettes.isDrawing()) onVignetteError(R.string.kids_busy);
-                        else if (!picked.isEmpty()) vignettes.create(Fresco.request(picked), DrawingClient.KIDS_FRESCO);
+                        else if (!picked.isEmpty()) vignettes.create(Fresco.request(picked), DrawingClient.KIDS_FRESCO, 3 + 3 * prefs.kidAge());
                     }
                 });
                 bottom.addView(ask, ui.full(8));
@@ -1052,7 +1123,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     private Screen fresco(final List<Fresco.World> worlds, final int slots) {
         final Sheet sheet = new Sheet() {
             @Override MonoImage draw(KidsArt a, long seed) {
-                return Fresco.draw(KidsActivity.this, worlds, slots, prefs.kidName(), seed, prefs.printerModel().widthDots);
+                return Fresco.draw(KidsActivity.this, worlds, slots, prefs.kidAge(), prefs.kidName(), seed, prefs.printerModel().widthDots);
             }
         };
         sheet.flat = true;
@@ -1060,6 +1131,11 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     }
 
     // ---- Mots à combiner
+
+    private void openWords() {
+        step = 0;
+        open(words());
+    }
 
     private Screen words() {
         return new Screen(getString(R.string.kids_words)) {
@@ -1070,7 +1146,6 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
 
             @Override View build() {
                 draw = null;
-                step = 0;
                 LinearLayout l = ui.column();
                 LinearLayout top = ui.column();
                 top.setPadding(ui.dp(16), 0, ui.dp(16), ui.dp(10));
@@ -1243,7 +1318,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
             onVignetteError(R.string.kids_busy);
         } else {
             vignettes.create(Catalog.request(who, how, where, with),
-                    drawStyle == 0 ? DrawingClient.KIDS_COLORING : DrawingClient.KIDS_CUTE);
+                    drawStyle == 0 ? DrawingClient.KIDS_COLORING : DrawingClient.KIDS_CUTE, 3 + 3 * prefs.kidAge());
         }
     }
 

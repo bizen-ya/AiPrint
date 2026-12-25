@@ -20,6 +20,21 @@ FRESCO_ONE = (
     "complete simple body and two matching eyes, each doing something different, with medium-sized scenery between them. "
     "Cheerful, gentle, for young children. No empty gap, no tiny details, no solid black areas. " + PAPER
 )
+# Tranche d'âge, désignée par son début. Sans âge, ou à 6 ans : les consignes habituelles.
+AGES = (3, 6, 9)
+FRESCO_AGES = {
+    3: "One continuous, very simple landscape for a three year old child: only four very large round friendly characters in a row, "
+       "evenly spaced from the left edge to the right edge, each with a complete simple body and two big eyes. Extremely thick outlines, "
+       "big plain shapes, almost nothing in the background, a few large simple objects, no patterns, no small details, no solid black areas. " + PAPER,
+    9: "One continuous, rich and lively landscape for a ten year old child, filled evenly from the left edge to the right edge: "
+       "about twelve friendly characters of different sizes, near and far, each doing something funny and different, with detailed scenery, "
+       "decorative patterns on clothes and buildings and many amusing details to discover and color. Clean medium outlines. "
+       "No empty gap, no solid black areas. " + PAPER,
+}
+SCENE_AGES = {
+    3: "For a three year old child: extremely simple big round shapes, very thick outlines, no background, very few details. ",
+    9: "For a ten year old child: a detailed lively scene with a full background, decorative patterns and many amusing details to color. ",
+}
 
 STYLES = {
     "trait": ("Simple black and white line art, clean bold uniform outlines, coloring book page, no shading, no gray, no color.", SUBJECT),
@@ -70,8 +85,14 @@ def character(style: str, seed: int) -> str:
     )
 
 
-def build(description: str, style: str) -> str:
+def build(description: str, style: str, age: int = 6) -> str:
     look, rules = STYLES[style]
     if style == "fresque" and not description.startswith("on the left, "):  # voir Fresco.request dans l'application
         rules = FRESCO_ONE
+    if style == "fresque":
+        rules = FRESCO_AGES.get(age, rules)
+    elif rules is SCENE and age == 3:
+        rules = SCENE_AGES[3] + SCENE
+    elif rules is SCENE and age == 9:
+        rules = "Cheerful, gentle and friendly picture. The characters are large. " + SCENE_AGES[9] + PAPER
     return f"{look} Subject: {description.strip()}. {rules}"

@@ -4,8 +4,8 @@
 # Variables : KEYSTORE et KEYSTORE_PASS_FILE (clé de signature et fichier de son mot de passe).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION_CODE=14
-VERSION_NAME=0.12
+VERSION_CODE=15
+VERSION_NAME=0.13
 SDK=14-robolectric-10818077   # les classes et ressources d'Android 14, publiées par Robolectric
 JAR=${ANDROID_JAR:-$HOME/.m2/repository/org/robolectric/android-all/$SDK/android-all-$SDK.jar}
 [ -f "$JAR" ] || mvn -q -B dependency:get -Dtransitive=false -Dartifact=org.robolectric:android-all:$SDK

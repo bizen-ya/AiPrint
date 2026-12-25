@@ -62,7 +62,8 @@ public class KidsTest {
         sheet("e-dessins", a.big("🦖"), a.stickers("🦄"), a.card("🐉", "Dragon"));
         sheet("e-coloriages", a.mandala(1), a.mandala(2), a.mandala(3), a.mandala(4));
         String[] m = Catalog.MAZES[0];
-        sheet("e-labyrinthes", a.maze(m[0], m[1], m[2], 0, 1), a.maze(m[0], m[1], m[2], 1, 1), a.maze(m[0], m[1], m[2], 2, 1));
+        sheet("e-labyrinthes", a.maze(m[0], m[1], m[2], 0, 1), a.maze(m[0], m[1], m[2], 2, 1), a.maze(m[0], m[1], m[2], 4, 1));
+        sheet("e-jeux-ages", a.wordSearch(Catalog.THEMES[0], 5, true), a.memory(Catalog.THEMES[5], 5, 2, 3), a.memory(Catalog.THEMES[5], 5, 4, 5));
         sheet("e-jeux", a.wordSearch(Catalog.THEMES[0], 5), a.memory(Catalog.THEMES[5], 5), a.ticTacToe(), a.dots());
         sheet("e-prenom", a.nameTag("Léa", "🦄"), a.door("Maximilien", "🚀"), a.labels("Léa", "🐱"), a.bookmark(Catalog.THEMES[1], "Léa", 3));
         sheet("e-diplomes", a.diploma("📚", "Champion du rangement", "Léa"), a.diploma("🏆", "Super lecteur", ""), a.rewards(9));
@@ -76,15 +77,37 @@ public class KidsTest {
         for (Catalog.Theme t : Catalog.THEMES) for (Catalog.Drawing d : t.drawings)
             assertTrue(d.name, ink(narrow.big(d.icon)) > 1000);
         for (Catalog.Theme t : Catalog.THEMES) {
-            narrow.memory(t, 1);
+            narrow.memory(t, 1, 4, 5);
             narrow.bookmark(t, "", 1);
-            if (narrow.hasWordSearch(t)) for (int i = 0; i < 20; i++) narrow.wordSearch(t, i);
+            if (narrow.hasWordSearch(t)) for (int i = 0; i < 20; i++) narrow.wordSearch(t, i, i % 2 == 0);
         }
         // La description la plus longue reste sous la limite du serveur (400 caractères).
         int max = 0;
         for (Catalog.Word h : Catalog.HOW) for (Catalog.Word p : Catalog.WHERE)
             max = Math.max(max, Catalog.request(Arrays.asList(Catalog.WHO[4], Catalog.WHO[19]), h, p, Arrays.asList(Catalog.WITH[0], Catalog.WITH[5])).length());
         assertTrue("" + max, max < 380);
+    }
+
+    /** Un bouton montre le prénom et l'âge, et ouvre de quoi les changer. */
+    @Test public void profile() throws Exception { profile("e-profil"); }
+
+    @Test @Config(qualifiers = "fr-w360dp-h640dp-night-xhdpi", fontScale = 1.3f) public void profileSmallScreen() throws Exception { profile("e-profil-petit"); }
+
+    private void profile(String shot) throws Exception {
+        KidsActivity a = Robolectric.buildActivity(KidsActivity.class).setup().get();
+        View root = a.getWindow().getDecorView();
+        ScreenTest.tap(ScreenTest.byText(root, "☺"));
+        ScreenTest.settle();
+        AlertDialog d = (AlertDialog) ShadowDialog.getLatestDialog();
+        View box = d.getWindow().getDecorView();
+        ScreenTest.field(box).setText("Léa");
+        ScreenTest.tap(ScreenTest.byText(box, "9-12 ans"));
+        ScreenTest.shot(shot + "-1", a, d);
+        ScreenTest.tap(d.getButton(AlertDialog.BUTTON_POSITIVE));
+        ScreenTest.settle();
+        assertNotNull(ScreenTest.byVisibleText(root, "L"));
+        assertEquals(2, a.getSharedPreferences("aiprint", 0).getInt("kid_age", 1));
+        ScreenTest.shot(shot + "-2", a, null);
     }
 
     @Test public void kidFlow() throws Exception { flow("e-tablette"); }
