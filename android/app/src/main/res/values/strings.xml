@@ -290,6 +290,7 @@
     <string name="kids_fresco_hint">Pick one or two words: a long picture to colour and finish!</string>
     <string name="kids_fresco_choose">Pick one or two words</string>
     <string name="kids_fresco_go">Make my drawing</string>
+    <string name="kids_fresco_ask">Ask the artist (4 min)</string>
     <string name="kids_length_short">Short</string>
     <string name="kids_length_medium">Medium</string>
     <string name="kids_length_long">Giant</string>

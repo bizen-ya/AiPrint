@@ -18,7 +18,7 @@ Une liste partagée depuis une autre application, Google Keep par exemple, devie
 Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
 
 - des dessins par thème, des rosaces à colorier, des labyrinthes, des jeux, des étiquettes, des diplômes et des marque-pages, tous disponibles sans connexion
-- une longue fresque à colorier et à compléter, dessinée par l'application à partir d'un ou deux mots, nouvelle à chaque fois et sans connexion
+- une longue fresque à colorier et à compléter, dessinée par l'application à partir d'un ou deux mots, nouvelle à chaque fois et sans connexion ; ou, au choix, dessinée par le service en quatre minutes environ
 - des mots illustrés à combiner, que le service dessine. Aucun texte libre ne part au serveur
 - un bouton « Mode normal » pour en sortir ; l'application se rouvre dans le dernier mode utilisé
 

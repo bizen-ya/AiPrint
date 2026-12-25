@@ -30,13 +30,16 @@ public final class Fresco {
     /** Un mot à choisir et ce qu'il apporte à la frise. */
     public static final class World {
         public final String icon, name;
+        /** Ce que l'on demande au serveur de dessiner. */
+        final String english;
         final int ground;
         /** Personnages, éléments du décor, objets du ciel et petits détails du sol. */
         final String[] heroes, scenery, sky, small;
 
-        World(String icon, String name, int ground, String heroes, String scenery, String sky, String small) {
+        World(String icon, String name, String english, int ground, String heroes, String scenery, String sky, String small) {
             this.icon = icon;
             this.name = name;
+            this.english = english;
             this.ground = ground;
             this.heroes = heroes.split(" ");
             this.scenery = scenery.split(" ");
@@ -46,24 +49,42 @@ public final class Fresco {
     }
 
     public static final World[] WORLDS = {
-        new World("🐉", "les dragons", MEADOW, "🐉 🧙 🐎 🤴 👸 🐲", "🏰 🌳 🌋 🌲", "🦇 🐉 🦅", "🛡 👑 🍄 💎"),
-        new World("🚀", "l'espace", SPACE, "👽 🤖 🚀 👾 🛸", "🚀 🔭 🛰 🏠", "🪐 🌍 🛸 🌠 🛰 🌙", "🌟 💎 🌟"),
-        new World("🦖", "les dinosaures", MEADOW, "🦖 🦕 🦣 🐊 🦎", "🌋 🌴 🌳", "🌞 🦅", "🥚 🦴 🌿 🐾"),
-        new World("🐠", "la mer", SEA, "🐬 🐳 🦈 🐙 🐠 🐢 🦑 🧜", "⛵ 🚢 ⛵", "🐠 🐟 🐡", "🦀 🐚 🦞 ⚓"),
-        new World("🦜", "les pirates", SAND, "🦜 🐒 🐊 🐢 🐙", "🏝 🌴 ⛵ 🌴", "🌞 🦜 🕊", "💰 ⚓ 🗝 🦀 🐚"),
-        new World("🦄", "les licornes", MEADOW, "🦄 🧚 👸 🐎 🦢", "🏰 🌳 🌈", "🦋 🌈 🌟", "🌸 🍄 💖 💎"),
-        new World("🦁", "la savane", MEADOW, "🦁 🐘 🦒 🐆 🦓 🦏 🐒", "🌴 🌳 🌵", "🌞 🦅 🦜", "🐍 🌿 🐾"),
-        new World("🦊", "la forêt", MEADOW, "🦊 🐻 🦌 🦉 🦔 🐿 🐰", "🌲 🌳 🏡 🌲", "🦋 🐝 🦅", "🍄 🐌 🌿 🐞"),
-        new World("🐮", "la ferme", MEADOW, "🐄 🐖 🐑 🐓 🐎 🐕 🐐", "🚜 🏡 🌳", "🌞 🦋 🐝", "🌻 🐣 🐤 🥕"),
-        new World("🐧", "la neige", SNOW, "🐧 ⛄ 🦌 🐻 🦭 🛷", "🎄 🌲 🏡 🌲", "❄ 🌙 ❄", "❄ 🎿 🎁"),
-        new World("🎅", "Noël", SNOW, "🎅 ⛄ 🦌 🐧 🛷", "🎄 🏡 🎄", "🔔 🌟 ❄", "🎁 🧸 🍭 🔔"),
-        new World("👻", "les fantômes", MEADOW, "👻 🧛 🧟 🐈 🦉", "🏰 🌳 🏚", "🌙 🦇 👻", "🎃 🕷 🍬 🕸"),
-        new World("🤖", "les robots", CITY, "🤖 👾 🤖 🦾", "🏢 🏠 🗼", "🛸 🚁 🛰", "🔋 🔧 ⚙ 💡"),
-        new World("🚗", "la ville", CITY, "🚗 🚒 🚓 🚌 🚲 🚜 🏎", "🏢 🏠 🏬 🏡", "✈ 🚁 🎈", "🚦 🌷 🐕 🐈"),
-        new World("🎪", "le cirque", MEADOW, "🤡 🤹 🐘 🦁 🐒 🤸", "🎪 🎡 🎠", "🎈 🎉 🎈", "🎩 🥁 🎺 🍿"),
-        new World("🍭", "les gourmandises", MEADOW, "🧁 🍩 🍪 🍦 🎂 🍓", "🍭 🎂 🍦 🍭", "🍬 🍩 🎈", "🍒 🍓 🍬 🍫"),
-        new World("⚽", "le sport", MEADOW, "⛹ 🚴 🤸 🏇 🏃 🤾", "🥅 🌳 🏆", "🎈 🌞 🏐", "⚽ 🏀 🎾 🏉"),
-        new World("🏖", "la plage", SAND, "🏄 🐢 🦀 🏊 🦭 🐕", "🌴 ⛱ ⛵", "🌞 🪁 🕊", "🐚 🍦 🍉 🦀"),
+        new World("🐉", "les dragons", "friendly little dragons, a wizard and a princess, with castles and a volcano",
+                MEADOW, "🐉 🧙 🐎 🤴 👸 🐲", "🏰 🌳 🌋 🌲", "🦇 🐉 🦅", "🛡 👑 🍄 💎"),
+        new World("🚀", "l'espace", "cute aliens, friendly robots and an astronaut, with rockets and ringed planets",
+                SPACE, "👽 🤖 🚀 👾 🛸", "🚀 🔭 🛰 🏠", "🪐 🌍 🛸 🌠 🛰 🌙", "🌟 💎 🌟"),
+        new World("🦖", "les dinosaures", "friendly little dinosaurs, with palm trees and a volcano",
+                MEADOW, "🦖 🦕 🦣 🐊 🦎", "🌋 🌴 🌳", "🌞 🦅", "🥚 🦴 🌿 🐾"),
+        new World("🐠", "la mer", "smiling dolphins, turtles, fish, an octopus and a mermaid under the sea, with corals and seaweed",
+                SEA, "🐬 🐳 🦈 🐙 🐠 🐢 🦑 🧜", "⛵ 🚢 ⛵", "🐠 🐟 🐡", "🦀 🐚 🦞 ⚓"),
+        new World("🦜", "les pirates", "cheerful children dressed as pirates, a parrot and a monkey, with a sailing ship, palm trees and a treasure chest",
+                SAND, "🦜 🐒 🐊 🐢 🐙", "🏝 🌴 ⛵ 🌴", "🌞 🦜 🕊", "💰 ⚓ 🗝 🦀 🐚"),
+        new World("🦄", "les licornes", "cute unicorns, fairies and a princess, with a castle, rainbows and big flowers",
+                MEADOW, "🦄 🧚 👸 🐎 🦢", "🏰 🌳 🌈", "🦋 🌈 🌟", "🌸 🍄 💖 💎"),
+        new World("🦁", "la savane", "friendly lions, elephants, giraffes, zebras and monkeys, with savanna trees",
+                MEADOW, "🦁 🐘 🦒 🐆 🦓 🦏 🐒", "🌴 🌳 🌵", "🌞 🦅 🦜", "🐍 🌿 🐾"),
+        new World("🦊", "la forêt", "cute foxes, bears, rabbits, deer, owls and hedgehogs, with trees and big mushrooms",
+                MEADOW, "🦊 🐻 🦌 🦉 🦔 🐿 🐰", "🌲 🌳 🏡 🌲", "🦋 🐝 🦅", "🍄 🐌 🌿 🐞"),
+        new World("🐮", "la ferme", "cute cows, pigs, sheep, hens and a horse, with a barn, a tractor and sunflowers",
+                MEADOW, "🐄 🐖 🐑 🐓 🐎 🐕 🐐", "🚜 🏡 🌳", "🌞 🦋 🐝", "🌻 🐣 🐤 🥕"),
+        new World("🐧", "la neige", "cute penguins, snowmen, seals and a reindeer, with fir trees and snowy cabins",
+                SNOW, "🐧 ⛄ 🦌 🐻 🦭 🛷", "🎄 🌲 🏡 🌲", "❄ 🌙 ❄", "❄ 🎿 🎁"),
+        new World("🎅", "Noël", "Santa Claus, reindeer, snowmen and elves, with Christmas trees and big presents",
+                SNOW, "🎅 ⛄ 🦌 🐧 🛷", "🎄 🏡 🎄", "🔔 🌟 ❄", "🎁 🧸 🍭 🔔"),
+        new World("👻", "les fantômes", "cute smiling ghosts, a little vampire, a black cat and an owl, with a funny castle and pumpkins",
+                MEADOW, "👻 🧛 🧟 🐈 🦉", "🏰 🌳 🏚", "🌙 🦇 👻", "🎃 🕷 🍬 🕸"),
+        new World("🤖", "les robots", "funny friendly toy robots of different shapes, with a city, gears and flying saucers",
+                CITY, "🤖 👾 🤖 🦾", "🏢 🏠 🗼", "🛸 🚁 🛰", "🔋 🔧 ⚙ 💡"),
+        new World("🚗", "la ville", "smiling cars, a fire truck, a bus, bicycles and dogs, with houses, shops and trees",
+                CITY, "🚗 🚒 🚓 🚌 🚲 🚜 🏎", "🏢 🏠 🏬 🏡", "✈ 🚁 🎈", "🚦 🌷 🐕 🐈"),
+        new World("🎪", "le cirque", "clowns, jugglers, acrobats, a circus elephant and a lion, with circus tents and balloons",
+                MEADOW, "🤡 🤹 🐘 🦁 🐒 🤸", "🎪 🎡 🎠", "🎈 🎉 🎈", "🎩 🥁 🎺 🍿"),
+        new World("🍭", "les gourmandises", "smiling cupcakes, donuts, cookies and ice creams with arms and legs, with lollipop trees and candy hills",
+                MEADOW, "🧁 🍩 🍪 🍦 🎂 🍓", "🍭 🎂 🍦 🍭", "🍬 🍩 🎈", "🍒 🍓 🍬 🍫"),
+        new World("⚽", "le sport", "cheerful children playing football, cycling, running and doing gymnastics, with trees and goals",
+                MEADOW, "⛹ 🚴 🤸 🏇 🏃 🤾", "🥅 🌳 🏆", "🎈 🌞 🏐", "⚽ 🏀 🎾 🏉"),
+        new World("🏖", "la plage", "cheerful children in T-shirts building sandcastles, crabs, turtles and seals, with palm trees, parasols and sailing boats",
+                SAND, "🏄 🐢 🦀 🏊 🦭 🐕", "🌴 ⛱ ⛵", "🌞 🪁 🕊", "🐚 🍦 🍉 🦀"),
     };
 
     /** Icônes qui ne montrent qu'une tête : la frise leur dessine un corps. */
@@ -88,6 +109,12 @@ public final class Fresco {
     /** Frise couchée, telle qu'on la regarde. {@code slots} : nombre de scènes. */
     public static MonoImage draw(Context context, List<World> worlds, int slots, String name, long seed, int width) {
         return new Fresco(context, worlds, slots, seed, width).draw(name);
+    }
+
+    /** Demande au serveur, faite seulement de nos propres mots. */
+    public static String request(List<World> worlds) {
+        return worlds.size() < 2 ? worlds.get(0).english
+                : "on the left, " + worlds.get(0).english + "; on the right, " + worlds.get(1).english + "; both worlds meet in the middle";
     }
 
     /** Pour l'imprimante : la longueur de la frise suit celle du papier. */

@@ -290,6 +290,7 @@
     <string name="kids_fresco_hint">Wähle ein oder zwei Wörter: ein langes Bild zum Ausmalen und Fertigmalen!</string>
     <string name="kids_fresco_choose">Wähle ein oder zwei Wörter</string>
     <string name="kids_fresco_go">Bild erfinden</string>
+    <string name="kids_fresco_ask">Den Zeichner bitten (4 min)</string>
     <string name="kids_length_short">Kurz</string>
     <string name="kids_length_medium">Mittel</string>
     <string name="kids_length_long">Riesig</string>

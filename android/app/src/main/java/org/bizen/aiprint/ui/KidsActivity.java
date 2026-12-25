@@ -51,6 +51,9 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
 
         Screen(String title) { this.title = title; }
 
+        /** Met à jour les boutons, sans reconstruire l'écran. */
+        void refresh() { }
+
         abstract View build();
     }
 
@@ -610,9 +613,14 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     // ---- Page à imprimer
 
     private Screen saved(final String file) {
+        final boolean wide = gallery.isWide(file);
         Sheet s = new Sheet() {
-            @Override MonoImage draw(KidsArt a, long seed) { return gallery.print(file, prefs.printerModel().widthDots); }
+            @Override MonoImage draw(KidsArt a, long seed) {
+                int width = prefs.printerModel().widthDots;
+                return wide ? gallery.flat(file, width) : gallery.print(file, width);
+            }
         };
+        s.flat = wide;
         s.varies = false;
         s.file = file;
         return preview(getString(R.string.kids_gallery), s);
@@ -670,7 +678,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                     LinearLayout.LayoutParams under = new LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                     under.topMargin = ui.dp(12);
-                    desk.addView(nameButton(), under);
+                    if (sheet.file == null) desk.addView(nameButton(), under);
                 } else {
                     int width = Math.min(ui.dp(420), getResources().getDisplayMetrics().widthPixels - ui.dp(40));
                     desk.addView(paper, new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -764,7 +772,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         return new Screen(getString(R.string.kids_fresco)) {
             private final List<Fresco.World> picked = new ArrayList<>();
             private final List<View> tiles = new ArrayList<>();
-            private TextView go;
+            private TextView go, ask;
 
             @Override View build() {
                 tiles.clear();
@@ -815,16 +823,27 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 row.addView(go, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
                 bottom.addView(row, ui.full(10));
                 l.addView(bottom);
+                ask = ui.button(R.string.kids_fresco_ask, false);
+                ask.setMinHeight(ui.dp(56));
+                ask.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        if (!vignettes.isReady()) say(R.string.kids_hero_no_server);
+                        else if (vignettes.isDrawing()) onVignetteError(R.string.kids_busy);
+                        else if (!picked.isEmpty()) vignettes.create(Fresco.request(picked), DrawingClient.KIDS_FRESCO);
+                    }
+                });
+                bottom.addView(ask, ui.full(8));
                 refresh();
                 return l;
             }
 
-            private void refresh() {
+            @Override void refresh() {
                 for (int i = 0; i < tiles.size(); i++) {
                     boolean on = picked.contains(tiles.get(i).getTag());
                     tiles.get(i).setSelected(on);
                     tiles.get(i).setBackground(pastel(KidsActivity.pastel(i), on));
                 }
+                ask.setAlpha(picked.isEmpty() || !vignettes.isReady() ? 0.4f : 1f);
                 go.setEnabled(!picked.isEmpty());
                 go.setAlpha(picked.isEmpty() ? 0.4f : 1f);
             }
@@ -921,7 +940,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 return grid(mine, 116);
             }
 
-            private void refresh() {
+            @Override void refresh() {
                 List<Catalog.Word> all = chosenWords();
                 for (View t : tiles) {
                     boolean on = all.contains(t.getTag());
@@ -1032,7 +1051,10 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         });
     }
 
-    @Override public void onServerChanged() { if (heroBanner != null) heroBanner.setAlpha(vignettes.isReady() ? 1 : 0.4f); }
+    @Override public void onServerChanged() {
+        if (heroBanner != null) heroBanner.setAlpha(vignettes.isReady() ? 1 : 0.4f);
+        if (!stack.isEmpty()) stack.peek().refresh();
+    }
 
     @Override public void onVignetteError(int messageRes) {
         say(messageRes == R.string.kids_busy ? messageRes : R.string.kids_failed);

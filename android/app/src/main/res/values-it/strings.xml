@@ -290,6 +290,7 @@
     <string name="kids_fresco_hint">Scegli una o due parole: un disegno lunghissimo da colorare e finire!</string>
     <string name="kids_fresco_choose">Scegli una o due parole</string>
     <string name="kids_fresco_go">Crea il disegno</string>
+    <string name="kids_fresco_ask">Chiedi al disegnatore (4 min)</string>
     <string name="kids_length_short">Corto</string>
     <string name="kids_length_medium">Medio</string>
     <string name="kids_length_long">Gigante</string>
