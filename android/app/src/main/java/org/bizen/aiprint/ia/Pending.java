@@ -57,6 +57,13 @@ public final class Pending {
     /** Dernière estimation du serveur. */
     public int remainingSeconds() { return prefs.getInt(slot + "remaining", 60); }
 
+    /** Remet de côté une image prise par un écran qui s'est fermé avant de s'en servir. */
+    public void keepUnseen(String file) {
+        synchronized (LOCK) {
+            if (!prefs.contains(slot + "unseen")) prefs.edit().putString(slot + "unseen", file).commit();
+        }
+    }
+
     /** Rend une seule fois l'image arrivée que l'écran n'a pas encore montrée, ou null. */
     public String takeUnseen() {
         synchronized (LOCK) {

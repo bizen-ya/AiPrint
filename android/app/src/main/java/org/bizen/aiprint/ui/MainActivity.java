@@ -76,7 +76,7 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
     private BlockSheet sheet;
     private Vignettes vignettes;
     private Characters characters;
-    private View newTicket;
+    private View newTicket, drawButton;
     private LinearLayout drawingBar;
     private TextView drawingLabel;
 
@@ -315,10 +315,10 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         if (text != null) drawingLabel.setText(text);
     }
 
-    @Override public void onVignetteReady(String file) { addImage(Pending.gallery(this, Pending.NORMAL), file); }
+    @Override public void onVignetteReady(String file) { addImage(Pending.gallery(this, Pending.NORMAL), file, true); }
 
-    /** Ajoute au ticket une image de la galerie. */
-    private void addImage(final Gallery gallery, final String file) {
+    /** Ajoute au ticket une image de la galerie. fresh : elle vient d'arriver, et sera proposée de nouveau si l'écran se ferme avant. */
+    private void addImage(final Gallery gallery, final String file, final boolean fresh) {
         renderThread.execute(new Runnable() {
             @Override public void run() {
                 Block block = null;
@@ -332,7 +332,10 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
                 final Block ready = block;
                 main.post(new Runnable() {
                     @Override public void run() {
-                        if (isDestroyed()) return;
+                        if (isDestroyed()) {
+                            if (fresh) vignettes.keepUnseen(file);
+                            return;
+                        }
                         if (ready == null) {
                             notice(R.string.import_failed, null);
                             return;
@@ -348,6 +351,10 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
     }
 
     @Override public void onVignetteError(int messageRes) { notice(messageRes, null); }
+
+    @Override public void onServerChanged() { drawButton.setAlpha(vignettes.isReady() ? 1 : 0.35f); }
+
+    @Override public boolean canDraw() { return vignettes.isReady(); }
 
     @Override public void onDrawAgain(Block b) { vignettes.ask(b.text, b.style); }
 
@@ -384,6 +391,7 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
                     else insert(new Block(type), ticket.blocks.size(), true);
                 }
             });
+            if (type == null) drawButton = b;
             bar.addView(b, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         }
         return bar;
@@ -727,7 +735,7 @@ public final class MainActivity extends LocalizedActivity implements BlockSheet.
         if (intent == null || (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
         String image = intent.getStringExtra(ImagesActivity.IMAGE);
         if (image != null) {
-            addImage(new Gallery(this, intent.getBooleanExtra(ImagesActivity.FROM_KIDS, false) ? Gallery.KIDS : Gallery.NORMAL), image);
+            addImage(new Gallery(this, intent.getBooleanExtra(ImagesActivity.FROM_KIDS, false) ? Gallery.KIDS : Gallery.NORMAL), image, false);
             return;
         }
         List<Uri> uris = new ArrayList<>();

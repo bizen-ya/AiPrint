@@ -92,13 +92,13 @@ public final class KidsArt {
         }
     }
 
-    private static Paint fill() {
+    static Paint fill() {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setColor(Color.BLACK);
         return p;
     }
 
-    private static Paint stroke(float w) {
+    static Paint stroke(float w) {
         Paint p = fill();
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(w);

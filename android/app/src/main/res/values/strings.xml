@@ -130,11 +130,9 @@
     <string name="ia_create">Create</string>
     <string name="ia_empty">Describe the picture you want</string>
     <string name="ia_again">Another version</string>
-    <string name="ia_setup_title">Drawing server</string>
     <string name="ia_setup">Enter the address of the AiPrint service installed on your server, and its access code.</string>
     <string name="ia_address">your-domain/aiprint</string>
     <string name="ia_code">Access code</string>
-    <string name="ia_save">Save</string>
     <string name="ia_sending">Sending the request…</string>
     <string name="ia_wait">Drawing in progress…</string>
     <string name="ia_soon">Drawing in progress, almost ready…</string>
@@ -287,4 +285,29 @@
     <string name="to_list">Turn into a checklist</string>
     <string name="hide_checked">Hide checked items</string>
     <string name="render_all_checked">Everything is checked: tap to show it</string>
+
+    <string name="kids_fresco">My giant drawing</string>
+    <string name="kids_fresco_hint">Pick one or two words: a long picture to colour and finish!</string>
+    <string name="kids_fresco_choose">Pick one or two words</string>
+    <string name="kids_fresco_go">Make my drawing</string>
+    <string name="kids_length_short">Short</string>
+    <string name="kids_length_medium">Medium</string>
+    <string name="kids_length_long">Giant</string>
+    <string name="page_fresco_of">A drawing by</string>
+    <string name="page_fresco_mine">My drawing</string>
+    <string-array name="page_fresco">
+        <item>Draw a friend here</item>
+        <item>Draw the head!</item>
+        <item>Decorate!</item>
+    </string-array>
+
+    <string name="server_none">No server connected</string>
+    <string name="server_checking">Checking…</string>
+    <string name="server_ok">Connected</string>
+    <string name="server_down">The server is not answering</string>
+    <string name="server_connect">Connect</string>
+    <string name="server_disconnect">Disconnect</string>
+    <string name="server_disconnect_ask">Disconnect the server?</string>
+    <string name="server_disconnect_hint">A drawing in progress will be dropped. Your pictures stay on the device. You will need to type the access code again.</string>
+    <string name="server_uses">The server makes the AI drawings, the characters from photos and the drawings invented in kids mode. Everything else in AiPrint works without it.</string>
 </resources>

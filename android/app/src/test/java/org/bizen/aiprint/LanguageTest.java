@@ -99,6 +99,7 @@ public class LanguageTest {
         for (Catalog.Drawing d : Catalog.DIPLOMAS) used.add(d.name);
         for (String[] m : Catalog.MAZES) used.add(m[2]);
         for (Catalog.Word[] k : new Catalog.Word[][]{Catalog.WHO, Catalog.HOW, Catalog.WHERE, Catalog.WITH}) for (Catalog.Word w : k) used.add(w.french);
+        for (org.bizen.aiprint.kids.Fresco.World w : org.bizen.aiprint.kids.Fresco.WORLDS) used.add(w.name);
         for (String s : used) assertTrue("à traduire dans enfant.tsv : " + s, keys.contains(s));
     }
 
