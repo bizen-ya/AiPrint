@@ -20,6 +20,7 @@ for code, dossier in zip(("fr", "en", "de", "es", "it"), sys.argv[1:], strict=Tr
         i = i.resize((largeur, round(i.height * largeur / i.width)), Image.LANCZOS)
         i.save(cible / f"{image}.webp", quality=82, method=6)
     Image.open(source / "impression.png").convert("1", dither=0).save(cible / "ticket.png", optimize=True)
+    Image.open(source / "f-dragons-espace.png").convert("1", dither=0).save(cible / "enfant-fresque.png", optimize=True)
     for nom, rang, image in (("e-dessins", 2, "enfant-dragon"), ("e-labyrinthes", 1, "enfant-labyrinthe"),
                              ("e-coloriages", 1, "enfant-rosace"), ("e-diplomes", 2, "enfant-bravo"), ("e-jeux", 0, "enfant-mots")):
         planche = Image.open(source / f"{nom}.png").convert("RGB")

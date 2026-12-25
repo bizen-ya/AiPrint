@@ -33,7 +33,7 @@
   "h_ia": "En option : des dessins par IA",
   "p_ia": "Si vous le souhaitez, AiPrint peut dessiner une vignette d'après une description, ou changer une photo en personnage dessiné, façon manga par exemple. Le dessin est fait par un serveur que vous installez vous-même. Son <a href=\"https://github.com/bizen-ya/aiprint\">code et son mode d'emploi</a> sont sur GitHub. Vos dessins restent ensuite sur l'appareil, dans « Mes images ».",
   "h_envoi": "Ce qui part sur Internet",
-  "p_envoi": "Sans serveur réglé, rien. Sinon, AiPrint envoie à votre serveur, par une liaison chiffrée, la description et le style du dessin, ou la photo que vous avez choisie, avec votre code d'accès. La photo est recadrée, sans date ni lieu, et le serveur l'efface dès que le dessin est terminé. L'application va chercher un dessin terminé même si vous l'avez fermée. Le serveur garde ce dessin un jour au plus.",
+  "p_envoi": "Sans serveur réglé, rien. Sinon, l'application vérifie à l'ouverture que votre serveur répond. Pour un dessin, AiPrint envoie à votre serveur, par une liaison chiffrée, la description et le style du dessin, ou la photo que vous avez choisie, avec votre code d'accès. La photo est recadrée, sans date ni lieu, et le serveur l'efface dès que le dessin est terminé. L'application va chercher un dessin terminé même si vous l'avez fermée. Le serveur garde ce dessin un jour au plus.",
   "h_installer": "Installer l'application",
   "i1": "Ouvrez cette page sur votre appareil Android et touchez « Télécharger AiPrint ».",
   "i2": "Ouvrez le fichier téléchargé. Android demande d'autoriser votre navigateur à installer des applications : acceptez, puis touchez « Installer ».",
@@ -52,7 +52,10 @@
   "langue": "Langue",
   "virgule": ",",
   "choisir": "Choisir l'imprimante",
-  "note": "En français, anglais, allemand, espagnol et italien."
+  "note": "En français, anglais, allemand, espagnol et italien.",
+  "h_fresque": "Ma fresque, une longue frise à colorier",
+  "p_fresque": "L'enfant choisit un ou deux mots, et l'application invente un décor à colorier et à compléter. Il y a 18 mondes à mélanger, trois longueurs, et chaque fresque est nouvelle.",
+  "alt_fresque": "Longue frise avec des robots, un dragon, une fusée et des cadres vides à compléter"
  },
  "en": {
   "titre": "AiPrint: print to a Phomemo M02 Pro, without ads",
@@ -88,7 +91,7 @@
   "h_ia": "Optional: AI drawings",
   "p_ia": "If you like, AiPrint can draw a picture from a description, or turn a photo into a drawn character, in manga style for example. The drawing is made by a server that you install yourself. Its <a href=\"https://github.com/bizen-ya/aiprint\">code and instructions</a> are on GitHub. Your drawings are then kept on the device, under “My pictures”.",
   "h_envoi": "What goes over the Internet",
-  "p_envoi": "Nothing, unless you set up a server. If you do, AiPrint sends your server, over an encrypted connection, the description and style of the drawing, or the photo you chose, along with your access code. The photo is cropped and carries no date or location, and the server deletes it as soon as the drawing is finished. The app collects a finished drawing even if you have closed it. The server keeps that drawing for one day at most.",
+  "p_envoi": "Nothing, unless you set up a server. If you do, the app checks that your server responds each time it opens. For a drawing, AiPrint sends your server, over an encrypted connection, the description and style of the drawing, or the photo you chose, along with your access code. The photo is cropped and carries no date or location, and the server deletes it as soon as the drawing is finished. The app collects a finished drawing even if you have closed it. The server keeps that drawing for one day at most.",
   "h_installer": "Install the app",
   "i1": "Open this page on your Android device and tap “Download AiPrint”.",
   "i2": "Open the downloaded file. Android asks you to let your browser install apps: allow it, then tap “Install”.",
@@ -107,7 +110,10 @@
   "langue": "Language",
   "virgule": ".",
   "choisir": "Choose printer",
-  "note": "In English, French, German, Spanish and Italian."
+  "note": "In English, French, German, Spanish and Italian.",
+  "h_fresque": "My giant drawing, a long picture to colour in",
+  "p_fresque": "The child picks one or two words, and the app makes up a scene to colour in and complete. There are 18 worlds to mix, three lengths, and every picture is new.",
+  "alt_fresque": "Long picture with robots, a dragon, a rocket and empty frames to fill in"
  },
  "de": {
   "titre": "AiPrint: mit dem Phomemo M02 Pro drucken, ohne Werbung",
@@ -143,7 +149,7 @@
   "h_ia": "Auf Wunsch: Zeichnungen per KI",
   "p_ia": "Auf Wunsch zeichnet AiPrint ein Bild nach einer Beschreibung oder verwandelt ein Foto in eine gezeichnete Figur, zum Beispiel im Manga-Stil. Die Zeichnung entsteht auf einem Server, den Sie selbst einrichten. <a href=\"https://github.com/bizen-ya/aiprint\">Code und Anleitung</a> finden Sie auf GitHub. Ihre Zeichnungen bleiben danach auf dem Gerät, unter „Meine Bilder“.",
   "h_envoi": "Was ins Internet geht",
-  "p_envoi": "Ohne eingerichteten Server: nichts. Andernfalls sendet AiPrint über eine verschlüsselte Verbindung an Ihren Server die Beschreibung und den Stil der Zeichnung oder das ausgewählte Foto, zusammen mit Ihrem Zugangscode. Das Foto wird zugeschnitten und enthält weder Datum noch Ort. Der Server löscht es, sobald die Zeichnung fertig ist. Die App holt fertige Zeichnungen auch dann ab, wenn Sie sie geschlossen haben. Der Server behält sie höchstens einen Tag.",
+  "p_envoi": "Ohne eingerichteten Server: nichts. Andernfalls prüft die App beim Öffnen, ob Ihr Server antwortet. Für eine Zeichnung sendet AiPrint über eine verschlüsselte Verbindung an Ihren Server die Beschreibung und den Stil der Zeichnung oder das ausgewählte Foto, zusammen mit Ihrem Zugangscode. Das Foto wird zugeschnitten und enthält weder Datum noch Ort. Der Server löscht es, sobald die Zeichnung fertig ist. Die App holt fertige Zeichnungen auch dann ab, wenn Sie sie geschlossen haben. Der Server behält sie höchstens einen Tag.",
   "h_installer": "App installieren",
   "i1": "Öffnen Sie diese Seite auf Ihrem Android-Gerät und tippen Sie auf „AiPrint herunterladen“.",
   "i2": "Öffnen Sie die heruntergeladene Datei. Android fragt, ob Ihr Browser Apps installieren darf: Erlauben Sie es und tippen Sie dann auf „Installieren“.",
@@ -162,7 +168,10 @@
   "langue": "Sprache",
   "virgule": ",",
   "choisir": "Drucker wählen",
-  "note": "Auf Deutsch, Englisch, Französisch, Spanisch und Italienisch."
+  "note": "Auf Deutsch, Englisch, Französisch, Spanisch und Italienisch.",
+  "h_fresque": "Mein Riesenbild: ein langes Bild zum Ausmalen",
+  "p_fresque": "Das Kind wählt ein oder zwei Wörter, und die App erfindet eine Szene zum Ausmalen und Fertigmalen. Es gibt 18 Welten zum Kombinieren und drei Längen, und jedes Bild ist neu.",
+  "alt_fresque": "Langes Bild mit Robotern, einem Drachen, einer Rakete und leeren Rahmen zum Fertigmalen"
  },
  "es": {
   "titre": "AiPrint: imprime en una Phomemo M02 Pro, sin publicidad",
@@ -198,7 +207,7 @@
   "h_ia": "Opcional: dibujos con IA",
   "p_ia": "Si quieres, AiPrint puede hacer un dibujo a partir de una descripción, o convertir una foto en un personaje dibujado, por ejemplo de estilo manga. El dibujo lo hace un servidor que instalas tú. Su <a href=\"https://github.com/bizen-ya/aiprint\">código y sus instrucciones</a> están en GitHub. Después, tus dibujos se quedan en el dispositivo, en «Mis imágenes».",
   "h_envoi": "Qué se envía por Internet",
-  "p_envoi": "Nada, si no configuras un servidor. Si lo haces, AiPrint envía a tu servidor, por una conexión cifrada, la descripción y el estilo del dibujo, o la foto que elijas, junto con tu código de acceso. La foto se recorta, sin fecha ni lugar, y el servidor la borra en cuanto termina el dibujo. La aplicación recoge el dibujo terminado aunque la hayas cerrado. El servidor lo guarda un día como máximo.",
+  "p_envoi": "Nada, si no configuras un servidor. Si lo haces, la aplicación comprueba al abrirse que tu servidor responde. Para un dibujo, AiPrint envía a tu servidor, por una conexión cifrada, la descripción y el estilo del dibujo, o la foto que elijas, junto con tu código de acceso. La foto se recorta, sin fecha ni lugar, y el servidor la borra en cuanto termina el dibujo. La aplicación recoge el dibujo terminado aunque la hayas cerrado. El servidor lo guarda un día como máximo.",
   "h_installer": "Instalar la aplicación",
   "i1": "Abre esta página en tu dispositivo Android y toca «Descargar AiPrint».",
   "i2": "Abre el archivo descargado. Android te pedirá permiso para que el navegador instale aplicaciones: acéptalo y toca «Instalar».",
@@ -217,7 +226,10 @@
   "langue": "Idioma",
   "virgule": ",",
   "choisir": "Elegir impresora",
-  "note": "En español, inglés, francés, alemán e italiano."
+  "note": "En español, inglés, francés, alemán e italiano.",
+  "h_fresque": "Mi dibujo gigante: una tira larga para colorear",
+  "p_fresque": "El niño elige una o dos palabras y la aplicación inventa una escena para colorear y completar. Hay 18 mundos para mezclar, tres longitudes, y cada dibujo es nuevo.",
+  "alt_fresque": "Tira larga con robots, un dragón, un cohete y recuadros vacíos para completar"
  },
  "it": {
   "titre": "AiPrint: stampa con una Phomemo M02 Pro, senza pubblicità",
@@ -253,7 +265,7 @@
   "h_ia": "Facoltativi: disegni con l’IA",
   "p_ia": "Se vuoi, AiPrint può fare un disegno da una descrizione, o trasformare una foto in un personaggio disegnato, per esempio in stile manga. Il disegno è fatto da un server che installi tu. Il <a href=\"https://github.com/bizen-ya/aiprint\">codice e le istruzioni</a> sono su GitHub. I tuoi disegni restano poi sul dispositivo, in «Le mie immagini».",
   "h_envoi": "Che cosa passa da Internet",
-  "p_envoi": "Niente, se non imposti un server. Altrimenti AiPrint invia al tuo server, con una connessione cifrata, la descrizione e lo stile del disegno, oppure la foto che hai scelto, insieme al tuo codice di accesso. La foto viene ritagliata, senza data né luogo, e il server la cancella appena il disegno è finito. L’app recupera un disegno finito anche se l’hai chiusa. Il server lo conserva al massimo un giorno.",
+  "p_envoi": "Niente, se non imposti un server. Altrimenti l’app verifica all’apertura che il tuo server risponda. Per un disegno, AiPrint invia al tuo server, con una connessione cifrata, la descrizione e lo stile del disegno, oppure la foto che hai scelto, insieme al tuo codice di accesso. La foto viene ritagliata, senza data né luogo, e il server la cancella appena il disegno è finito. L’app recupera un disegno finito anche se l’hai chiusa. Il server lo conserva al massimo un giorno.",
   "h_installer": "Installare l’app",
   "i1": "Apri questa pagina sul tuo dispositivo Android e tocca «Scarica AiPrint».",
   "i2": "Apri il file scaricato. Android chiede di autorizzare il browser a installare app: accetta, poi tocca «Installa».",
@@ -272,6 +284,9 @@
   "langue": "Lingua",
   "virgule": ",",
   "choisir": "Scegli stampante",
-  "note": "In italiano, inglese, francese, tedesco e spagnolo."
+  "note": "In italiano, inglese, francese, tedesco e spagnolo.",
+  "h_fresque": "Il mio disegno gigante: una lunga striscia da colorare",
+  "p_fresque": "Il bambino sceglie una o due parole e l’app inventa una scena da colorare e completare. Ci sono 18 mondi da mescolare e tre lunghezze, e ogni disegno è nuovo.",
+  "alt_fresque": "Lunga striscia con robot, un drago, un razzo e riquadri vuoti da completare"
  }
 }
