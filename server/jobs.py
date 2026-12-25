@@ -48,7 +48,30 @@ class Job:
         return config.WORK_DIR / f"{self.id}.jpg"
 
 
-def _die_with_parent() -> None:
+def busy() -> str | None:
+    """Raison d'attendre : un autre programme de la machine occupe la mémoire ou le GPU. Illisible = libre."""
+    try:
+        lines = config.MEMINFO.read_text().splitlines()
+        free = next(int(line.split()[1]) for line in lines if line.startswith("MemAvailable:")) / 1024**2
+        if free < config.MIN_FREE_GB:
+            return f"{free:.1f} Gio de mémoire libre"
+    except (OSError, ValueError, StopIteration):
+        pass
+    if config.DEVICE != "cpu":
+        for gauge in config.DRM_DIR.glob("card*/device/gpu_busy_percent"):
+            try:
+                if int(gauge.read_text()) >= config.MAX_GPU_BUSY:
+                    return "GPU occupé"
+            except (OSError, ValueError):
+                pass
+    return None
+
+
+def _child() -> None:
+    try:  # si la mémoire manque, le noyau arrête le dessin plutôt qu'un autre service
+        Path("/proc/self/oom_score_adj").write_text("900")
+    except OSError:
+        pass
     ctypes.CDLL(None).prctl(1, signal.SIGKILL)  # PR_SET_PDEATHSIG
 
 
@@ -133,12 +156,27 @@ class Manager:
             job.path.unlink(missing_ok=True)
             del self.jobs[job.id]
 
+    def _wait_for_room(self) -> None:
+        """Laisse finir les autres services : deux mesures calmes de suite. À appeler avec le verrou."""
+        limit, calm, told = time.monotonic() + config.PATIENCE, 0, False
+        while self.waiting and not self.stopping and calm < 2 and time.monotonic() < limit:
+            reason = busy()
+            calm = 0 if reason else calm + 1
+            if reason and not told:
+                log.info("dessin en attente : %s", reason)
+                told = True
+            if calm < 2:
+                self.lock.wait(config.ROOM_CHECK)
+
     def _loop(self) -> None:
         while True:
             with self.lock:
                 while not self.waiting and not self.stopping:
                     self.lock.wait(300)
                     self._clean()
+                self._wait_for_room()
+                if not self.waiting and not self.stopping:
+                    continue  # tout a été annulé pendant l'attente
                 if self.stopping:
                     return
                 job = self.current = self.waiting.popleft()
@@ -195,7 +233,7 @@ class Manager:
         begin = time.monotonic()
         with journal.open("wb") as out:
             process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=out, stderr=out, env=env,
-                                       preexec_fn=_die_with_parent)
+                                       preexec_fn=_child)
             try:
                 while process.poll() is None:
                     if job.cancel.wait(0.5):

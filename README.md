@@ -67,6 +67,11 @@ Le service n'écoute que sur `127.0.0.1:8091` et ne fait pas de HTTPS. [`deploy/
 | `AIPRINT_TIMEOUT` | `1800` | Durée maximale d'une image, en secondes |
 | `AIPRINT_MAX_QUEUE` | `10` | Images en attente au maximum |
 | `AIPRINT_KEEP_MINUTES` | `1440` | Durée de conservation d'une image |
+| `AIPRINT_MIN_FREE_GB` | `6.5` | Mémoire libre exigée avant de commencer un dessin, en Gio |
+| `AIPRINT_MAX_GPU_BUSY` | `40` | Occupation du GPU tolérée avant de commencer, en % |
+| `AIPRINT_PATIENCE` | `1800` | Attente maximale d'une machine libre, en secondes |
+
+Si d'autres services partagent la machine, AiPrint attend qu'ils aient fini avant de dessiner.
 
 ### Tester
 
