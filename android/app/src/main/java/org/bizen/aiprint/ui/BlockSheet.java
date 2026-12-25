@@ -28,6 +28,8 @@ final class BlockSheet {
         void onDelete(Block b);
         /** Redemander une vignette avec la même description. */
         void onDrawAgain(Block b);
+        /** Vrai si le serveur de dessins est disponible. */
+        boolean canDraw();
         /** Changer un texte en liste à cocher. */
         void onToList(Block b);
         void onSheetShown(int height);
@@ -231,6 +233,7 @@ final class BlockSheet {
         l.addView(rotate);
         if (!b.text.isEmpty()) {
             TextView again = ui.button(R.string.ia_again, false);
+            again.setAlpha(host.canDraw() ? 1 : 0.35f);
             again.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     dismiss();

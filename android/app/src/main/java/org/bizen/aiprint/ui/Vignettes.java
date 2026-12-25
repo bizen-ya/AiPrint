@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -23,6 +24,7 @@ import org.bizen.aiprint.ia.DrawingClient;
 import org.bizen.aiprint.ia.DrawingClient.DrawingException;
 import org.bizen.aiprint.ia.FetchService;
 import org.bizen.aiprint.ia.Pending;
+import org.bizen.aiprint.ia.Server;
 
 /**
  * Création de vignettes par le serveur. Une demande prend quelques minutes : son numéro est gardé,
@@ -35,6 +37,8 @@ final class Vignettes {
         /** L'image est déjà dans la galerie de ce mode. */
         void onVignetteReady(String file);
         void onVignetteError(int messageRes);
+        /** Le serveur devient disponible ou non : griser ou non ce qui en dépend. */
+        void onServerChanged();
     }
 
     private static final long POLL_MS = 3000;
@@ -49,6 +53,7 @@ final class Vignettes {
     private final ExecutorService network = Executors.newSingleThreadExecutor();
     private final String slot;
     private final Pending pending;
+    private final Server server;
     private boolean visible;
     private Characters characters;
 
@@ -56,26 +61,45 @@ final class Vignettes {
     Vignettes(Activity activity, Host host, String slot) {
         this.slot = slot;
         pending = new Pending(activity, slot);
+        server = new Server(activity);
         this.activity = activity;
         this.host = host;
         ui = new Ui(activity);
         prefs = activity.getSharedPreferences("service", Context.MODE_PRIVATE);
     }
 
-    /** Vrai si un adulte a réglé l'adresse du serveur. */
-    boolean isReady() { return prefs.getString("code", null) != null; }
+    /** Vrai si le serveur est connecté et répondait à la dernière visite. */
+    boolean isReady() { return server.isReady(); }
 
 
     void resume() {
         visible = true;
         FetchService.setWatched(slot, true);
         FetchService.clearNotification(activity, slot);
+        host.onServerChanged();
+        if (!isDrawing()) host.onVignetteProgress(null, 0); // déconnexion entre-temps, par exemple
         if (pending.takeFailure()) host.onVignetteError(R.string.ia_err_failed);
         deliver();
         if (isDrawing()) {
             host.onVignetteProgress(activity.getString(R.string.ia_wait), 0);
             poll();
         }
+        checkServer(); // après, pour ne pas retarder une image prête
+    }
+
+    void configure() { activity.startActivity(new Intent(activity, ServerActivity.class)); }
+
+    /** Vérifie en arrière-plan que le serveur répond toujours. */
+    private void checkServer() {
+        if (server.state() == Server.NONE) return;
+        network.execute(new Runnable() {
+            @Override public void run() {
+                server.check();
+                main.post(new Runnable() {
+                    @Override public void run() { if (!activity.isDestroyed()) host.onServerChanged(); }
+                });
+            }
+        });
     }
 
     void pause() {
@@ -94,14 +118,14 @@ final class Vignettes {
 
     void setCharacters(Characters c) { characters = c; }
 
-    /** Demande une description, après avoir réglé l'adresse du serveur si besoin. */
+    /** Demande une description. Sans serveur disponible, mène à son réglage. */
     void ask(String description, int style) {
         if (isDrawing()) {
             host.onVignetteError(R.string.ia_one_at_a_time);
             return;
         }
         if (!isReady()) {
-            configure(description, style);
+            configure();
             return;
         }
         final int[] chosen = {style};
@@ -144,67 +168,6 @@ final class Vignettes {
         s.addView(content);
         return new AlertDialog.Builder(activity).setTitle(title).setView(s)
                 .setNegativeButton(R.string.cancel, null).setPositiveButton(action, null);
-    }
-
-    void configure() { configure(null, 0); }
-
-    /** Réglage de l'adresse et du code ; ensuite, reprend la vignette demandée s'il y en a une. */
-    private void configure(final String description, final int style) {
-        LinearLayout l = ui.column();
-        l.setPadding(ui.dp(24), ui.dp(8), ui.dp(24), 0);
-        l.addView(ui.label(activity.getString(R.string.ia_setup), 14, R.color.on_panel_soft));
-        final EditText address = ui.field(R.string.ia_address, prefs.getString("address", ""), false);
-        address.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
-        l.addView(address, ui.full(12));
-        final EditText code = ui.field(R.string.ia_code, prefs.getString("code", ""), false);
-        code.setInputType(android.text.InputType.TYPE_CLASS_TEXT
-                | android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        l.addView(code, ui.full(10));
-        final AlertDialog d = dialog(R.string.ia_setup_title, l, R.string.ia_save).create();
-        d.setOnShowListener(new DialogInterface.OnShowListener() {
-            @Override public void onShow(DialogInterface x) {
-                final View save = d.getButton(AlertDialog.BUTTON_POSITIVE);
-                save.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                        final String url = DrawingClient.cleanAddress(address.getText().toString());
-                        final String key = code.getText().toString().trim();
-                        if (url == null) {
-                            address.setError(activity.getString(R.string.ia_err_address));
-                            return;
-                        }
-                        save.setEnabled(false);
-                        network.execute(new Runnable() {
-                            @Override public void run() {
-                                Integer error = null;
-                                try {
-                                    new DrawingClient(url, key).check();
-                                } catch (DrawingException e) {
-                                    error = e.messageRes;
-                                }
-                                final Integer failed = error;
-                                main.post(new Runnable() {
-                                    @Override public void run() {
-                                        if (activity.isDestroyed() || !d.isShowing()) return;
-                                        save.setEnabled(true);
-                                        if (failed != null) {
-                                            EditText wrong = failed == R.string.ia_err_code ? code : address;
-                                            wrong.requestFocus();
-                                            wrong.setError(activity.getString(failed));
-                                            return;
-                                        }
-                                        prefs.edit().putString("address", url).putString("code", key).apply();
-                                        d.dismiss();
-                                        if (description != null) ask(description, style);
-                                    }
-                                });
-                            }
-                        });
-                    }
-                });
-            }
-        });
-        d.show();
     }
 
     boolean isDrawing() { return pending.id() != null; }
@@ -294,6 +257,8 @@ final class Vignettes {
 
     /** L'image de l'annonce est déjà affichée. */
     void seen() { pending.takeUnseen(); }
+
+    void keepUnseen(String file) { pending.keepUnseen(file); }
 
     /** Une seule fois : l'autorisation d'annoncer les images terminées en arrière-plan. */
     private void askToNotify() {

@@ -130,11 +130,9 @@
     <string name="ia_create">Crea</string>
     <string name="ia_empty">Descrivi l\'immagine che vuoi</string>
     <string name="ia_again">Un\'altra versione</string>
-    <string name="ia_setup_title">Server dei disegni</string>
     <string name="ia_setup">Inserisci l\'indirizzo del servizio AiPrint installato sul tuo server e il codice di accesso.</string>
     <string name="ia_address">tuo-dominio/aiprint</string>
     <string name="ia_code">Codice di accesso</string>
-    <string name="ia_save">Salva</string>
     <string name="ia_sending">Invio della richiesta…</string>
     <string name="ia_wait">Disegno in corso…</string>
     <string name="ia_soon">Disegno in corso, quasi pronto…</string>
@@ -287,4 +285,29 @@
     <string name="to_list">Trasforma in lista da spuntare</string>
     <string name="hide_checked">Nascondi le voci spuntate</string>
     <string name="render_all_checked">Tutto è già spuntato: tocca per mostrarlo</string>
+
+    <string name="kids_fresco">Il mio disegno gigante</string>
+    <string name="kids_fresco_hint">Scegli una o due parole: un disegno lunghissimo da colorare e finire!</string>
+    <string name="kids_fresco_choose">Scegli una o due parole</string>
+    <string name="kids_fresco_go">Crea il disegno</string>
+    <string name="kids_length_short">Corto</string>
+    <string name="kids_length_medium">Medio</string>
+    <string name="kids_length_long">Gigante</string>
+    <string name="page_fresco_of">Il disegno di</string>
+    <string name="page_fresco_mine">Il mio disegno</string>
+    <string-array name="page_fresco">
+        <item>Disegna qui un amico</item>
+        <item>Disegna la testa!</item>
+        <item>Decora!</item>
+    </string-array>
+
+    <string name="server_none">Nessun server collegato</string>
+    <string name="server_checking">Verifica in corso…</string>
+    <string name="server_ok">Collegato</string>
+    <string name="server_down">Il server non risponde</string>
+    <string name="server_connect">Collega</string>
+    <string name="server_disconnect">Scollega</string>
+    <string name="server_disconnect_ask">Scollegare il server?</string>
+    <string name="server_disconnect_hint">Un disegno in corso andrà perso. Le tue immagini restano sul dispositivo. Dovrai inserire di nuovo il codice di accesso.</string>
+    <string name="server_uses">Il server crea i disegni, i personaggi dalle foto e i disegni inventati della modalità bimbi. Tutto il resto di AiPrint funziona senza.</string>
 </resources>

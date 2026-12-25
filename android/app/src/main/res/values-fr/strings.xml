@@ -139,11 +139,9 @@
     <string name="ia_create">Créer</string>
     <string name="ia_empty">Décrivez l\'image voulue</string>
     <string name="ia_again">Autre version</string>
-    <string name="ia_setup_title">Serveur des vignettes</string>
     <string name="ia_setup">Indiquez l\'adresse du service AiPrint installé sur votre serveur, et son code d\'accès.</string>
     <string name="ia_address">votre-domaine/aiprint</string>
     <string name="ia_code">Code d\'accès</string>
-    <string name="ia_save">Enregistrer</string>
     <string name="ia_sending">Envoi de la demande…</string>
     <string name="ia_wait">Vignette en cours…</string>
     <string name="ia_soon">Vignette en cours, bientôt prête…</string>
@@ -300,4 +298,29 @@
     <string name="to_list">Transformer en liste à cocher</string>
     <string name="hide_checked">Cacher les lignes cochées</string>
     <string name="render_all_checked">Tout est déjà coché : touchez pour réafficher</string>
+
+    <string name="kids_fresco">Ma fresque</string>
+    <string name="kids_fresco_hint">Choisis un ou deux mots : une longue frise à colorier et à finir !</string>
+    <string name="kids_fresco_choose">Choisis un ou deux mots</string>
+    <string name="kids_fresco_go">Créer ma fresque</string>
+    <string name="kids_length_short">Courte</string>
+    <string name="kids_length_medium">Moyenne</string>
+    <string name="kids_length_long">Géante</string>
+    <string name="page_fresco_of">La fresque de</string>
+    <string name="page_fresco_mine">Ma fresque</string>
+    <string-array name="page_fresco">
+        <item>Dessine un ami ici</item>
+        <item>Dessine la tête !</item>
+        <item>Décore !</item>
+    </string-array>
+
+    <string name="server_none">Aucun serveur connecté</string>
+    <string name="server_checking">Vérification…</string>
+    <string name="server_ok">Connecté</string>
+    <string name="server_down">Le serveur ne répond pas</string>
+    <string name="server_connect">Se connecter</string>
+    <string name="server_disconnect">Déconnecter</string>
+    <string name="server_disconnect_ask">Déconnecter le serveur ?</string>
+    <string name="server_disconnect_hint">Un dessin en cours sera abandonné. Vos images restent sur l\'appareil. Le code d\'accès sera à saisir de nouveau.</string>
+    <string name="server_uses">Le serveur dessine les vignettes, les personnages d\'après photo et les dessins inventés du mode enfant. Tout le reste d\'AiPrint fonctionne sans lui.</string>
 </resources>

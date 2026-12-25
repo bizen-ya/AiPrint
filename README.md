@@ -18,6 +18,7 @@ Une liste partagée depuis une autre application, Google Keep par exemple, devie
 Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
 
 - des dessins par thème, des rosaces à colorier, des labyrinthes, des jeux, des étiquettes, des diplômes et des marque-pages, tous disponibles sans connexion
+- une longue fresque à colorier et à compléter, dessinée par l'application à partir d'un ou deux mots, nouvelle à chaque fois et sans connexion
 - des mots illustrés à combiner, que le service dessine. Aucun texte libre ne part au serveur
 - un bouton « Mode normal » pour en sortir ; l'application se rouvre dans le dernier mode utilisé
 
@@ -59,7 +60,7 @@ Pour lire le code à saisir dans l'application :
 podman secret inspect --showsecret --format '{{.SecretData}}' aiprint-code
 ```
 
-Le service n'écoute que sur `127.0.0.1:8091` et ne fait pas de HTTPS. [`deploy/httpd-aiprint.conf`](deploy/httpd-aiprint.conf) le publie sous `https://votre-domaine/aiprint/api/` avec Apache httpd. Dans l'application : menu ⋮, « Serveur des vignettes », adresse `votre-domaine/aiprint`.
+Le service n'écoute que sur `127.0.0.1:8091` et ne fait pas de HTTPS. [`deploy/httpd-aiprint.conf`](deploy/httpd-aiprint.conf) le publie sous `https://votre-domaine/aiprint/api/` avec Apache httpd. Dans l'application : menu ⋮, « Serveur des vignettes », adresse `votre-domaine/aiprint` ; le même écran montre l'état de la connexion et permet de se déconnecter. Sans serveur, les boutons qui en dépendent sont grisés.
 
 ### Réglages
 

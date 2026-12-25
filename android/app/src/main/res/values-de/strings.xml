@@ -130,11 +130,9 @@
     <string name="ia_create">Erstellen</string>
     <string name="ia_empty">Beschreibe das gewünschte Bild</string>
     <string name="ia_again">Andere Version</string>
-    <string name="ia_setup_title">Bilderserver</string>
     <string name="ia_setup">Gib die Adresse des AiPrint-Dienstes auf deinem Server und den Zugangscode ein.</string>
     <string name="ia_address">deine-domain/aiprint</string>
     <string name="ia_code">Zugangscode</string>
-    <string name="ia_save">Speichern</string>
     <string name="ia_sending">Anfrage wird gesendet…</string>
     <string name="ia_wait">Bild wird gezeichnet…</string>
     <string name="ia_soon">Bild wird gezeichnet, gleich fertig…</string>
@@ -287,4 +285,29 @@
     <string name="to_list">In Checkliste umwandeln</string>
     <string name="hide_checked">Erledigte Einträge ausblenden</string>
     <string name="render_all_checked">Alles ist abgehakt: zum Anzeigen tippen</string>
+
+    <string name="kids_fresco">Mein Riesenbild</string>
+    <string name="kids_fresco_hint">Wähle ein oder zwei Wörter: ein langes Bild zum Ausmalen und Fertigmalen!</string>
+    <string name="kids_fresco_choose">Wähle ein oder zwei Wörter</string>
+    <string name="kids_fresco_go">Bild erfinden</string>
+    <string name="kids_length_short">Kurz</string>
+    <string name="kids_length_medium">Mittel</string>
+    <string name="kids_length_long">Riesig</string>
+    <string name="page_fresco_of">Das Bild von</string>
+    <string name="page_fresco_mine">Mein Bild</string>
+    <string-array name="page_fresco">
+        <item>Male hier einen Freund</item>
+        <item>Male den Kopf!</item>
+        <item>Verziere!</item>
+    </string-array>
+
+    <string name="server_none">Kein Server verbunden</string>
+    <string name="server_checking">Wird geprüft…</string>
+    <string name="server_ok">Verbunden</string>
+    <string name="server_down">Der Server antwortet nicht</string>
+    <string name="server_connect">Verbinden</string>
+    <string name="server_disconnect">Trennen</string>
+    <string name="server_disconnect_ask">Server trennen?</string>
+    <string name="server_disconnect_hint">Ein laufendes Bild wird verworfen. Deine Bilder bleiben auf dem Gerät. Der Zugangscode muss neu eingegeben werden.</string>
+    <string name="server_uses">Der Server zeichnet die KI-Bilder, die Figuren nach Foto und die erfundenen Bilder im Kindermodus. Alles andere in AiPrint geht ohne ihn.</string>
 </resources>

@@ -34,6 +34,7 @@ import org.bizen.aiprint.doc.BlockRenderer;
 import org.bizen.aiprint.ia.DrawingClient;
 import org.bizen.aiprint.ia.Pending;
 import org.bizen.aiprint.kids.Catalog;
+import org.bizen.aiprint.kids.Fresco;
 import org.bizen.aiprint.kids.Gallery;
 import org.bizen.aiprint.kids.KidsArt;
 import org.bizen.aiprint.kids.Names;
@@ -59,6 +60,8 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         boolean varies = true;
         /** Premier tirage, ou -1 pour le hasard. */
         long first = -1;
+        /** Page couchée, plus large que haute, à tourner pour l'imprimer. */
+        boolean flat;
         /** Dessin de la galerie, que l'on peut supprimer. */
         String file;
 
@@ -89,7 +92,8 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     // Mots choisis
     private final List<Catalog.Word> who = new ArrayList<>(), with = new ArrayList<>();
     private Catalog.Word how, where;
-    private int drawStyle;
+    private int drawStyle, frescoLength = 1;
+    private View heroBanner;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -351,7 +355,12 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 add(tiles, Catalog.NAME, names());
                 add(tiles, Catalog.DIPLOMA, diplomas());
                 add(tiles, Catalog.BOOKMARK, bookmarks());
-                return scrolling(words, hero, grid(tiles, 150));
+                View fresco = banner(R.drawable.ic_image, R.string.kids_fresco, R.string.kids_fresco_hint, new View.OnClickListener() {
+                    @Override public void onClick(View v) { open(frescoWords()); }
+                });
+                heroBanner = hero;
+                onServerChanged();
+                return scrolling(words, fresco, hero, grid(tiles, 150));
             }
 
             private View banner(int icon, int name, int hint, View.OnClickListener onClick) {
@@ -648,8 +657,24 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 paper.setAdjustViewBounds(true);
                 paper.setPadding(ui.dp(12), ui.dp(16), ui.dp(12), ui.dp(16));
                 paper.setContentDescription(title);
-                int width = Math.min(ui.dp(420), getResources().getDisplayMetrics().widthPixels - ui.dp(40));
-                desk.addView(paper, new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT));
+                if (sheet.flat) {
+                    android.widget.HorizontalScrollView side = new android.widget.HorizontalScrollView(KidsActivity.this);
+                    side.setClipToPadding(false);
+                    side.setPadding(ui.dp(12), 0, ui.dp(12), 0);
+                    paper.setPadding(0, ui.dp(10), 0, ui.dp(10));
+                    android.util.DisplayMetrics screen = getResources().getDisplayMetrics();
+                    side.addView(paper, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                            Math.max(ui.dp(150), Math.min(ui.dp(420), screen.heightPixels - ui.dp(330)))));
+                    desk.setPadding(0, ui.dp(18), 0, ui.dp(18));
+                    desk.addView(side);
+                    LinearLayout.LayoutParams under = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    under.topMargin = ui.dp(12);
+                    desk.addView(nameButton(), under);
+                } else {
+                    int width = Math.min(ui.dp(420), getResources().getDisplayMetrics().widthPixels - ui.dp(40));
+                    desk.addView(paper, new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT));
+                }
                 scroll.addView(desk);
                 l.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
@@ -704,7 +729,10 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         renderThread.execute(new Runnable() {
             @Override public void run() {
                 final MonoImage ink = sheet.draw(new KidsArt(KidsActivity.this, width), seed);
-                final Bitmap b = ink == null ? null : BlockRenderer.preview(ink, INK);
+                Bitmap full = ink == null ? null : BlockRenderer.preview(ink, INK);
+                // Une longue frise dépasserait la taille d'image que certaines tablettes savent afficher.
+                final Bitmap b = full != null && sheet.flat
+                        ? Bitmap.createScaledBitmap(full, full.getWidth() / 2, full.getHeight() / 2, true) : full;
                 main.post(new Runnable() {
                     @Override public void run() {
                         if (version != pageVersion) return;
@@ -722,9 +750,96 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
             @Override public MonoImage image() {
                 int width = prefs.printerModel().widthDots;
                 // L'imprimante vient peut-être d'être choisie, avec une autre largeur de papier.
-                return page != null && page.width == width ? page : sheet.draw(new KidsArt(KidsActivity.this, width), seed);
+                MonoImage ink = page != null && (sheet.flat ? page.height : page.width) == width ? page
+                        : sheet.draw(new KidsArt(KidsActivity.this, width), seed);
+                return sheet.flat ? Fresco.turned(ink) : ink;
             }
         }, 1);
+    }
+
+    // ---- Fresque
+
+    /** Un ou deux mots, puis la longueur. */
+    private Screen frescoWords() {
+        return new Screen(getString(R.string.kids_fresco)) {
+            private final List<Fresco.World> picked = new ArrayList<>();
+            private final List<View> tiles = new ArrayList<>();
+            private TextView go;
+
+            @Override View build() {
+                tiles.clear();
+                LinearLayout l = ui.column();
+                for (final Fresco.World w : Fresco.WORLDS) {
+                    View t = tile(w.icon, name(w.name), pastel(0), 60, new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            if (!picked.remove(w)) {
+                                if (picked.size() == 2) picked.remove(0);
+                                picked.add(w);
+                            }
+                            refresh();
+                        }
+                    });
+                    t.setTag(w);
+                    tiles.add(t);
+                }
+                l.addView(scrolling(ui.label(getString(R.string.kids_fresco_choose), 19, R.color.on_panel), grid(tiles, 130)),
+                        new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+                LinearLayout bottom = ui.column();
+                bottom.setBackgroundColor(ui.color(R.color.panel));
+                bottom.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
+                bottom.addView(ui.choices(new int[]{R.string.kids_length_short, R.string.kids_length_medium,
+                        R.string.kids_length_long}, frescoLength, new Ui.OnValue() {
+                    @Override public void set(int v) { frescoLength = v; }
+                }));
+                LinearLayout row = ui.row();
+                TextView surprise = ui.button(R.string.kids_surprise, false);
+                surprise.setMinHeight(ui.dp(64));
+                surprise.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        List<Fresco.World> all = new ArrayList<>(java.util.Arrays.asList(Fresco.WORLDS));
+                        java.util.Collections.shuffle(all, random);
+                        picked.clear();
+                        picked.addAll(all.subList(0, 2));
+                        refresh();
+                    }
+                });
+                row.addView(surprise);
+                go = ui.button(R.string.kids_fresco_go, true);
+                go.setTextSize(20);
+                go.setMinHeight(ui.dp(64));
+                go.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        if (!picked.isEmpty()) open(fresco(new ArrayList<>(picked), new int[]{4, 7, 11}[frescoLength]));
+                    }
+                });
+                row.addView(go, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                bottom.addView(row, ui.full(10));
+                l.addView(bottom);
+                refresh();
+                return l;
+            }
+
+            private void refresh() {
+                for (int i = 0; i < tiles.size(); i++) {
+                    boolean on = picked.contains(tiles.get(i).getTag());
+                    tiles.get(i).setSelected(on);
+                    tiles.get(i).setBackground(pastel(KidsActivity.pastel(i), on));
+                }
+                go.setEnabled(!picked.isEmpty());
+                go.setAlpha(picked.isEmpty() ? 0.4f : 1f);
+            }
+        };
+    }
+
+    /** La frise couchée, à faire défiler du doigt avant de l'imprimer. */
+    private Screen fresco(final List<Fresco.World> worlds, final int slots) {
+        final Sheet sheet = new Sheet() {
+            @Override MonoImage draw(KidsArt a, long seed) {
+                return Fresco.draw(KidsActivity.this, worlds, slots, prefs.kidName(), seed, prefs.printerModel().widthDots);
+            }
+        };
+        sheet.flat = true;
+        return preview(getString(R.string.kids_fresco), sheet);
     }
 
     // ---- Mots à combiner
@@ -916,6 +1031,8 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
             }
         });
     }
+
+    @Override public void onServerChanged() { if (heroBanner != null) heroBanner.setAlpha(vignettes.isReady() ? 1 : 0.4f); }
 
     @Override public void onVignetteError(int messageRes) {
         say(messageRes == R.string.kids_busy ? messageRes : R.string.kids_failed);

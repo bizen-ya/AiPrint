@@ -130,11 +130,9 @@
     <string name="ia_create">Crear</string>
     <string name="ia_empty">Describe la imagen que quieres</string>
     <string name="ia_again">Otra versión</string>
-    <string name="ia_setup_title">Servidor de dibujos</string>
     <string name="ia_setup">Indica la dirección del servicio AiPrint instalado en tu servidor y su código de acceso.</string>
     <string name="ia_address">tu-dominio/aiprint</string>
     <string name="ia_code">Código de acceso</string>
-    <string name="ia_save">Guardar</string>
     <string name="ia_sending">Enviando la petición…</string>
     <string name="ia_wait">Dibujo en curso…</string>
     <string name="ia_soon">Dibujo en curso, casi listo…</string>
@@ -287,4 +285,29 @@
     <string name="to_list">Convertir en lista de tareas</string>
     <string name="hide_checked">Ocultar lo marcado</string>
     <string name="render_all_checked">Todo está marcado: toca para mostrarlo</string>
+
+    <string name="kids_fresco">Mi dibujo gigante</string>
+    <string name="kids_fresco_hint">Elige una o dos palabras: ¡un dibujo larguísimo para colorear y terminar!</string>
+    <string name="kids_fresco_choose">Elige una o dos palabras</string>
+    <string name="kids_fresco_go">Crear mi dibujo</string>
+    <string name="kids_length_short">Corto</string>
+    <string name="kids_length_medium">Mediano</string>
+    <string name="kids_length_long">Gigante</string>
+    <string name="page_fresco_of">El dibujo de</string>
+    <string name="page_fresco_mine">Mi dibujo</string>
+    <string-array name="page_fresco">
+        <item>Dibuja un amigo aquí</item>
+        <item>¡Dibuja la cabeza!</item>
+        <item>¡Decora!</item>
+    </string-array>
+
+    <string name="server_none">Ningún servidor conectado</string>
+    <string name="server_checking">Comprobando…</string>
+    <string name="server_ok">Conectado</string>
+    <string name="server_down">El servidor no responde</string>
+    <string name="server_connect">Conectar</string>
+    <string name="server_disconnect">Desconectar</string>
+    <string name="server_disconnect_ask">¿Desconectar el servidor?</string>
+    <string name="server_disconnect_hint">Se abandonará el dibujo en curso. Tus imágenes se quedan en el dispositivo. Habrá que volver a escribir el código de acceso.</string>
+    <string name="server_uses">El servidor hace los dibujos, los personajes a partir de fotos y los dibujos inventados del modo infantil. Todo lo demás de AiPrint funciona sin él.</string>
 </resources>

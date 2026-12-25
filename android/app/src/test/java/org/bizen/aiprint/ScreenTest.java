@@ -378,7 +378,7 @@ public class ScreenTest {
                 });
                 calls.add(x.getRequestMethod() + " " + path);
                 if (path.endsWith("/image")) body = image;
-                else if (!x.getRequestMethod().equals("DELETE")) body = (polls++ < 1 ? "{\"id\":\"a1\",\"state\":\"running\",\"remaining\":130}" : "{\"id\":\"a1\",\"state\":\"done\"}").getBytes();
+                else if (!x.getRequestMethod().equals("DELETE") && !path.endsWith("/access")) body = (polls++ < 1 ? "{\"id\":\"a1\",\"state\":\"running\",\"remaining\":130}" : "{\"id\":\"a1\",\"state\":\"done\"}").getBytes();
                 x.sendResponseHeaders(ok ? 200 : 401, body.length == 0 ? -1 : body.length);
                 x.getResponseBody().write(body);
                 x.close();
@@ -392,10 +392,16 @@ public class ScreenTest {
             View root = a.getWindow().getDecorView();
             tap(byText(root, "Vignette"));
             settle();
-            shot("12-serveur", a, ShadowDialog.getLatestDialog());
-            ShadowDialog.getLatestDialog().dismiss();
+            // Sans serveur, le bouton est grisé et mène au réglage.
+            assertEquals(org.bizen.aiprint.ui.ServerActivity.class.getName(), Shadows.shadowOf(a).getNextStartedActivity().getComponent().getClassName());
+            assertTrue(((View) byText(root, "Vignette").getParent()).getAlpha() < 0.5f);
+            shot("12-grise", a, null);
+            ctl.pause();
             a.getSharedPreferences("service", 0).edit().putString("address", "http://127.0.0.1:" + server.getAddress().getPort())
                     .putString("code", "abcd-efgh").commit();
+            ctl.resume();
+            settle();
+            assertEquals(1, ((View) byText(root, "Vignette").getParent()).getAlpha(), 0);
             tap(byText(root, "Vignette"));
             settle();
             Dialog d = ShadowDialog.getLatestDialog();
@@ -485,6 +491,64 @@ public class ScreenTest {
         Ticket t = Ticket.fromJson(a.getSharedPreferences("aiprint", 0).getString("ticket", ""));
         assertEquals(1, t.blocks.size());
         assertEquals(Block.Type.LIST, t.blocks.get(0).type);
+    }
+
+    @Test public void serverScreen() throws Exception { server("s-tel"); }
+
+    @Test @Config(qualifiers = "fr-w360dp-h640dp-night-xhdpi", fontScale = 1.3f) public void serverSmallScreen() throws Exception { server("s-petit"); }
+
+    /** Connexion, panne, code refusé, déconnexion. */
+    private void server(String prefix) throws Exception {
+        final int[] answer = {200};
+        com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", new com.sun.net.httpserver.HttpHandler() {
+            @Override public void handle(com.sun.net.httpserver.HttpExchange x) throws IOException {
+                x.sendResponseHeaders(answer[0], -1);
+                x.close();
+            }
+        });
+        server.start();
+        try {
+            org.bizen.aiprint.ui.ServerActivity a = Robolectric.buildActivity(org.bizen.aiprint.ui.ServerActivity.class).setup().get();
+            View root = a.getWindow().getDecorView();
+            assertNotNull(byText(root, "Aucun serveur connecté"));
+            assertNull(KidsTest.described(root, "Déconnecter"));
+            shot(prefix + "-1", a, null);
+            field(root).setText("http://exemple.fr");
+            tap(byText(root, "Se connecter"));
+            assertTrue(Lang.of("Adresse incorrecte. Elle doit être en https.").contains(String.valueOf(field(root).getError())));
+            android.content.SharedPreferences p = a.getSharedPreferences("service", 0);
+            p.edit().putString("address", "http://127.0.0.1:" + server.getAddress().getPort()).putString("code", "abcd").putString("pending", "a1").commit();
+            a = Robolectric.buildActivity(org.bizen.aiprint.ui.ServerActivity.class).setup().get();
+            root = a.getWindow().getDecorView();
+            settle();
+            assertNotNull(byText(root, "Connecté"));
+            assertNull(field(root));
+            shot(prefix + "-2", a, null);
+            answer[0] = 503;
+            a = Robolectric.buildActivity(org.bizen.aiprint.ui.ServerActivity.class).setup().get();
+            root = a.getWindow().getDecorView();
+            settle();
+            assertNotNull(byText(root, "Le serveur ne répond pas"));
+            assertFalse(new org.bizen.aiprint.ia.Server(a).isReady());
+            shot(prefix + "-3", a, null);
+            answer[0] = 401;
+            tap(byText(root, "Réessayer"));
+            settle();
+            assertNotNull(byText(root, "Code d'accès refusé"));
+            tap(KidsTest.described(root, "Déconnecter"));
+            settle();
+            AlertDialog d = (AlertDialog) ShadowDialog.getLatestDialog();
+            shot(prefix + "-4", a, d);
+            tap(d.getButton(AlertDialog.BUTTON_POSITIVE));
+            settle();
+            assertNotNull(byText(root, "Aucun serveur connecté"));
+            assertFalse(p.contains("code"));
+            assertFalse(p.contains("pending"));
+            assertTrue("adresse gardée", field(root).getText().toString().contains("127.0.0.1"));
+        } finally {
+            server.stop(0);
+        }
     }
 
     static View byVisibleText(View v, String s) {
