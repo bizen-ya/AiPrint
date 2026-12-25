@@ -40,6 +40,10 @@ class Job:
     cancel: threading.Event = field(default_factory=threading.Event)
 
     @property
+    def kind(self) -> str:
+        return "photo" if self.photo is not None else "fresque" if self.style in prompts.WIDE else "vignette"
+
+    @property
     def path(self) -> Path:
         return config.WORK_DIR / f"{self.id}.png"
 
@@ -81,8 +85,8 @@ class Manager:
         self.waiting: deque[Job] = deque()
         self.jobs: dict[str, Job] = {}
         self.current: Job | None = None
-        # Durée de la dernière image, sans et avec photo de référence.
-        self.seconds = {False: float(FIRST_GUESS), True: FIRST_GUESS * 1.6}
+        # Durée de la dernière image de chaque sorte.
+        self.seconds = {"vignette": float(FIRST_GUESS), "photo": FIRST_GUESS * 1.6, "fresque": FIRST_GUESS * 1.6}
         self.stopping = False
         self.thread: threading.Thread | None = None
 
@@ -148,7 +152,7 @@ class Manager:
             return {"id": job.id, "state": job.state}
 
     def _guess(self, job: Job) -> float:
-        return self.seconds[job.photo is not None]
+        return self.seconds[job.kind]
 
     def _clean(self) -> None:
         limit = time.time() - config.KEEP_MINUTES * 60
@@ -181,11 +185,11 @@ class Manager:
                     return
                 job = self.current = self.waiting.popleft()
                 job.state, job.started = "running", time.time()
-            state = "failed"
+            state, kind = "failed", job.kind
             try:
                 self._draw(job)
                 state = "done"
-                self.seconds[job.photo is not None] = time.time() - job.started
+                self.seconds[kind] = time.time() - job.started
                 log.info("image créée en %.0f s", time.time() - job.started)  # jamais la description
             except EngineError as exc:
                 log.error("%s", exc)
@@ -209,6 +213,7 @@ class Manager:
                 log.warning("échec sur GPU, nouvel essai sur le processeur : %s", exc)
 
     def _run(self, job: Job, device: str) -> None:
+        width, height = config.WIDE if job.kind == "fresque" else (config.SIDE, config.SIDE)
         command = [
             config.ENGINE,
             "--diffusion-model", str(config.MODELS_DIR / "dit.gguf"),
@@ -216,7 +221,7 @@ class Manager:
             "--vae", str(config.MODELS_DIR / "vae.safetensors"),
             "--prompt", prompts.character(job.style, job.seed) if job.photo else prompts.build(job.description, job.style),
             "--cfg-scale", "1.0", "--steps", str(config.STEPS), "--seed", str(job.seed),
-            "--width", str(config.SIDE), "--height", str(config.SIDE),
+            "--width", str(width), "--height", str(height),
             "--output", str(job.path),
         ]
         if job.photo:

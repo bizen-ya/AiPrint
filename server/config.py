@@ -13,6 +13,7 @@ DEVICE = os.environ.get("AIPRINT_DEVICE", "gpu")  # « gpu », avec le processeu
 GPU_GB = os.environ.get("AIPRINT_GPU_GB", "4")  # mémoire GPU utilisable, en Gio
 THREADS = int(os.environ.get("AIPRINT_THREADS", "0"))  # 0 = choisi par le moteur
 SIDE = int(os.environ.get("AIPRINT_SIDE", "512"))  # côté de l'image, proche des 576 points de l'imprimante
+WIDE = (1536, 384)  # fresque ; en 1024 x 384, le moteur dessine un cadre vide au lieu d'un paysage
 STEPS = int(os.environ.get("AIPRINT_STEPS", "4"))  # le modèle est prévu pour quatre étapes
 TIMEOUT = int(os.environ.get("AIPRINT_TIMEOUT", "1800"))  # secondes par image
 

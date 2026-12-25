@@ -1,7 +1,5 @@
 package org.bizen.aiprint.ui;
 
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
@@ -29,6 +27,8 @@ public final class ServerActivity extends LocalizedActivity {
     private Ui ui;
     private Server server;
     private LinearLayout body;
+    /** Vrai quand on change l'adresse ou le code d'un serveur déjà réglé. */
+    private boolean editing;
     /** Vrai pendant qu'on interroge le serveur. */
     private boolean checking;
 
@@ -62,7 +62,7 @@ public final class ServerActivity extends LocalizedActivity {
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
         show();
-        if (server.state() != Server.NONE) check();
+        if (server.state() != Server.NONE && server.state() != Server.OFF) check();
     }
 
     @Override protected void onDestroy() {
@@ -74,7 +74,26 @@ public final class ServerActivity extends LocalizedActivity {
         body.removeAllViews();
         int state = server.state();
         body.addView(card(state), ui.full(0));
-        if (state == Server.NONE) form();
+        if (state == Server.OFF && !editing) {
+            TextView on = ui.button(R.string.server_reconnect, true);
+            on.setMinHeight(ui.dp(52));
+            on.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { reconnect(); }
+            });
+            body.addView(on, ui.full(14));
+        }
+        if (state == Server.NONE || editing) {
+            form();
+        } else {
+            TextView change = ui.button(R.string.server_change, false);
+            change.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    editing = true;
+                    show();
+                }
+            });
+            body.addView(change, ui.full(8));
+        }
         body.addView(ui.label(getString(R.string.server_uses), 15, R.color.on_panel_soft), ui.full(18));
     }
 
@@ -87,11 +106,11 @@ public final class ServerActivity extends LocalizedActivity {
         i.setImageResource(R.drawable.ic_server);
         boolean bad = !checking && (state == Server.UNREACHABLE || state == Server.REFUSED);
         i.setImageTintList(android.content.res.ColorStateList.valueOf(
-                ui.color(bad ? R.color.danger : state == Server.NONE ? R.color.on_panel_soft : R.color.accent)));
+                ui.color(bad ? R.color.danger : state == Server.NONE || state == Server.OFF ? R.color.on_panel_soft : R.color.accent)));
         card.addView(i, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
         LinearLayout text = ui.column();
         text.setPadding(ui.dp(14), 0, ui.dp(8), 0);
-        TextView t = ui.label(getString(state == Server.NONE ? R.string.server_none : checking ? R.string.server_checking
+        TextView t = ui.label(getString(state == Server.NONE ? R.string.server_none : state == Server.OFF ? R.string.server_off : checking ? R.string.server_checking
                 : state == Server.OK ? R.string.server_ok : state == Server.REFUSED ? R.string.ia_err_code : R.string.server_down),
                 17, bad ? R.color.danger : R.color.on_panel);
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -108,13 +127,28 @@ public final class ServerActivity extends LocalizedActivity {
         }
         card.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         if (state != Server.NONE) {
-            View off = ui.icon(R.drawable.ic_disconnect, R.string.server_disconnect, R.color.danger);
+            final boolean on = state != Server.OFF;
+            View off = ui.icon(R.drawable.ic_disconnect, on ? R.string.server_disconnect : R.string.server_reconnect,
+                    on ? R.color.danger : R.color.accent);
             off.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { confirmDisconnect(); }
+                @Override public void onClick(View v) {
+                    if (!on) {
+                        reconnect();
+                        return;
+                    }
+                    server.disconnect();
+                    show();
+                }
             });
             card.addView(off);
         }
         return card;
+    }
+
+    private void reconnect() {
+        server.reconnect();
+        editing = false;
+        check();
     }
 
     private void check() {
@@ -131,17 +165,6 @@ public final class ServerActivity extends LocalizedActivity {
                 });
             }
         });
-    }
-
-    private void confirmDisconnect() {
-        new AlertDialog.Builder(this).setTitle(R.string.server_disconnect_ask).setMessage(R.string.server_disconnect_hint)
-                .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.server_disconnect, new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int i) {
-                        server.disconnect();
-                        show();
-                    }
-                }).show();
     }
 
     private void form() {
@@ -188,6 +211,7 @@ public final class ServerActivity extends LocalizedActivity {
                         if (failed == 0) {
                             getSystemService(android.view.inputmethod.InputMethodManager.class)
                                     .hideSoftInputFromWindow(body.getWindowToken(), 0);
+                            editing = false;
                             show();
                             return;
                         }

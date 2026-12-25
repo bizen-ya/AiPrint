@@ -7,7 +7,9 @@ import org.bizen.aiprint.ia.DrawingClient.DrawingException;
 
 /** Le serveur de dessins choisi par l'utilisateur, et ce qu'on sait de son état. */
 public final class Server {
-    public static final int OK = 0, NONE = 1, UNREACHABLE = 2, REFUSED = 3;
+    public static final int OK = 0, NONE = 1, UNREACHABLE = 2, REFUSED = 3, OFF = 4;
+
+    private static final String[] SLOTS = {Pending.NORMAL, Pending.KIDS};
 
     private final Context context;
     /** Exclu des sauvegardes (voir res/xml). */
@@ -21,14 +23,19 @@ public final class Server {
     public String address() { return prefs.getString("address", ""); }
 
     /** Dernier état connu, sans attendre le réseau. */
-    public int state() { return prefs.getString("code", null) == null ? NONE : prefs.getInt("state", OK); }
+    public int state() {
+        return prefs.getString("code", null) == null ? NONE : isOff(prefs) ? OFF : prefs.getInt("state", OK);
+    }
+
+    /** Vrai si l'utilisateur a déconnecté le serveur : on ne lui parle plus, mais on garde ses réglages. */
+    static boolean isOff(SharedPreferences prefs) { return prefs.getBoolean("off", false); }
 
     public boolean isReady() { return state() == OK; }
 
     /** Interroge le serveur, hors du fil principal, et rend son état. */
     public int check() {
         String code = prefs.getString("code", null), address = address();
-        if (code == null) return NONE;
+        if (code == null || isOff(prefs)) return state();
         int state = OK;
         try {
             new DrawingClient(address, code).check();
@@ -41,16 +48,21 @@ public final class Server {
     }
 
     public void connect(String address, String code) {
-        prefs.edit().putString("address", address).putString("code", code).putInt("state", OK).commit();
+        SharedPreferences.Editor e = prefs.edit();
+        if (!address.equals(address())) for (String slot : SLOTS) e.remove(slot + "pending"); // dessins d'un autre serveur
+        e.putString("address", address).putString("code", code).putInt("state", OK).remove("off").commit();
+        reconnect();
     }
 
-    /** Oublie le code et les dessins en cours. L'adresse reste, pour se reconnecter plus vite ; les images reçues aussi. */
+    /** Reprend avec l'adresse et le code gardés. Un dessin commencé avant la déconnexion sera récupéré. */
+    public void reconnect() {
+        prefs.edit().remove("off").commit();
+        for (String slot : SLOTS) FetchService.schedule(context, slot);
+    }
+
+    /** Ne parle plus au serveur. L'adresse, le code et les dessins en cours sont gardés. */
     public void disconnect() {
-        SharedPreferences.Editor e = prefs.edit().remove("code").remove("state");
-        for (String slot : new String[]{Pending.NORMAL, Pending.KIDS}) {
-            e.remove(slot + "pending");
-            FetchService.cancel(context, slot);
-        }
-        e.commit();
+        prefs.edit().putBoolean("off", true).commit();
+        for (String slot : SLOTS) FetchService.cancel(context, slot);
     }
 }

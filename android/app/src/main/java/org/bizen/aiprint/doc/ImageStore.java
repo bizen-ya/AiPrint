@@ -55,6 +55,11 @@ public final class ImageStore {
     public Block importDrawing(byte[] png) throws IOException {
         Bitmap b = BitmapFactory.decodeByteArray(png, 0, png.length);
         if (b == null) throw new IOException("image illisible");
+        if (org.bizen.aiprint.kids.Gallery.isWide(b.getWidth(), b.getHeight())) { // une fresque suit la longueur du papier
+            android.graphics.Matrix turn = new android.graphics.Matrix();
+            turn.setRotate(90);
+            b = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), turn, true);
+        }
         Block block = store(trim(b));
         block.lineArt = true;
         return block;

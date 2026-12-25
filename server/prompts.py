@@ -7,6 +7,19 @@ SCENE = (
     "Cheerful, gentle and friendly picture for young children. The characters are large and centered, "
     "with a very simple background and a few big details. " + PAPER
 )
+# Longue frise à colorier : le moteur laisse vite de grands vides ou dessine un cadre si on ne l'en empêche pas.
+FRESCO = (
+    "One continuous landscape filled evenly from left to right with six large friendly characters, each doing something "
+    "different, with medium-sized scenery between them. Cheerful, gentle, for young children. "
+    "No large empty area, no tiny details. " + PAPER
+)
+# Un seul thème : mieux rempli ainsi. Avec deux thèmes, cette consigne laisse un personnage vide au milieu.
+FRESCO_ONE = (
+    "One continuous landscape filled evenly from the left edge to the right edge, including the middle. Six to eight large "
+    "friendly characters stand at regular intervals, one of them right in the center, each clearly recognizable, with a "
+    "complete simple body and two matching eyes, each doing something different, with medium-sized scenery between them. "
+    "Cheerful, gentle, for young children. No empty gap, no tiny details, no solid black areas. " + PAPER
+)
 
 STYLES = {
     "trait": ("Simple black and white line art, clean bold uniform outlines, coloring book page, no shading, no gray, no color.", SUBJECT),
@@ -15,7 +28,9 @@ STYLES = {
     "pictogramme": ("Minimalist flat solid black silhouette icon, very simple shapes, no gray, no color, no thin details.", SUBJECT),
     "coloriage": ("Children's coloring book page, clean bold uniform black outlines, large empty white areas to color, no shading, no gray, no color.", SCENE),
     "mignon": ("Cute kawaii black and white illustration, thick bold outlines, big eyes, a few solid black areas, no gray, no color.", SCENE),
+    "fresque": ("Very wide panoramic children's coloring book frieze, clean bold uniform black outlines, large white areas to color, no shading, no gray, no color.", FRESCO),
 }
+WIDE = ("fresque",)  # styles dessinés en panorama
 
 # Photo changée en personnage : la photo est donnée au moteur comme image de référence.
 KEEP = "Keep the pose, the hairstyle, the glasses and the smile recognizable."
@@ -57,4 +72,6 @@ def character(style: str, seed: int) -> str:
 
 def build(description: str, style: str) -> str:
     look, rules = STYLES[style]
+    if style == "fresque" and not description.startswith("on the left, "):  # voir Fresco.request dans l'application
+        rules = FRESCO_ONE
     return f"{look} Subject: {description.strip()}. {rules}"

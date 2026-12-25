@@ -290,6 +290,7 @@
     <string name="kids_fresco_hint">Scegli una o due parole: un disegno lunghissimo da colorare e finire!</string>
     <string name="kids_fresco_choose">Scegli una o due parole</string>
     <string name="kids_fresco_go">Crea il disegno</string>
+    <string name="kids_fresco_ask">Chiedi al disegnatore (4 min)</string>
     <string name="kids_length_short">Corto</string>
     <string name="kids_length_medium">Medio</string>
     <string name="kids_length_long">Gigante</string>
@@ -307,7 +308,8 @@
     <string name="server_down">Il server non risponde</string>
     <string name="server_connect">Collega</string>
     <string name="server_disconnect">Scollega</string>
-    <string name="server_disconnect_ask">Scollegare il server?</string>
-    <string name="server_disconnect_hint">Un disegno in corso andrà perso. Le tue immagini restano sul dispositivo. Dovrai inserire di nuovo il codice di accesso.</string>
     <string name="server_uses">Il server crea i disegni, i personaggi dalle foto e i disegni inventati della modalità bimbi. Tutto il resto di AiPrint funziona senza.</string>
+    <string name="server_off">Scollegato</string>
+    <string name="server_reconnect">Ricollega</string>
+    <string name="server_change">Cambia l\'indirizzo o il codice</string>
 </resources>

@@ -107,10 +107,30 @@ public final class Gallery {
         return BitmapFactory.decodeFile(new File(dir, name).getPath(), o);
     }
 
+    /** Vrai pour une fresque : un dessin en largeur, à imprimer le long du papier. */
+    public static boolean isWide(int width, int height) { return height > 0 && width > 2 * height; }
+
+    public boolean isWide(String name) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(new File(dir, name).getPath(), o);
+        return isWide(o.outWidth, o.outHeight);
+    }
+
+    /** Une fresque telle qu'on la regarde, sa hauteur prenant toute la largeur du papier. */
+    public MonoImage flat(String name, int paper) {
+        Bitmap b = BitmapFactory.decodeFile(new File(dir, name).getPath());
+        return b == null ? null : ink(b, Math.max(1, Math.round(b.getWidth() * (paper / (float) b.getHeight()))));
+    }
+
     /** Le dessin en points noirs et blancs, ou null s'il n'existe plus. */
     public MonoImage print(String name, int width) {
+        if (isWide(name)) return Fresco.turned(flat(name, width));
         Bitmap b = BitmapFactory.decodeFile(new File(dir, name).getPath());
-        if (b == null) return null;
+        return b == null ? null : ink(b, width);
+    }
+
+    private static MonoImage ink(Bitmap b, int width) {
         int height = Math.max(1, Math.round(b.getHeight() * (width / (float) b.getWidth())));
         int[] gray = BlockRenderer.toGray(Bitmap.createScaledBitmap(b, width, height, true));
         return Dither.looksLikeLineArt(gray) ? Dither.threshold(gray, width, height, 150) : Dither.photo(gray, width, height);

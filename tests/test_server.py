@@ -18,7 +18,7 @@ gpu = os.environ.get("GGML_VK_VISIBLE_DEVICES") != ""
 if "lent" in prompt: time.sleep(60)
 if "casse" in prompt or ("gpu-en-panne" in prompt and gpu): sys.exit(3)
 photo = open(a[a.index("--ref-image") + 1], "rb").read() if "--ref-image" in a else b""
-open(a[a.index("--output") + 1], "wb").write(b"\\x89PNG" + prompt.encode() + photo)
+open(a[a.index("--output") + 1], "wb").write(b"\\x89PNG" + (a[a.index("--width") + 1] + "x" + a[a.index("--height") + 1] + prompt).encode() + photo)
 """)
 engine.chmod(engine.stat().st_mode | stat.S_IEXEC)
 os.environ |= {"AIPRINT_CODE_FILE": str(folder / "code"), "AIPRINT_ENGINE": str(engine),
@@ -95,6 +95,11 @@ class ServerTest(unittest.TestCase):
         for style in prompts.STYLES:
             id = self.ask("un chat", style=style).json()["id"]
             self.wait(id, "done")
+
+    def test_wide_fresco(self):
+        id = self.ask("dragons", style="fresque").json()["id"]
+        self.wait(id, "done")
+        self.assertIn(b"1536x384", self.client.get(f"/api/images/{id}/image", headers=OK).content)
 
     def test_character_from_photo(self):
         def send(photo, style="manga", headers=OK):

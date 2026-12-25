@@ -62,6 +62,75 @@ public class FrescoTest {
         for (int i = 0; i < 500; i++) assertEquals(a.get(i * 3, i), t.get(575 - i, i * 3));
     }
 
+    /** Fresque dessinée par le serveur : demandée d'une touche, rangée puis imprimée le long du papier. */
+    @Test public void drawnByServer() throws Exception {
+        final java.io.ByteArrayOutputStream png = new java.io.ByteArrayOutputStream();
+        String sample = System.getProperty("fresque", "/absent");
+        android.graphics.Bitmap picture = new java.io.File(sample).exists() ? android.graphics.BitmapFactory.decodeFile(sample)
+                : android.graphics.Bitmap.createScaledBitmap(org.bizen.aiprint.doc.BlockRenderer.preview(draw(3, "", 5, 576, 0), 0xFF000000), 1536, 384, true);
+        android.graphics.Bitmap sheet = android.graphics.Bitmap.createBitmap(1536, 384, android.graphics.Bitmap.Config.ARGB_8888);
+        sheet.eraseColor(0xFFFFFFFF);
+        new android.graphics.Canvas(sheet).drawBitmap(picture, 0, 0, null);
+        sheet.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, png);
+        final List<String> calls = new java.util.concurrent.CopyOnWriteArrayList<>();
+        com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", new com.sun.net.httpserver.HttpHandler() {
+            @Override public void handle(com.sun.net.httpserver.HttpExchange x) throws java.io.IOException {
+                String path = x.getRequestURI().getPath(), sent = new String(x.getRequestBody().readAllBytes(), "UTF-8");
+                if (!sent.isEmpty()) calls.add(sent);
+                byte[] body = path.endsWith("/image") ? png.toByteArray()
+                        : ("{\"id\":\"a1\",\"state\":\"" + (x.getRequestMethod().equals("POST") ? "waiting" : "done") + "\",\"remaining\":230}").getBytes();
+                x.sendResponseHeaders(200, body.length);
+                x.getResponseBody().write(body);
+                x.close();
+            }
+        });
+        server.start();
+        try {
+            KidsActivity a = Robolectric.buildActivity(KidsActivity.class).setup().get();
+            View root = a.getWindow().getDecorView();
+            ScreenTest.tap(ScreenTest.byText(root, "Ma fresque"));
+            ScreenTest.settle();
+            ScreenTest.tap(ScreenTest.byText(root, "les dragons"));
+            View ask = ScreenTest.byText(root, "Demander au dessinateur (4 min)");
+            assertTrue("grisé sans serveur", ask.getAlpha() < 0.5f);
+            ScreenTest.tap(ask);
+            assertNotNull(ScreenTest.byVisibleText(root, "Le dessinateur n'est pas branché. Demande à un grand."));
+            assertTrue(calls.isEmpty());
+            a.getSharedPreferences("service", 0).edit().putString("address", "http://127.0.0.1:" + server.getAddress().getPort()).putString("code", "abcd").commit();
+            ScreenTest.tap(ScreenTest.byText(root, "la mer"));
+            assertEquals(1, ask.getAlpha(), 0);
+            ScreenTest.tap(ask);
+            ScreenTest.settle();
+            assertTrue(calls.toString(), calls.get(0).contains("\"fresque\"") && calls.get(0).contains("dragons") && calls.get(0).contains("dolphins"));
+            ScreenTest.shot("f-serveur-1", a, null);
+            for (int i = 0; i < 5; i++) {
+                Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));
+                ScreenTest.settle();
+            }
+            ScreenTest.tap(ScreenTest.byText(root, "Voir"));
+            ScreenTest.settle();
+            ScreenTest.shot("f-serveur-2", a, null);
+            org.bizen.aiprint.kids.Gallery g = new org.bizen.aiprint.kids.Gallery(a, org.bizen.aiprint.kids.Gallery.KIDS);
+            String file = g.files().get(0);
+            MonoImage flat = g.flat(file, 576), print = g.print(file, 576);
+            assertEquals(576, flat.height);
+            assertEquals(2304, flat.width);
+            assertEquals(576, print.width);
+            assertEquals(2304, print.height);
+            org.bizen.aiprint.doc.Block b = new org.bizen.aiprint.doc.ImageStore(a).importDrawing(png.toByteArray());
+            assertNotNull(b);
+            assertNull("dessin effacé", g.print("000000000000001.png", 576));
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test public void requestsFitTheServer() {
+        for (Fresco.World a : Fresco.WORLDS) for (Fresco.World b : Fresco.WORLDS)
+            assertTrue(a.name + b.name, Fresco.request(Arrays.asList(a, b)).length() <= 400);
+    }
+
     @Test public void screens() throws Exception { flow("f-tablette"); }
 
     @Test @Config(qualifiers = "fr-w360dp-h640dp-night-xhdpi", fontScale = 1.3f) public void smallScreen() throws Exception { flow("f-petit"); }
