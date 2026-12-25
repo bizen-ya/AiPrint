@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Lance les tests (après tools/build.sh). Captures d'écran dans build/shots.
+# LANGUE=de (en, es, it) : les mêmes tests et captures dans une autre langue, dans build/shots-de.
 # Les classes androidx.test, publiées seulement chez Google, sont remplacées par des souches.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -18,11 +19,13 @@ android_custom_package=org.bizen.aiprint
 F
 CP="build/apk/classes:app/libs/zxing-core-3.5.3.jar:$D/souches/out:$(ls $D/lib/*.jar | tr '\n' ':')$SDK"
 javac -nowarn --release 17 -d $D/classes -cp "$CP" app/src/test/java/org/bizen/aiprint/*.java
-run() { java ${VIGNETTE:+-Dvignette=$VIGNETTE} -Drobolectric.offline=true -Drobolectric.dependency.dir=$D/sdk -cp "$D/classes:$CP" org.junit.runner.JUnitCore org.bizen.aiprint.$1 > $D/$1.txt 2>&1; }
+L=${LANGUE:-fr}; SHOTS=build/shots; [ $L = fr ] || SHOTS=build/shots-$L
+run() { java -Dlangue=$L -Dshots=$SHOTS ${VIGNETTE:+-Dvignette=$VIGNETTE} -Drobolectric.offline=true -Drobolectric.dependency.dir=$D/sdk -cp "$D/classes:$CP" org.junit.runner.JUnitCore org.bizen.aiprint.$1 > $D/$1.txt 2>&1; }
 run ProtocolTest & P=$!
 run ScreenTest & S=$!
 run KidsTest & K=$!
 run CreationTest & C=$!
-R=0; wait $P || R=1; wait $S || R=1; wait $K || R=1; wait $C || R=1
+run LanguageTest & G=$!
+R=0; wait $P || R=1; wait $S || R=1; wait $K || R=1; wait $C || R=1; wait $G || R=1
 grep -hE '^OK|^Tests run|^[0-9]+\)' $D/*.txt
 exit $R

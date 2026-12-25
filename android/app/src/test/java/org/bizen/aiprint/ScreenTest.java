@@ -31,6 +31,8 @@ import org.robolectric.shadows.*;
 public class ScreenTest {
     static final File OUT = new File(System.getProperty("shots", "build/shots"));
 
+    @Before public void language() { Lang.choose(); }
+
     static void settle() throws Exception {
         for (int i = 0; i < 12; i++) {
             Thread.sleep(40);
@@ -55,10 +57,19 @@ public class ScreenTest {
         try (FileOutputStream o = new FileOutputStream(new File(OUT, name + ".png"))) { b.compress(Bitmap.CompressFormat.PNG, 100, o); }
     }
 
+    /** Cherche le texte français donné, ou sa traduction dans la langue du test. */
     static View byText(View v, String s) {
+        for (String t : Lang.of(s)) {
+            View r = byExactText(v, t);
+            if (r != null) return r;
+        }
+        return null;
+    }
+
+    private static View byExactText(View v, String s) {
         if (v instanceof TextView && s.contentEquals(((TextView) v).getText())) return v;
         if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) {
-            View r = byText(((ViewGroup) v).getChildAt(i), s);
+            View r = byExactText(((ViewGroup) v).getChildAt(i), s);
             if (r != null) return r;
         }
         return null;

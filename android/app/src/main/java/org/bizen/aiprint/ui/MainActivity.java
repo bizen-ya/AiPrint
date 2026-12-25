@@ -1,6 +1,5 @@
 package org.bizen.aiprint.ui;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.DialogInterface;
@@ -39,7 +38,7 @@ import org.bizen.aiprint.printer.MonoImage;
 import org.bizen.aiprint.printer.PrinterModel;
 
 /** L'écran unique : le ticket tel qu'il sortira, les éléments à ajouter, et l'impression. */
-public final class MainActivity extends Activity implements BlockSheet.Host, Vignettes.Host, PrintFlow.Host {
+public final class MainActivity extends LocalizedActivity implements BlockSheet.Host, Vignettes.Host, PrintFlow.Host {
     private static final int REQ_PICK = 3;
     private static final int MAX_ROWS = 40000;
     private static final int MAX_COPIES = 20;
@@ -106,7 +105,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
 
     @Override protected void onResume() {
         super.onResume();
-        // Seul un adulte sort du mode enfant, même en rouvrant l'application.
+        // L'application se rouvre dans le dernier mode utilisé.
         if (prefs.kidsMode()) startActivity(new Intent(this, KidsActivity.class));
         vignettes.resume();
     }
@@ -526,7 +525,7 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
             if (r != null && r.ink != null) rows += r.ink.height + BlockRenderer.gap(m.widthDots);
         }
         length.setText(getString(R.string.paper_length,
-                String.format(java.util.Locale.getDefault(), "%.1f", m.dotsToCm(rows))));
+                String.format(getResources().getConfiguration().getLocales().get(0), "%.1f", m.dotsToCm(rows))));
     }
 
     private void insert(Block b, int index, boolean edit) {
@@ -624,15 +623,37 @@ public final class MainActivity extends Activity implements BlockSheet.Host, Vig
         m.getMenu().add(Menu.NONE, 1, 1, R.string.menu_ia);
         m.getMenu().add(Menu.NONE, 2, 2, R.string.menu_settings);
         m.getMenu().add(Menu.NONE, 3, 3, R.string.menu_diagnostic);
+        String english = getString(R.string.language_code).equals("en") ? "" : " (Language)";
+        m.getMenu().add(Menu.NONE, 4, 4, getString(R.string.menu_language) + english);
         m.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
             @Override public boolean onMenuItemClick(MenuItem item) {
                 if (item.getItemId() == 2) showSettings();
                 else if (item.getItemId() == 3) Diagnostic.show(MainActivity.this);
+                else if (item.getItemId() == 4) chooseLanguage();
                 else vignettes.configure();
                 return true;
             }
         });
         m.show();
+    }
+
+    private void chooseLanguage() {
+        if (printing.isBusy()) return;
+        final String[] names = new String[LANGUAGES.length + 1];
+        names[0] = getString(R.string.language_auto);
+        int current = 0;
+        for (int i = 0; i < LANGUAGES.length; i++) {
+            names[i + 1] = LANGUAGE_NAMES[i];
+            if (LANGUAGES[i].equals(prefs.language())) current = i + 1;
+        }
+        new AlertDialog.Builder(this).setTitle(R.string.menu_language)
+                .setSingleChoiceItems(names, current, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int i) {
+                        d.dismiss();
+                        prefs.setLanguage(i == 0 ? null : LANGUAGES[i - 1]);
+                        recreate();
+                    }
+                }).setNegativeButton(R.string.cancel, null).show();
     }
 
     private void showSettings() {

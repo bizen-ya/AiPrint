@@ -22,7 +22,8 @@ open(a[a.index("--output") + 1], "wb").write(b"\\x89PNG" + prompt.encode() + pho
 """)
 engine.chmod(engine.stat().st_mode | stat.S_IEXEC)
 os.environ |= {"AIPRINT_CODE_FILE": str(folder / "code"), "AIPRINT_ENGINE": str(engine),
-               "AIPRINT_WORK_DIR": str(folder / "travail"), "AIPRINT_MAX_QUEUE": "2"}
+               "AIPRINT_WORK_DIR": str(folder / "travail"), "AIPRINT_MAX_QUEUE": "2",
+               "AIPRINT_ROOM_CHECK": "0.05", "AIPRINT_MEMINFO": str(folder / "meminfo"), "AIPRINT_DRM_DIR": str(folder / "drm")}
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from fastapi.testclient import TestClient  # noqa: E402
@@ -69,6 +70,26 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(self.client.get(f"/api/images/{id}/image").status_code, 401)
         self.assertEqual(self.client.delete(f"/api/images/{id}", headers=OK).status_code, 204)
         self.assertEqual(self.client.get(f"/api/images/{id}", headers=OK).status_code, 404)
+
+    def test_other_services_come_first(self):
+        gauge = folder / "drm/card1/device/gpu_busy_percent"
+        gauge.parent.mkdir(parents=True)
+        meminfo = folder / "meminfo"
+        self.addCleanup(meminfo.unlink)
+        self.addCleanup(gauge.unlink)
+        gauge.write_text("95\n")
+        meminfo.write_text("MemTotal: 13000000 kB\nMemAvailable: 9000000 kB\n")
+        first, second = self.ask("a").json()["id"], self.ask("b").json()["id"]
+        time.sleep(0.4)
+        self.wait(first, "waiting")
+        gauge.write_text("0\n")
+        meminfo.write_text("MemTotal: 13000000 kB\nMemAvailable: 3000000 kB\n")
+        time.sleep(0.4)
+        self.wait(first, "waiting")
+        self.client.delete(f"/api/images/{first}", headers=OK)
+        meminfo.write_text("MemTotal: 13000000 kB\nMemAvailable: 9000000 kB\n")
+        self.wait(second, "done")
+        self.wait(first, "cancelled")
 
     def test_every_style(self):
         for style in prompts.STYLES:

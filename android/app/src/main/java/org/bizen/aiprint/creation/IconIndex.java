@@ -9,8 +9,9 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import org.bizen.aiprint.R;
 
-/** Toutes les icônes embarquées, par catégorie, avec leurs noms français pour la recherche. */
+/** Toutes les icônes embarquées, par catégorie, avec leurs noms dans la langue affichée pour la recherche. */
 public final class IconIndex {
     public static final class Entry {
         public final String icon, name;
@@ -27,18 +28,21 @@ public final class IconIndex {
     }
 
     private static List<Entry> all;
+    private static String loaded;
 
     private IconIndex() {}
 
     private static synchronized List<Entry> all(Context c) {
-        if (all != null) return all;
+        String language = c.getString(R.string.language_code);
+        if (language.equals(loaded)) return all;
         List<Entry> l = new ArrayList<>();
-        try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getAssets().open("icones.txt"), StandardCharsets.UTF_8))) {
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getAssets().open("icones/" + language + ".txt"), StandardCharsets.UTF_8))) {
             for (String line = r.readLine(); line != null; line = r.readLine()) if (!line.isEmpty()) l.add(new Entry(line));
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
         all = l;
+        loaded = language;
         return l;
     }
 
@@ -61,7 +65,7 @@ public final class IconIndex {
     }
 
     static String plain(String s) {
-        return Normalizer.normalize(s.toLowerCase(Locale.FRENCH).replace("œ", "oe"), Normalizer.Form.NFD)
+        return Normalizer.normalize(s.toLowerCase(Locale.ROOT).replace("œ", "oe").replace("ß", "ss"), Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "").replaceAll("[^a-z0-9]+", " ");
     }
 }

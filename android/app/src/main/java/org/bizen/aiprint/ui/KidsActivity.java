@@ -1,6 +1,5 @@
 package org.bizen.aiprint.ui;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -36,10 +35,11 @@ import org.bizen.aiprint.ia.DrawingClient;
 import org.bizen.aiprint.kids.Catalog;
 import org.bizen.aiprint.kids.Gallery;
 import org.bizen.aiprint.kids.KidsArt;
+import org.bizen.aiprint.kids.Names;
 import org.bizen.aiprint.printer.MonoImage;
 
 /** Mode enfant : des dessins à choisir, des mots à combiner, et rien à régler. */
-public final class KidsActivity extends Activity implements PrintFlow.Host, Vignettes.Host {
+public final class KidsActivity extends LocalizedActivity implements PrintFlow.Host, Vignettes.Host {
     private static final int INK = 0xFF1B1D22;
     private static final int[] PASTELS = {0xFFFFD9A8, 0xFFBFE8C4, 0xFFB9DCF7, 0xFFF9C9DD, 0xFFFFEB9C, 0xFFD6CCF5, 0xFFB5E9E3};
 
@@ -75,7 +75,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
 
     private ViewGroup body;
     private TextView title, waitLabel, waitAction;
-    private View back, waitWheel;
+    private View back, exit, waitWheel;
     private LinearLayout waitBar;
     /** Vrai quand la barre montre un simple message, qui disparaît tout seul. */
     private boolean messageShown;
@@ -139,13 +139,14 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
         bar.addView(back);
         title = ui.label("", 22, R.color.on_panel);
         title.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
-        title.setMaxLines(1);
+        title.setMaxLines(2);
+        title.setGravity(Gravity.CENTER_VERTICAL);
         title.setPadding(ui.dp(10), 0, 0, 0);
         title.setAutoSizeTextTypeUniformWithConfiguration(14, 22, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-        bar.addView(title, new LinearLayout.LayoutParams(0, ui.dp(34), 1));
-        View exit = ui.icon(R.drawable.ic_lock, R.string.kids_exit, R.color.on_panel_soft);
+        bar.addView(title, new LinearLayout.LayoutParams(0, ui.dp(56), 1));
+        exit = ui.button(R.string.kids_exit, false);
         exit.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { askExit(); }
+            @Override public void onClick(View v) { leave(); }
         });
         bar.addView(exit);
         root.addView(bar);
@@ -183,10 +184,15 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
         body.addView(s.build());
         title.setText(s.title);
         back.setVisibility(stack.size() > 1 ? View.VISIBLE : View.GONE);
+        exit.setVisibility(stack.size() > 1 ? View.GONE : View.VISIBLE);
     }
 
     private void goBack() {
-        if (printing.isBusy() || stack.size() < 2) return;
+        if (printing.isBusy()) return;
+        if (stack.size() < 2) {
+            leave();
+            return;
+        }
         stack.pop();
         show();
     }
@@ -194,24 +200,11 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() { goBack(); }
 
-    /** Une multiplication à deux chiffres garde la porte. */
-    private void askExit() {
+    /** Simple bascule : l'enfant comme l'adulte peut changer de mode. */
+    private void leave() {
         if (printing.isBusy()) return;
-        final int a = 12 + random.nextInt(8), b = 6 + random.nextInt(4);
-        final EditText answer = ui.field(R.string.kids_exit_ok, "", false);
-        answer.setHint("");
-        answer.setInputType(InputType.TYPE_CLASS_NUMBER);
-        dialog(getString(R.string.kids_exit_question, a, b), answer, R.string.kids_exit_ok, new Check() {
-            @Override public boolean accept(String typed) {
-                if (!typed.equals(String.valueOf(a * b))) {
-                    answer.setError(getString(R.string.kids_exit_wrong));
-                    return false;
-                }
-                prefs.setKidsMode(false);
-                finish();
-                return true;
-            }
-        });
+        prefs.setKidsMode(false);
+        finish();
     }
 
     private interface Check {
@@ -381,14 +374,16 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
         };
     }
 
+    private String name(String french) { return Names.of(this, french); }
+
     private static int pastel(int i) { return PASTELS[i % PASTELS.length]; }
 
     private Screen drawings(final Catalog.Theme theme) {
-        return new Screen(theme.name) {
+        return new Screen(name(theme.name)) {
             @Override View build() {
                 List<View> tiles = new ArrayList<>();
                 for (final Catalog.Drawing d : theme.drawings)
-                    tiles.add(tile(d.icon, d.name, pastel(tiles.size()), 60, new View.OnClickListener() {
+                    tiles.add(tile(d.icon, name(d.name), pastel(tiles.size()), 60, new View.OnClickListener() {
                         @Override public void onClick(View v) { open(drawing(d)); }
                     }));
                 return scrolling(grid(tiles, 130));
@@ -441,6 +436,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
         return new Screen(getString(R.string.kids_games)) {
             @Override View build() {
                 List<View> tiles = new ArrayList<>();
+                KidsArt art = new KidsArt(KidsActivity.this, 192);
                 Sheet morpion = new Sheet() {
                     @Override MonoImage draw(KidsArt a, long seed) { return a.ticTacToe(); }
                 };
@@ -452,13 +448,13 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
                 dots.varies = false;
                 tiles.add(item(Catalog.GAMES, getString(R.string.kids_dots), pastel(1), dots));
                 for (final Catalog.Theme t : Catalog.THEMES) {
-                    if (!t.hasWordSearch()) continue;
-                    tiles.add(item(Catalog.SEARCH, getString(R.string.kids_search, t.name), pastel(2), new Sheet() {
+                    if (!art.hasWordSearch(t)) continue;
+                    tiles.add(item(Catalog.SEARCH, getString(R.string.kids_search, name(t.name)), pastel(2), new Sheet() {
                         @Override MonoImage draw(KidsArt a, long seed) { return a.wordSearch(t, seed); }
                     }));
                 }
                 for (final Catalog.Theme t : Catalog.THEMES)
-                    tiles.add(item(t.icon, getString(R.string.kids_memory, t.name), pastel(3), new Sheet() {
+                    tiles.add(item(t.icon, getString(R.string.kids_memory, name(t.name)), pastel(3), new Sheet() {
                         @Override MonoImage draw(KidsArt a, long seed) { return a.memory(t, seed); }
                     }));
                 return scrolling(grid(tiles, 150));
@@ -544,7 +540,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
                         @Override MonoImage draw(KidsArt a, long seed) { return a.diploma(d.icon, d.name, prefs.kidName()); }
                     };
                     s.varies = false;
-                    tiles.add(item(d.icon, d.name, pastel(tiles.size()), s));
+                    tiles.add(item(d.icon, name(d.name), pastel(tiles.size()), s));
                 }
                 return scrolling(nameButton(), grid(tiles, 150));
             }
@@ -556,7 +552,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
             @Override View build() {
                 List<View> tiles = new ArrayList<>();
                 for (final Catalog.Theme t : Catalog.THEMES)
-                    tiles.add(item(t.icon, t.name, pastel(tiles.size()), new Sheet() {
+                    tiles.add(item(t.icon, name(t.name), pastel(tiles.size()), new Sheet() {
                         @Override MonoImage draw(KidsArt a, long seed) { return a.bookmark(t, prefs.kidName(), seed); }
                     }));
                 return scrolling(nameButton(), grid(tiles, 150));
@@ -600,7 +596,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
             }
         };
         s.varies = false;
-        return preview(d.name, s, format);
+        return preview(name(d.name), s, format);
     }
 
     private Screen preview(String name, Sheet sheet) { return preview(name, sheet, null); }
@@ -759,7 +755,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
             private View group(Catalog.Word[] words, final int kind) {
                 List<View> mine = new ArrayList<>();
                 for (final Catalog.Word w : words) {
-                    View t = tile(w.icon, w.french, pastel(kind), 48, new View.OnClickListener() {
+                    View t = tile(w.icon, name(w.french), pastel(kind), 48, new View.OnClickListener() {
                         @Override public void onClick(View v) {
                             choose(w, kind);
                             refresh();
@@ -837,7 +833,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
 
     private Catalog.Word pick(Catalog.Word[] from) { return from[random.nextInt(from.length)]; }
 
-    private String sentence() { return Catalog.sentence(who, how, where, with); }
+    private String sentence() { return Catalog.sentence(this, who, how, where, with); }
 
     private void drawWords() {
         if (who.isEmpty()) return;

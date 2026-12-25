@@ -21,3 +21,11 @@ KEEP_MINUTES = float(os.environ.get("AIPRINT_KEEP_MINUTES", "1440"))
 
 # Photo à changer en personnage, en octets.
 MAX_PHOTO = 1000 * 1000
+
+# Partage de la machine : un dessin ne commence que si les autres services laissent assez de place.
+MIN_FREE_GB = float(os.environ.get("AIPRINT_MIN_FREE_GB", "6.5"))  # mémoire libre exigée, en Gio
+MAX_GPU_BUSY = int(os.environ.get("AIPRINT_MAX_GPU_BUSY", "40"))  # occupation du GPU tolérée, en %
+PATIENCE = float(os.environ.get("AIPRINT_PATIENCE", "1800"))  # secondes d'attente avant d'essayer quand même
+ROOM_CHECK = float(os.environ.get("AIPRINT_ROOM_CHECK", "2"))  # secondes entre deux mesures
+MEMINFO = Path(os.environ.get("AIPRINT_MEMINFO", "/proc/meminfo"))
+DRM_DIR = Path(os.environ.get("AIPRINT_DRM_DIR", "/sys/class/drm"))

@@ -10,6 +10,7 @@ import android.view.*;
 import android.widget.*;
 import java.util.*;
 import org.bizen.aiprint.creation.*;
+import org.bizen.aiprint.kids.Names;
 import org.bizen.aiprint.printer.MonoImage;
 import org.bizen.aiprint.ui.CreationActivity;
 import org.junit.*;
@@ -25,6 +26,8 @@ import org.robolectric.shadows.ShadowDialog;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
 public class CreationTest {
+    @Before public void language() { Lang.choose(); }
+
     static Creation saved(CreationActivity a) { return Creation.fromJson(a.getSharedPreferences("aiprint", 0).getString("creation", "")); }
 
     static void touch(View v, int action, float... xy) {
@@ -65,7 +68,7 @@ public class CreationTest {
         ScreenTest.settle();
         Dialog d = ShadowDialog.getLatestDialog();
         ScreenTest.shot(prefix + "-1", a, d);
-        ScreenTest.field(d.getWindow().getDecorView()).setText("licor");
+        ScreenTest.field(d.getWindow().getDecorView()).setText(Names.of(Lang.context(), "Licorne"));
         ScreenTest.settle();
         GridView grid = find(d.getWindow().getDecorView(), GridView.class);
         assertEquals("🦄", ((IconIndex.Entry) grid.getAdapter().getItem(0)).icon);

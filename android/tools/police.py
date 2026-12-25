@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Prépare les icônes et les polices embarquées dans app/src/main/assets.
 
-Usage : police.py NotoEmoji.ttf emojibase-data/fr/data.json dossier-google-fonts
+Usage : police.py NotoEmoji.ttf emojibase-data dossier-google-fonts
 - NotoEmoji.ttf : police variable, https://github.com/google/fonts/tree/main/ofl/notoemoji
-- data.json : noms français des icônes, paquet npm emojibase-data
+- emojibase-data : noms des icônes dans chaque langue, paquet npm du même nom
 - dossier : un sous-dossier par police, « ofl_pacifico » pour google/fonts/ofl/pacifico, avec sa licence
 Dépend de fonttools.
 """
@@ -22,7 +22,7 @@ uncialantiqua creepster mountainsofchristmas""".split()
 GROUPS = {0: 0, 1: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 7}  # groupes d'emojibase, sans composants ni drapeaux
 SKIP = {"🖕", "🔞", "🚬", "🔫", "🍆", "🍑"}  # la tablette sert aussi à un enfant
 
-noto, names, fonts = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
+noto, names, fonts = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
 main = pathlib.Path(__file__).resolve().parent.parent / "app/src/main"
 assets = main / "assets"
 
@@ -40,14 +40,17 @@ known = set(font.getBestCmap())
 catalog = {ord(c) for c in (main / "java/org/bizen/aiprint/kids/Catalog.java").read_text("utf-8") if ord(c) >= 0x2190}
 if catalog - known:
     sys.exit("Icônes absentes de la police : " + " ".join(map(chr, sorted(catalog - known))))
-lines, wanted = [], set(catalog)
-for e in sorted(json.loads(pathlib.Path(names).read_text("utf-8")), key=lambda e: e.get("order", 9999)):
-    icon = e["emoji"].replace("\ufe0f", "").replace("\ufe0e", "")
-    if e.get("group") not in GROUPS or len(icon) != 1 or ord(icon) not in known or icon in SKIP:
-        continue
-    lines.append("\t".join([str(GROUPS[e["group"]]), icon, e["label"], " ".join(e.get("tags", []))]))
-    wanted.add(ord(icon))
-(assets / "icones.txt").write_text("\n".join(lines) + "\n", "utf-8")
+wanted = set(catalog)
+(assets / "icones").mkdir(exist_ok=True)
+for language in ("fr", "en", "de", "es", "it"):
+    lines = []
+    for e in sorted(json.loads((names / language / "data.json").read_text("utf-8")), key=lambda e: e.get("order", 9999)):
+        icon = e["emoji"].replace("\ufe0f", "").replace("\ufe0e", "")
+        if e.get("group") not in GROUPS or len(icon) != 1 or ord(icon) not in known or icon in SKIP:
+            continue
+        lines.append("\t".join([str(GROUPS[e["group"]]), icon, e["label"], " ".join(e.get("tags", []))]))
+        wanted.add(ord(icon))
+    (assets / "icones" / f"{language}.txt").write_text("\n".join(lines) + "\n", "utf-8")
 reduce(font, wanted, assets / "icones.ttf")
 
 (assets / "polices").mkdir(exist_ok=True)

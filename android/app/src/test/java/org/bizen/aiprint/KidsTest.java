@@ -21,12 +21,14 @@ import org.robolectric.*;
 import org.robolectric.annotation.*;
 import org.robolectric.shadows.ShadowDialog;
 
-/** Mode enfant : toutes les pages se dessinent, les mots se combinent, seul un adulte sort. */
+/** Mode enfant : toutes les pages se dessinent, les mots se combinent, un bouton ramène au mode normal. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34, qualifiers = "fr-w800dp-h1280dp-hdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
 public class KidsTest {
+    @Before public void language() { Lang.choose(); }
+
     static int ink(MonoImage m) {
         int n = 0;
         for (byte b : m.data) n += Integer.bitCount(b & 0xFF);
@@ -56,7 +58,7 @@ public class KidsTest {
     }
 
     @Test public void allPagesDraw() throws Exception {
-        KidsArt a = new KidsArt(RuntimeEnvironment.getApplication(), 576);
+        KidsArt a = new KidsArt(Lang.context(), 576);
         sheet("e-dessins", a.big("🦖"), a.stickers("🦄"), a.card("🐉", "Dragon"));
         sheet("e-coloriages", a.mandala(1), a.mandala(2), a.mandala(3), a.mandala(4));
         String[] m = Catalog.MAZES[0];
@@ -65,18 +67,18 @@ public class KidsTest {
         sheet("e-prenom", a.nameTag("Léa", "🦄"), a.door("Maximilien", "🚀"), a.labels("Léa", "🐱"), a.bookmark(Catalog.THEMES[1], "Léa", 3));
         sheet("e-diplomes", a.diploma("📚", "Champion du rangement", "Léa"), a.diploma("🏆", "Super lecteur", ""), a.rewards(9));
         List<Catalog.Word> who = Arrays.asList(Catalog.WHO[3], Catalog.WHO[0]), with = Arrays.asList(Catalog.WITH[0], Catalog.WITH[5]);
-        String s = Catalog.sentence(who, Catalog.HOW[0], Catalog.WHERE[0], with);
+        String s = Catalog.sentence(Lang.context("fr"), who, Catalog.HOW[0], Catalog.WHERE[0], with);
         assertEquals("Un dragon et un chat en pirate, sur la lune, avec un gâteau et une baguette magique", s);
-        sheet("e-mots", a.collage(who, Catalog.HOW[0], Catalog.WHERE[0], with, s),
+        sheet("e-mots", a.collage(who, Catalog.HOW[0], Catalog.WHERE[0], with, Catalog.sentence(Lang.context(), who, Catalog.HOW[0], Catalog.WHERE[0], with)),
                 a.collage(who.subList(0, 1), null, null, new ArrayList<Catalog.Word>(), "Un dragon"));
         // Chaque dessin du catalogue existe dans la police, y compris sur une imprimante plus étroite.
-        KidsArt narrow = new KidsArt(RuntimeEnvironment.getApplication(), 384);
+        KidsArt narrow = new KidsArt(Lang.context(), 384);
         for (Catalog.Theme t : Catalog.THEMES) for (Catalog.Drawing d : t.drawings)
             assertTrue(d.name, ink(narrow.big(d.icon)) > 1000);
         for (Catalog.Theme t : Catalog.THEMES) {
             narrow.memory(t, 1);
             narrow.bookmark(t, "", 1);
-            if (t.hasWordSearch()) for (int i = 0; i < 20; i++) narrow.wordSearch(t, i);
+            if (narrow.hasWordSearch(t)) for (int i = 0; i < 20; i++) narrow.wordSearch(t, i);
         }
         // La description la plus longue reste sous la limite du serveur (400 caractères).
         int max = 0;
@@ -107,8 +109,6 @@ public class KidsTest {
         assertNotNull(Shadows.shadowOf(a).getLastRequestedPermission());
         a.onBackPressed();
         a.onBackPressed();
-        a.onBackPressed(); // l'accueil ne se quitte pas
-        assertFalse(a.isFinishing());
         ScreenTest.tap(ScreenTest.byText(root, "Coloriages"));
         ScreenTest.shot(prefix + "-4", a, null);
         a.onBackPressed();
@@ -116,7 +116,7 @@ public class KidsTest {
         ScreenTest.settle();
         for (String w : new String[]{"une licorne", "un dragon", "un robot", "en pirate", "sur la lune", "un gâteau"})
             ScreenTest.tap(ScreenTest.byText(root, w));
-        assertNotNull(ScreenTest.byText(root, "Un dragon et un robot en pirate, sur la lune, avec un gâteau"));
+        if (Lang.CODE.equals("fr")) assertNotNull(ScreenTest.byText(root, "Un dragon et un robot en pirate, sur la lune, avec un gâteau"));
         ScreenTest.shot(prefix + "-5", a, null);
         ScreenTest.tap(ScreenTest.byText(root, "Dessine-moi !"));
         ScreenTest.shot(prefix + "-6", a, null);
@@ -130,25 +130,13 @@ public class KidsTest {
         ScreenTest.field(d.getWindow().getDecorView()).setText("Léa");
         ScreenTest.tap(((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE));
         ScreenTest.shot(prefix + "-7", a, null);
-        // Sortie gardée par une multiplication.
-        ScreenTest.tap(described(root, "Sortir du mode enfant"));
-        ScreenTest.settle();
-        d = ShadowDialog.getLatestDialog();
-        ScreenTest.shot(prefix + "-8", a, d);
-        ScreenTest.field(d.getWindow().getDecorView()).setText("3");
-        ScreenTest.tap(((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE));
-        ScreenTest.settle();
-        assertFalse(a.isFinishing());
-        assertTrue(a.getSharedPreferences("aiprint", 0).getBoolean("kids", false));
-        // Rouvrir l'application ramène au mode enfant.
+        // Rouvrir l'application ramène au mode enfant ; un bouton suffit pour en sortir.
         MainActivity again = ScreenTest.launch(Robolectric.buildActivity(MainActivity.class));
         assertNotNull(Shadows.shadowOf(again).getNextStartedActivity());
-        String question = Shadows.shadowOf((AlertDialog) d).getTitle().toString();
-        java.util.regex.Matcher q = java.util.regex.Pattern.compile("(\\d+) × (\\d+)").matcher(question);
-        assertTrue(q.find());
-        ScreenTest.field(d.getWindow().getDecorView()).setText("" + Integer.parseInt(q.group(1)) * Integer.parseInt(q.group(2)));
-        ScreenTest.tap(((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE));
-        ScreenTest.settle();
+        a.onBackPressed();
+        a.onBackPressed();
+        assertFalse(a.isFinishing());
+        ScreenTest.tap(ScreenTest.byVisibleText(root, "Mode normal"));
         assertTrue(a.isFinishing());
         assertFalse(a.getSharedPreferences("aiprint", 0).getBoolean("kids", true));
     }
@@ -204,9 +192,17 @@ public class KidsTest {
     }
 
     static View described(View v, String s) {
+        for (String t : Lang.of(s)) {
+            View r = exactlyDescribed(v, t);
+            if (r != null) return r;
+        }
+        return null;
+    }
+
+    private static View exactlyDescribed(View v, String s) {
         if (s.contentEquals(String.valueOf(v.getContentDescription()))) return v;
         if (v instanceof android.view.ViewGroup) for (int i = 0; i < ((android.view.ViewGroup) v).getChildCount(); i++) {
-            View r = described(((android.view.ViewGroup) v).getChildAt(i), s);
+            View r = exactlyDescribed(((android.view.ViewGroup) v).getChildAt(i), s);
             if (r != null) return r;
         }
         return null;

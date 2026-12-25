@@ -1,0 +1,1366 @@
+0	😀	grinsendes Gesicht	Gesicht Smiley froh fröhlich grinsen haha lachen lol lustig
+0	😃	grinsendes Gesicht mit großen Augen	Augen Gesicht Mund Smiley fröhlich glücklich grinsen große lachen lol lustig lächeln offen
+0	😄	grinsendes Gesicht mit lachenden Augen	Augen Gesicht Mund Smiley fröhlich geschlossen glücklich grinsen lachen lol lustig lächeln offen witzig
+0	😁	strahlendes Gesicht mit lachenden Augen	Augen Gesicht Smiley Zähne fröhlich grinsen happy lachen lustig lächeln strahlen
+0	😆	Grinsegesicht mit zugekniffenen Augen	Augen Gesicht Grinsegesicht Mund Smiley geschlossen grinsen haha hehe hihi lachen lol lustig offen witzig zugekniffen zusammengekniffen
+0	😅	grinsendes Gesicht mit Schweißtropfen	Gesicht Mund Schweiß Schweißtropfen Smiley grinsen lachen lustig lächeln nervös offen schwitzen
+0	🤣	sich vor Lachen auf dem Boden wälzen	Boden Gesicht Smiley Tränen haha hehe lachen lol lustig muahaha rofl witzig wälzen
+0	😂	Gesicht mit Freudentränen	Freude Freudentränen Gesicht Smiley Tränen fröhlich haha happy hehe hihi lachen lol lustig muahaha rofl witzig
+0	🙂	leicht lächelndes Gesicht	Gesicht Smiley leicht lächeln
+0	🙃	umgekehrtes Gesicht	Gesicht Smiley auf dem Kopf lächeln stehen umgekehrt
+0	🫠	schmelzendes Gesicht	Gesicht Hitze Sarkasmus Smiley auflösen beschämt flüssig sarkastisch schmelzen schwitzen verschwinden
+0	😉	zwinkerndes Gesicht	Auge Gesicht Smiley Zwinkern flirten sexy zudrücken zugedrückt zukneifen zuzwinkern
+0	😊	lächelndes Gesicht mit lachenden Augen	Augen Freude Gesicht Wangen erröten freundlich glücklich lachen lächeln rot
+0	😇	lächelndes Gesicht mit Heiligenschein	Engel Gesicht Heiligenschein Lächeln Smiley brav glücklich lieb seelig
+0	🥰	lächelndes Gesicht mit Herzen	3 Gesicht HDGDL HDL Herzchen Herzen Liebe Smiley anhimmeln bewundern lieb lächeln verknallt verliebt verzückt
+0	😍	lächelndes Gesicht mit herzförmigen Augen	Augen Gesicht Herzen Liebe Smiley glücklich herzförmig lächeln verliebt
+0	🤩	überwältigt	Augen Gesicht Smiley Star Stern aufgeregt grinsen wow
+0	😘	Kuss zuwerfendes Gesicht	Gesicht Kuss Küsschen Smiley flirten küssen lieb zuwerfen
+0	😗	küssendes Gesicht	Gesicht HDL Knutsch Kuss Smiley flirten küssen xoxo
+0	☺	lächelndes Gesicht	Gesicht Smiley Wangen fröhlich lächeln rot
+0	😚	küssendes Gesicht mit geschlossenen Augen	Gesicht Knutsch Kuss Küsschen Smiley Wangen geschlossen küssen rot ugen
+0	😙	küssendes Gesicht mit lächelnden Augen	Augen Gesicht Kuss Smiley flirten knutsch küssen lächeln
+0	🥲	lachendes Gesicht mit Träne	Freudenträne Gesicht Smiley Träne berührt dankbar erleichtert gerührt lächeln stolz
+0	😋	sich die Lippen leckendes Gesicht	Gesicht Sich die Lippen leckender Smiley Smiley Zunge lecker leckeres Essen lächeln
+0	😛	Gesicht mit herausgestreckter Zunge	Gesicht Smiley Zunge bäh herausgestreckt lachen lustig ätsch
+0	😜	zwinkerndes Gesicht mit herausgestreckter Zunge	Auge Gesicht Smiley Zunge Zwinkern herausgestreckt herausstrecken zudrücken zugedrückt
+0	🤪	irres Gesicht	Auge Augen Gesicht Smiley groß irre klein verrückt
+0	😝	Gesicht mit herausgestreckter Zunge und zusammengekniffenen Augen	Auge Augen Gesicht Smiley Zunge bäh ekel herausgestreckt herausstrecken igitt schmeck schrecklich zusammengekniffen zusammenkneifen
+0	🤑	Gesicht mit Dollarzeichen	Dollar Dollarzeichen Geld Gesicht Mund Smiley Zunge
+0	🤗	Gesicht mit umarmenden Händen	Gesicht Hände Smiley Umarmung drücken umarmen
+0	🤭	verlegen kicherndes Gesicht	Gesicht Hand Huch Mund Smiley Wangen haha hihi kichern lachen rot verlegen
+0	🫢	Gesicht mit offenen Augen und Hand über dem Mund	Augen Erschrecken Erstaunen Furcht Gesicht Hand Mund OMG Schock Smiley Unglauben Verlegenheit geschockt offen Überraschung
+0	🫣	Gesicht mit durch die Finger linsendem Auge	Auge Finger Gesicht Smiley gebannt hervorlugen linsen schüchtern spähen starren verlegen
+0	🤫	ermahnendes Gesicht	Finger Gesicht Ruhe Smiley ermahnen leise psst pst ruhig sch
+0	🤔	nachdenkendes Gesicht	Gesicht Smiley fragen grübeln hm komisch nachdenken nachdenklich wundern
+0	🫡	salutierendes Gesicht	Aye Gesicht Militär Respekt Smiley jawohl jawoll ok salutieren zu Befehl
+0	🤐	Gesicht mit Reißverschlussmund	Geheimnis Gesicht Mund Reißverschluss Smiley halten schweigen wahren
+0	🤨	Gesicht mit hochgezogenen Augenbrauen	Augenbrauen Gesicht Smiley Zweifel argwöhnisch hochgezogen misstrauen skeptisch stutzig
+0	😐	neutrales Gesicht	Gesicht Smiley ausdruckslos kommentarlos neutral todernst unbeeindruckt
+0	😑	ausdrucksloses Gesicht	Gesicht Smiley ausdruckslos kommentarlos selbstgefällig unbeeindruckt unglaublich
+0	😶	Gesicht ohne Mund	Gesicht Mund Smiley kein ohne sprachlos
+0	🫥	gestricheltes Gesicht	Gesicht Smiley depressiv deprimiert egal gestrichelt introvertiert traurig unsichtbar verschwinden verstecken
+0	😏	süffisant lächelndes Gesicht	Gesicht Mundwinkel Smiley feixen flirten lächeln schief süffisant
+0	😒	verstimmtes Gesicht	Gesicht Smiley langweilig traurig unglücklich unzufrieden verstimmt
+0	🙄	Augen verdrehendes Gesicht	Augen Gesicht Smiley genervt meinetwegen nerv ohje rollen verdrehen verrollen
+0	😬	Grimassen schneidendes Gesicht	Gesicht Grimasse Smiley Zähne peinlich schneiden verziehen
+0	🤥	lügendes Gesicht	Gesicht Lüge Nase Pinocchio Schwindel
+0	🫨	zitterndes Doppelgesicht	Doppelgesicht Erdbeben Gesicht OMG Panik Schock Smiley verrückt vibrieren wow zittern überrascht
+0	😌	erleichtertes Gesicht	Augen Gesicht Smiley Zen entspannt erleichtert geschlossen zufrieden
+0	😔	nachdenkliches Gesicht	Gesicht Smiley enttäuscht nachdenklich schrecklich traurig verlieren verloren
+0	😪	schläfriges Gesicht	Gesicht Nacht Smiley gute müde schläfrig traurig
+0	🤤	sabberndes Gesicht	Gesicht Smiley sabbern
+0	😴	schlafendes Gesicht	Gesicht Mittagsschlaf Nickerchen Schlaf Smiley dösen einschlafen gute Nacht gähnen langweilig müde schlafen zzz
+0	😷	Gesicht mit Atemschutzmaske	Arzt Atemschutzmaske Bazillen Gesicht Krankheit Mund Mundschutz Schutzmaske Smiley Viren Virus erkältet krank
+0	🤒	Gesicht mit Fieberthermometer	Fieber Gesicht Smiley Thermometer krank messen
+0	🤕	Gesicht mit Kopfverband	Gesicht Kopf Schmerzen Smiley Verband Verletzung aua autsch
+0	🤢	würgendes Gesicht	Gesicht Smiley ekel eklig erbrechen grün igitt widerlich würgen Übelkeit übergeben
+0	🤮	kotzendes Gesicht	Gesicht Smiley brechen erbrechen kotzen krank schlecht speien spucken übel übergeben
+0	🤧	niesendes Gesicht	Erkältung Gesicht Gesundheit Grippe Nase Smiley Taschentuch erkältet hatschi krank niesen putzen
+0	🥵	schwitzendes Gesicht	Fieber Gesicht Hitze Hitzschlag Smiley Zunge erhitzt fiebrig heiß herausstrecken rot schnaufen schwitzen
+0	🥶	frierendes Gesicht	Gesicht Smiley Zähne Zähneklappern bibbern blau eisig erfrieren frieren frostig frösteln kalt unter Null zittern
+0	🥴	schwindeliges Gesicht	Mund Smiley angeheitert angeschwipst angetrunken benebelt berauscht beschwipst betrunken gewellt schwindelig schwindlig
+0	😵	benommenes Gesicht	Augen Gesicht Kreuze Smiley benommen ko krank schwindelig schwindlig
+0	🤯	explodierender Kopf	Gesicht Kopf Schock Smiley entsetzt explodieren geschockt schockiert unglaublich überwältigt
+0	🤠	Gesicht mit Cowboyhut	Cowboy Cowboyhut Cowgirl Gesicht Hut Smiley
+0	🥳	Partygesicht	Feier Fest Geburtstag Gesicht Glückwunsch Hurra Hut Party Smiley aufgeregt fröhlich Überraschung
+0	🥸	verkleidet	Brille Gesicht Maske Nase Nasenbrille Person Smiley Verkleidung incognito inkognito spionieren verdeckt
+0	😎	lächelndes Gesicht mit Sonnenbrille	Gesicht Smiley Sonnenbrille cool lächeln
+0	🤓	Strebergesicht	Brille Gesicht Nerd Schlaumeier Smiley Streber intelligent klug schlau smart
+0	🧐	Gesicht mit Monokel	Gesicht Monokel Smiley elegant reich
+0	😕	verwundertes Gesicht	Gesicht Smiley keine Ahnung traurig verwirrt verwundert weiß nicht
+0	🫤	Gesicht mit schrägem Mund	Gesicht Smiley enttäuscht genervt hmpf keine Ahnung langweilig skeptisch unsicher zweifelnd
+0	😟	besorgtes Gesicht	Gesicht Smiley besorgt sorgen traurig
+0	🙁	betrübtes Gesicht	Gesicht Smiley betrübt schade traurig
+0	☹	düsteres Gesicht	Gesicht Smiley deprimiert düster stirnrunzelnd traurig
+0	😮	Gesicht mit offenem Mund	Gesicht Mund erstaunt offen omg schockiert unglaublich vergessen wow
+0	😯	verdutztes Gesicht	Gesicht Smiley erstaunt omg sprachlos verdutzt
+0	😲	erstauntes Gesicht	Gesicht Smiley erstaunt nee omg schockiert verwundert
+0	😳	errötetes Gesicht mit großen Augen	Augen Gesicht Scham Smiley Wangen erröten groß peinlich rot schämen verlegen überrascht
+0	🥺	bettelndes Gesicht	Augen Gesicht Kulleraugen Smiley Welpenaugen anflehen betteln bettelnd bitte bitten flehend groß traurig
+0	🥹	Gesicht, das Tränen zurückhält	Freude Freudentränen Gesicht Rührung Smiley Tränen aufgebracht dankbar gerührt stolz weinen zurückhalten
+0	😦	entsetztes Gesicht	Gesicht Mund Smiley entsetzt offen schockiert verwundert
+0	😧	qualvolles Gesicht	Gesicht Smiley arm leidend qualvoll vergessen wow
+0	😨	ängstliches Gesicht	Angst Gesicht besorgt ängstlich
+0	😰	besorgtes Gesicht mit Schweißtropfen	Angst Angstschweiß Gesicht Mund Schweiß besorgt nervös offen ängstlich
+0	😥	trauriges aber erleichtertes Gesicht	Gesicht Schweiß enttäuscht erleichtert knapp traurig ängstlich
+0	😢	weinendes Gesicht	Gesicht Smiley Träne traurig weinen
+0	😭	heulendes Gesicht	Gesicht Smiley Tränen Tränenfluss flennen heulen schluchzen traurig weinen
+0	😱	vor Angst schreiendes Gesicht	Angst Gesicht Munch Panik Schrei omg schreien schreiend ängstlich
+0	😖	verwirrtes Gesicht	Gesicht Smiley bestürzt frustriert konfus verwirrt verzweifelt
+0	😣	entschlossenes Gesicht	Fokus Gesicht Konzentration Kopfschmerzen ausdauernd durchhalten konzentrieren
+0	😞	enttäuschtes Gesicht	Gesicht Smiley enttäuscht leider schade traurig verloren
+0	😓	bedrücktes Gesicht mit Schweiß	Angstschweiß Augen Gesicht Kopfschmerzen Schweiß Smiley bedrückt geschlossen
+0	😩	erschöpftes Gesicht	Fehlschlag Gesicht Smiley erschöpft hungrig müde nein unglücklich
+0	😫	müdes Gesicht	Gesicht Smiley müde niesen traurig
+0	🥱	gähnendes Gesicht	Gesicht Smiley gelangweilt gähnen gähnend langweilig müde schnarch zzz öde
+0	😤	schnaubendes Gesicht	Gesicht erleichtert gewonnen
+0	😡	schmollendes Gesicht	Gesicht Rot angelaufener Smiley rot wütend
+0	😠	verärgertes Gesicht	Gesicht Smiley Wut böse verärgert wütend zornig ärgern
+0	🤬	Gesicht mit Symbolen über dem Mund	Gesicht Mund Schimpfwort Smiley Symbole Wut Zensur fluchen schimpfen verdammt wütend Ärger ärgern
+0	😈	grinsendes Gesicht mit Hörnern	Dämon Dämonin Fantasie Hörner Märchen Satan Smiley Teufel böse grinsen lila violett
+0	👿	wütendes Gesicht mit Hörnern	Dämon Dämonin Fantasie Fantasy Gesicht Hörner Kobold Märchen Satan Teufel Teufelchen böse lila violett wütend
+0	💀	Totenkopf	Gesicht Knochen Märchen Schädel Tod tot yolo
+0	☠	Totenkopf mit gekreuzten Knochen	Gesicht Knochen Piratenflagge Schädel Tod Totenkopf gekreuzt tot
+0	💩	Kothaufen	Kot Mist
+0	🤡	Clown-Gesicht	Clown Gesicht
+0	👹	Ungeheuer	Gesicht Japan Maske Monster Märchen Oger gruselig japanisch
+0	👺	Kobold	Gesicht Japan Maske Monster Märchen Tengu Ungeheuer gemein japanisch wütend
+0	👻	Gespenst	Fantasy Geist Gesicht Halloween Märchen Spuk Zunge buh gruselig
+0	👽	Außerirdischer	Alien All Außerirdische Fantasy Gesicht Monster Märchen UFO Weltraum Wesen außerirdisch
+0	👾	Computerspiel-Monster	Gesicht Monster UFO
+0	🤖	Roboter	Gesicht Monster Robotergesicht Roboterkopf
+0	😺	grinsende Katze	Gesicht Katze Katzengesicht Mund Smiley Tier grinsen lachen lol lustig offen
+0	😸	grinsende Katze mit lachenden Augen	Augen Gesicht Katze Katzengesicht Smiley Tier grinsen lachen
+0	😹	Katze mit Freudentränen	Freude Freudentränen Gesicht Katze Katzengesicht Smiley Tier Tränen lachen
+0	😻	lachende Katze mit Herzen als Augen	Augen Gesicht Herzaugen Herzen Katze Katzengesicht Liebe Smiley Tier lachen lächeln verliebt
+0	😼	verwegen lächelnde Katze	Gesicht Katze Katzengesicht Smiley Tier grinsen ironisch lachen lächeln verwegen
+0	😽	küssende Katze	Augen Gesicht Katze Katzengesicht Kuss Küsschen Küsse Smiley Tier Wangen geschlossen küssen rot
+0	🙀	erschöpfte Katze	Angst Gesicht Katze Katzengesicht Panik Schock Schrei Smiley Tier erschöpft schockiert schreien überrascht
+0	😿	weinende Katze	Gesicht Katze Katzengesicht Smiley Tier Träne traurig weinen
+0	😾	schmollende Katze	Gesicht Katze Katzengesicht Schmollmund Smiley Tier schmollen verärgert
+0	🙈	sich die Augen zuhaltendes Affengesicht	Affe Affengesicht Augen Geheimnis Geste Tier böse gemein nein omg sehen verboten vergessen verstecken zuhalten
+0	🙉	sich die Ohren zuhaltendes Affengesicht	Affe Affengesicht Geheimnis Geste Ohren Tier böse gemein hören nein verboten zuhalten zuhören
+0	🙊	sich den Mund zuhaltendes Affengesicht	Affe Affengesicht Geheimnis Geste Hand Mund Tier böse gemein heimlich leise nein sagen sprechen still ups verboten zuhalten
+0	💌	Liebesbrief	Brief Herz Liebe Post Siegel
+0	💘	Herz mit Pfeil	Herz Liebe Pfeil
+0	💝	Herz mit Schleife	Herz Hochzeitstag Jahrestag Küsschen Küsse Liebe Schleife Valentinstag xoxo
+0	💖	funkelndes Herz	Aufregung Gefühl Herz Liebe Morgen Nacht funkeln glitzern rosa xoxo
+0	💗	wachsendes Herz	Aufregung Gefühl Herz Herzschlag Küsschen Küsse Liebe Nervosität Puls nervös wachsen xoxo
+0	💓	schlagendes Herz	Gefühl Herz Herzschlag Liebe Puls pulsieren schlagen
+0	💞	kreisende Herzen	Emotion Gefühl Herz Herzen Hochzeitstag Jahrestag Liebe kreisen süß
+0	💕	zwei Herzen	Date Gefühl Herz Herzen Hochzeitstag Jahrestag Küsschen Küsse Liebe Rendezvous xoxo zwei
+0	💟	Herzdekoration	Deko Emotion Gefühl Herz Liebe lila violett weiß
+0	❣	Herz als Ausrufezeichen	Ausrufezeichen Herz Satzzeichen
+0	💔	gebrochenes Herz	Gefühl Herz Herzschmerz Liebeskummer Schmerz Trennung allein gebrochen traurig zerbrochen
+0	❤	rotes Herz	Herz
+0	🩷	pinkes Herz	Gefühl Herz Liebe gefallen gefällt mag mögen niedlich pink rosa süß verliebt
+0	🧡	oranges Herz	Herz Liebe orange
+0	💛	gelbes Herz	Gefühl Herz Liebe gelb herzlich
+0	💚	grünes Herz	Gefühl Herz Liebe grün romantisch
+0	💙	blaues Herz	Gefühl Herz Liebe blau romantisch
+0	🩵	hellblaues Herz	Emotion Gefühl Herz Liebe aquamarin gefallen gefällt hdl hellblau mag mögen niedlich süß türkis zyan
+0	💜	lila Herz	Gefühl Herz Liebe beste hdl lila lilafarben violett
+0	🤎	braunes Herz	Herz braun
+0	🖤	schwarzes Herz	Herz böse schwarz
+0	🩶	graues Herz	Emotion Herz Liebe grau hdl schieferfarben silber silberfarben
+0	🤍	weißes Herz	Herz weiß
+0	💋	Kussabdruck	Gefühl Knutsch Kuss Liebe Lippen Lippenstift küssen romantisch sexy
+0	💯	100 Punkte	100 Punktestand volle Punktzahl
+0	💢	Ärger	Comic Wut
+0	💥	Zusammenstoß	Bombe Boom Comic Explosion Kollision explodieren kollidieren zusammenstoßen
+0	💫	schwindlig	Benommenheit Comic Komet Stern Sterne Sternschnuppe benommen
+0	💦	Schweißtropfen	Comic Schweiß Training Tropfen Wasser feucht nass schwitzen trainieren
+0	💨	Staubwolke	Comic rennen weglaufen
+0	🕳	Loch	schwarz
+0	💬	Sprechblase mit drei Punkten	Comic Dialog Gespräch Sprechblase Unterhaltung
+0	🗨	Sprechblase links	Dialog Unterhaltung reden sprechen
+0	🗯	Sprechblase für wütende Aussage rechts	Sprechblase wütend
+0	💭	Gedankenblase	Comic Nachdenken
+0	💤	Schlafen	Buchstaben Comic Nickerchen Schlaf Schnarchen ZZZ gähn langweilig müde öde
+1	👋	winkende Hand	Hand auf Wiedersehen bis später ciao guten Tag hallo hey hi tschüs tschüss winken
+1	🤚	erhobene Hand von hinten	Hand erhoben erhobener Handrücken
+1	🖐	Hand mit gespreizten Fingern	5 Finger Hand fünf gespreizt
+1	✋	erhobene Hand	5 Hand Handfläche Stopp erhoben halt high five schlag ein warte
+1	🖖	vulkanischer Gruß	Finger Gruß Hand Hände grüßen spreizen
+1	🫱	nach rechts weisende Hand	Hand Hände Händeschütteln ausgestreckt ausstrecken rechts reichen schütteln weisen
+1	🫲	nach links weisende Hand	Hand Hände Händeschütteln ausgestreckt ausstrecken links reichen schütteln weisen
+1	🫳	Hand mit Handfläche nach unten	Hand Handfläche Handgeste abweisen fallen lassen fallenlassen hau ab unten verscheuchen wegscheuchen wegschicken
+1	🫴	Hand mit Handfläche nach oben	Angebot Hand Handfläche Handgeste anbieten darbieten einladen entgegenstrecken kommen locken oben reichen
+1	🫷	nach links schiebende Hand	Halt Hand High 5 High five Moment Schluss Stopp drücken links nein schieben warte mal warten
+1	🫸	nach rechts schiebende Hand	Halt Hand High 5 High five Moment Schluss Stopp drücken nein rechts schieben warte mal warten
+1	👌	OK-Zeichen	Finger Hand OK exzellent genial in Ordnung natürlich perfekt super
+1	🤌	zusammengedrückte Finger	Bündelhand Finger Fingerspitzen Geste Hand Handgeste gehts noch italienisch was zusammengedrückt zusammengelegt
+1	🤏	Wenig-Geste	Betrag Finger Geste Hand Menge gering klein unbedeutend wenig winzig
+1	✌	Victory-Geste	Sieg V Victory
+1	🤞	Hand mit gekreuzten Fingern	Finger Hand gekreuzt
+1	🫰	Hand mit gekreuztem Zeigefinger und Daumen	Daumen Finger Fingerherz Geld Hand Handgeste Kosten Zeigefinger gekreuzt teuer
+1	🤟	Ich-liebe-dich-Geste	Finger Geste Hand Liebe drei hdl
+1	🤘	Teufelsgruß	Finger Hand Heavy Hörner Mano cornuta Metal Metalhand Pommesgabel Rock Teufel corna yeah
+1	🤙	Ruf-mich-an-Handzeichen	Anruf Hand Shaka anrufen ruf
+1	👈	nach links weisender Zeigefinger	Finger Handrückseite Zeigefinger links weisen zeigen
+1	👉	nach rechts weisender Zeigefinger	Finger Handrückseite Zeigefinger rechts weisen zeigen
+1	👆	nach oben weisender Zeigefinger von hinten	Finger Handrücken Handrückseite Zeigefinger aufwärts hier hinauf melden oben rauf weisen zeigen
+1	👇	nach unten weisender Zeigefinger	Finger Handrücken Handrückseite Zeigefinger abwärts hinab hinunter runter unten weisen zeigen
+1	☝	nach oben weisender Zeigefinger von vorne	Finger Hand Handvorderseite Zeigefinger hier melden oben weisen zeigen
+1	🫵	auf Betrachter zeigender Zeigefinger	Finger Fingerzeig Hand Handgeste Sie Zeigefinger deuten du stupsen zeigen
+1	👍	Daumen hoch	Daumen Finger Hand einverstanden gut in Ordnung jawohl klar klasse like nach oben ok super top
+1	👎	Daumen runter	Daumen Hand nach unten schlecht
+1	✊	erhobene Faust	Faust Hand Kampf Solidarität erhoben
+1	👊	geballte Faust	Bro Faust Hand absolut geballt korrekt zustimmen
+1	🤛	Faust nach links	Faust Hand nach links
+1	🤜	Faust nach rechts	Faust Hand nach rechts
+1	👏	klatschende Hände	Applaus Beifall Gratulation Hand Hände Klatschen applaudieren großartig gut klatschend toll
+1	🙌	zwei erhobene Handflächen	Geste Handflächen Hände erhoben feiern hurra zwei
+1	🫶	Hände, die Herz bilden	<3 Finger Geste Handgeste Handherz Herz Hände Händeherz Liebe hdl
+1	👐	offene Hände	Hände Jazz Umarmung offen umarmen
+1	🤲	Handflächen nach oben	Gebet Hand Hände beten nach oben zusammen
+1	🤝	Handschlag	Hände Händeschütteln Vereinbarung
+1	🙏	zusammengelegte Handflächen	Gebet Handflächen beten betend bitten danke danken gefaltet grüßen zusammengelegt
+1	✍	schreibende Hand	Hand Stift schreiben schreibend
+1	💅	Nagellack	Kosmetik Maniküre Nagel Nagelpflege
+1	🤳	Selfie	Smartphone
+1	💪	angespannter Bizeps	Arm Bizeps Bodybuilder Bro Fitnessstudio Gewichtheben Muckies Muskeln Training stark
+1	🦾	Armprothese	Arm Barrierefreiheit Prothese
+1	🦿	Beinprothese	Barrierefreiheit Bein Prothese
+1	🦵	Bein	Extremität Fuß Gliedmaße Knie Körperglied Körperteil Treten Tritt gebeugtes Knie
+1	🦶	Fuß	Füße Kick Knöchel Körperteil Tritt stampfen treten
+1	👂	Ohr	Körperteil hören
+1	🦻	Ohr mit Hörgerät	Barrierefreiheit Hilfsgerät Hörgerät Hörhilfe Ohr gehörlos schwerhörig taub
+1	👃	Nase	Körperteil riechen
+1	🧠	Gehirn	Hirn Intelligenz intelligent klug schlau
+1	🫀	Herz (Organ)	Anatomie Herz Herzschlag Körper Körperteil Mensch Organ Puls schlagen
+1	🫁	Lunge	Atem Körper Körperteil Lungenflügel Mensch Organ atmen ausatmen einatmen
+1	🦷	Zahn	Zahnarzt Zahnärztin Zähne perlweiß weiß
+1	🦴	Knochen	Hund Hundeknochen Kauknochen Skelett
+1	👀	Augen	Auge Gesicht gucken schauen sehen
+1	👁	Auge	Blick Körper Körperteil schauen sehen
+1	👅	Zunge	Körperteil hmm lecken lecker mmh ätsch
+1	👄	Mund	Kuss Körperteil Lippen Lippenstift
+1	🫦	auf Lippe beißen	Angst Kuss Lippenstift Mund Zähne beißen besorgt flirten flirtend nervös sexy unbehaglich ängstlich
+1	👶	Baby	Gesicht Kind Kleinkind Locke jung
+1	🧒	Kind	Enkelkind jung jünger munter strahlend
+1	👦	Junge	Enkelsohn Gesicht Kind Sohn jung jünger munter strahlend
+1	👧	Mädchen	Enkeltochter Gesicht Kind Tochter jung jünger munter strahlend
+1	🧑	Person	Mensch erwachsen erwachsene Person
+1	👱	Person: blondes Haar	Gesicht Mensch Person blond blondhaarig
+1	👨	Mann	Gesicht erwachsen
+1	🧔	Person: Bart	Bart Person Schnurrbart bärtig
+1	👩	Frau	Gesicht erwachsen
+1	🧓	ältere Person	Großeltern Mensch Person alt erwachsen weise älter
+1	👴	älterer Mann	Großeltern Großvater Mann Mensch Opa Senior alt erwachsen weise älter
+1	👵	ältere Frau	Frau Großeltern Großmutter Mensch Oma Seniorin alt erwachsen weise älter
+1	🙍	missmutige Person	Gesicht Person frustriert missmutig runzeln stirnrunzelnd unzufrieden verärgert
+1	🙎	schmollende Person	Person eingeschnappt enttäuscht jammerd jammern schmollen schmollend verärgert
+1	🙅	Person mit überkreuzten Armen	Arme Gesicht NEIN Person nicht verbieten verboten überkreuzt
+1	🙆	Person mit Händen auf dem Kopf	Geste Hände OK Person oje omg Übung über Kopf
+1	💁	Infoschalter-Mitarbeiter(in)	Gerüchte Geste Hand Klatsch Person Sarkasmus Tratsch abgekippt beleidigen klatschen sarkastisch tratschen
+1	🙋	Person mit erhobenem Arm	Frage Geste Hand Person aufzeigen drankommen drannehmen heben hier ich sich melden wissen
+1	🧏	gehörlose Person	Barrierefreiheit Ohr Person gehörlos hören schwerhörig taub
+1	🙇	sich verbeugende Person	Bedauern Demut Entschuldigung Geste Kniefall Meditation Person Verzeihung bitten meditieren sorry unterwerfen verbeugen
+1	🤦	sich an den Kopf fassende Person	Gesicht Kopf OMG Person fassen frustriert genervt oh nein unfassbar unglaublich verzweifelt
+1	🤷	schulterzuckende Person	Person Schultern zucken Zweifel egal gleichgültig keine Ahnung schulterzuckend weiß nicht
+1	👮	Polizist(in)	Beruf Gesetzeshüter Gesicht Person Polizei Polizist Polizistin Uniform festnehmen verhaften
+1	🕵	Detektiv(in)	Detektiv Lupe Sherlock Spion
+1	💂	Wache	Buckingham Palace Bärenfellmütze Gesicht London Wachfrau Wachmann Wachsoldat Wachsoldatin Wächter
+1	🥷	Ninja	Ausdauer Geheimmission Killer Krieger Kunoichi Kämpfer Mörder Person Shinobi Soldat vermummt
+1	👷	Bauarbeiter(in)	Arbeit Bau Bauarbeiter Bauarbeiterin Beruf Gesicht Helm Person Schutzhelm umbauen
+1	🫅	Person mit Krone	Krönung König Königin Monarch Monarchin Person Prinz Prinzessin adelig königlich königliche Hoheit
+1	🤴	Prinz	Krone
+1	👸	Prinzessin	Gesicht Krone Märchen
+1	👳	Person mit Turban	Bart Dreitagebart Person Turban
+1	👲	Mann mit chinesischem Hut	China Gesicht Hut Kappe Mütze Person chinesisch
+1	🧕	Frau mit Kopftuch	Frau Hidschab Hijab Kopftuch Mantilla Person Tichel Tuch
+1	🤵	Person im Smoking	Anzug Bräutigam Mann Person Smoking formell vornehm
+1	👰	Person mit Schleier	Braut Braut mit Schleier Gesicht Hochzeit Person Schleier
+1	🤰	schwangere Frau	Frau schwanger
+1	🫃	schwangerer Mann	Bauch Person aufgebläht dick schwanger zu viel gegessen überfressen
+1	🫄	schwangere Person	Bauch Person Schwangerschaft aufgebläht dick dicker Bauch schwanger zu viel gegessen überfressen
+1	🤱	Stillen	Baby Brust Frau Person stillen
+1	👼	Putte	Engel Gesicht Kind Märchen
+1	🎅	Weihnachtsmann	Weihnachten
+1	🤶	Weihnachtsfrau	Weihnachten
+1	🦸	Superheld(in)	Held Person Superheld Superheldin Superkraft Superkräfte Superman Umhang Übermensch
+1	🦹	Bösewicht	Bösewichtin Krimineller Person Schurke Schurkin Superkräfte Superschurke Superschurkin Verbrecher böse
+1	🧙	Magier(in)	Hexe Hexenmeister Magier Magiker Person Zauberer Zauberin Zauberspruch Zauberstab zaubern
+1	🧚	Märchenfee	Elf Elfe Fantasy Fee Flügel Märchen Person Wesen geflügelt mystisch
+1	🧛	Vampir	Blutsauger Dracula Halloween Person Reißzähne Untoter Zähne untot
+1	🧜	Wassermensch	Meerjungfrau Meermann Märchen Nixe Person Sirene Wasserfrau Wassermann
+1	🧝	Elf(e)	Elbe Elben Elbin Elf Elfe Fantasy Herr der Ringe Magie Person magisch
+1	🧞	Flaschengeist	Aladdin Aladin Dschinn Lampe Person Wunderlampe Wünsche
+1	🧟	Zombie	Apokalypse Halloween Horror Person Untoter Walking Dead untot wandelnder Toter
+1	🧌	Troll	Fantasy Kobold Monster Märchen Ork Ungeheuer gruslig
+1	💆	Person, die eine Kopfmassage bekommt	Behandlung Kopfmassage Kopfschmerzen Massage Migräne Person Salon Spa Therapie die eine Kopfmassage bekommt entspannen
+1	💇	Person beim Haareschneiden	Friseur Friseurin Friseuse Frisur Frisör Frisörin Haare Haarschnitt Person Schere
+1	🚶	Fußgänger(in)	Fußgänger Fußgängerin Person gehen gehend schlendern schlurfen wandern
+1	🧍	stehende Person	Mensch Person Stand stehen
+1	🧎	kniende Person	Fersensitz Meditation Mensch Person Seiza Zazen knien kniend meditieren
+1	🏃	laufende Person	Laufen Läufer Läuferin Marathon Person Sport eilig joggen laufen rennen schnell
+1	💃	tanzende Frau	Flair Flamenco Frau Salsa Schwung Tango Tanz Tanzen Tänzerin elegant festlich
+1	🕺	tanzender Mann	Flair Flamenco Mann Salsa Schwung Tango Tanz Tanzen Tänzer elegant festlich
+1	🕴	schwebender Mann im Anzug	Anzug Mann Schwebender Mann im Anzug geschäftlich
+1	👯	Personen mit Hasenohren	Bunny Bunnys Hasenohren Leute Party Person Tanzen Tänzerinnen Zwillinge doppelt seelenverwandt
+1	🧖	Person in Dampfsauna	Dampfbad Dampfsauna Frau Person Relaxen Sauna Spa abschalten entspannen luxuriös
+1	🧗	Bergsteiger(in)	Bergsteiger Fels Kletterer Person Sport klettern
+1	🤺	Fechter(in)	Fechter Schwert Sport fechten
+1	🏇	Pferderennen	Jockey auf Pferd Sport schnell um die Wette wetten
+1	⛷	Skifahrer(in)	Schnee Ski Skifahrer Skifahrerin Sport
+1	🏂	Snowboarder(in)	Snowboard Snowboarden Snowboarder Snowboarderin Sport
+1	🏌	Golfer(in)	Abschlagplatz Golf Golfer Golferin Golfspieler Golfspielerin Person Sport Sportler Sportlerin
+1	🏄	Surfer(in)	Person Sport Surfboard Surfbrett Surfen Surfer Surferin Wassersport Wellenreiten Wellenreiter Wellenreiterin
+1	🚣	Person im Ruderboot	Angeln Boot Kanu Paddel Person Ruderboot Rudern Sport
+1	🏊	Schwimmer(in)	Kraulen Person Pool Schwimmbecken Schwimmen Schwimmer Schwimmerin Sport Triathlon Wasser
+1	⛹	Person mit Ball	Ball Basketball Basketballer Basketballspieler Basketballspielerin Dribbeln Person Sport Sportler Sportlerin
+1	🏋	Gewichtheber(in)	Gewicht Gewichtheber Gewichtheberin Hantel Muskeln Person Sport Training schwer stark
+1	🚴	Radfahrer(in)	Fahrrad Person Rad Radfahren Radfahrer Radfahrerin Sport Tour de France radeln
+1	🚵	Mountainbiker(in)	Fahrrad Mountainbiker Mountainbikerin Mountainbiking Person Rad Radfahren Radfahrer Radfahrerin Sport Tour de France
+1	🤸	Rad schlagende Person	Akrobatik Bodenturnen Gymnastik Person Rad Rad schlagen Radschlag Sport Turner Turnerin
+1	🤼	Ringer(in)	Catchen Catcher Person Ringer Ringkampf Sport Sportler Wrestler Wrestling ringen
+1	🤽	Wasserballspieler(in)	Person Schwimmsport Sport Sportler Sportlerin Wasser Wasserball Wasserballspieler Wasserballspielerin Wassersport
+1	🤾	Handballspieler(in)	Handball Handballer Handballerin Handballspieler Handballspielerin Person Sport Sportler schleudern werfen
+1	🤹	Jongleur(in)	Artist Artistin Jongleur Jongleurin Jongleuse Multitasking Person Zirkus geschickt jonglieren
+1	🧘	Person im Lotossitz	Frau Lotussitz Meditation Person Person in Lotussitz Schneidersitz Yoga Zen burmesischer Sitz
+1	🛀	badende Person	Bad Badewanne Badezimmer Dusche baden entspannen
+1	🛌	im Bett liegende Person	Bett Heia Im Bett liegende Person Nachtruhe gute Nacht müde schlaf schön schlafen zzz
+1	👭	Händchen haltende Frauen	Frauen Händchen halten Paar Pärchen aus Frau und Frau
+1	👫	Mann und Frau halten Hände	Frau Händchen halten Mann Paar Pärchen aus Frau und Mann
+1	👬	Händchen haltende Männer	Händchen halten Männer Paar Pärchen aus Mann und Mann Zwillinge
+1	💏	sich küssendes Paar	Frau Herz Kuss Küssendes Paar Mann küssen
+1	💑	Liebespaar	Frau Herz Liebe Mann Paar
+1	🗣	sprechender Kopf	Gesicht Kopf Silhouette Sprechende Person sprechen sprechend
+1	👤	Silhouette einer Büste	Büste Person
+1	👥	Silhouette mehrerer Büsten	Büsten Personen
+1	🫂	sich umarmende Personen	Abschied Danke Drücker Freundschaft Hallo Liebe Tschüss Umarmung drücken
+1	👪	Familie	Junge Kind Mutter Vater
+1	👣	Fußabdrücke	Abdruck Fuß Fußabdruck auf dem Weg
+2	🐵	Affengesicht	Affe Banane Dschungel Gesicht Tier Zoo
+2	🐒	Affe	Tier
+2	🦍	Gorilla	Affe Gesicht Tier
+2	🦧	Orang-Utan	Affe Tier
+2	🐶	Hundegesicht	Gesicht Hund Tier Wau treu wuff
+2	🐕	Hund	Haustier Tier wau wuff
+2	🦮	Blindenhund	Barrierefreiheit Behinderung Hund Tier blind sehbehindert
+2	🐩	Pudel	Hund Tier
+2	🐺	Wolf	Gesicht Tier Wolfsgesicht
+2	🦊	Fuchs	Fuchsgesicht Gesicht Tier
+2	🦝	Waschbär	Tier klug neugierig schlau
+2	🐱	Katzengesicht	Gesicht Katze Miau Miez Miezekatze Tier
+2	🐈	Katze	Haustier Tier miau
+2	🦁	Löwe	Gesicht Löwengesicht Sternzeichen Tier Tierkreis
+2	🐯	Tigergesicht	Gesicht Raubkatze Tier Tiger
+2	🐅	Tiger	Tier
+2	🐆	Leopard	Punkte Raubkatze Raubtier Tier Zoo gepunktet
+2	🐴	Pferdegesicht	Gesicht Pferd Pferdekopf Tier
+2	🫎	Elch	Geweih Säugetier Tier
+2	🫏	Esel	Dickschädel Dummkopf Maultier Säugetier Tier austreten stur störrisch
+2	🐎	Pferd	Rennen Rennpferd Tier
+2	🦄	Einhorn	Einhorngesicht Gesicht
+2	🦓	Zebra	Streifen streifen tier zebra
+2	🦌	Hirsch	Gesicht Tier
+2	🦬	Bison	Büffel Herde Ochse Tier Wisent
+2	🐮	Kuhgesicht	Gesicht Kuh Tier
+2	🐂	Ochse	Kuh Sternzeichen Stier Tier Tierkreis
+2	🐃	Wasserbüffel	Büffel Tier Wasser
+2	🐄	Kuh	Bauernhof Tier muh
+2	🐷	Schweinegesicht	Gesicht Schwein Tier
+2	🐖	Schwein	Bauernhof Sau Tier
+2	🐗	Wildschwein	Eber Schwein Tier
+2	🐽	Schweinerüssel	Nase Schwein Tier
+2	🐏	Widder	Schaf Sternzeichen Tierkreis
+2	🐑	Schaf	Bock Tier Widder Wolle mäh
+2	🐐	Ziege	Steinbock Sternzeichen Tier Tierkreis
+2	🐪	Dromedar	Kamel Tier Wüste einhöckrig
+2	🐫	Kamel	Tier Wüste zweihöckrig
+2	🦙	Lama	Alpaca Alpaka Anden Kamel Tier Vicuña Wolle
+2	🦒	Giraffe	Flecken flecken giraffe tier
+2	🐘	Elefant	Tier
+2	🦣	Mammut	Aussterben Natur Stoßzahn Tier groß wollig
+2	🦏	Nashorn	Rhinozeros Tier
+2	🦛	Nilpferd	Flusspferd Hippo Tier
+2	🐭	Mäusegesicht	Gesicht Maus Mausgesicht Nagetier Tier
+2	🐁	Maus	Nage Tier
+2	🐀	Ratte	Nagetier Tier
+2	🐹	Hamster	Gesicht Hamstergesicht Tier
+2	🐰	Hasengesicht	Gesicht Hase Kaninchen Karnickel Langohr Mümmelmann Nager Nagetier Tier
+2	🐇	Hase	Kaninchen Karnickel Mümmelmann Nagetier Tier
+2	🐿	Streifenhörnchen	Tier
+2	🦫	Biber	Biberschwanz Biberzahn Damm Natur Otter Tier
+2	🦔	Igel	igel stachelig stacheln tier
+2	🦇	Fledermaus	Tier Vampir
+2	🐻	Bär	Bärengesicht Gesicht Tier
+2	🐨	Koala	Koalabär Koalagesicht Tier
+2	🐼	Panda	Gesicht Pandabär Pandagesicht Tier
+2	🦥	Faultier	Tier faul langsam träge
+2	🦦	Otter	Tier fischen verspielt
+2	🦨	Stinktier	Skunk Tier stinken
+2	🦘	Känguru	Australien Beuteltier Down Under Hüpfen Quokka Skippy Tier Wallaby hüpfen springen
+2	🦡	Dachs	Dachse Frechdachs Honigdachs Ratel Tier
+2	🐾	Tatzenabdrücke	Abdruck Tatzen Tier
+2	🦃	Truthahn	Geflügel Pute Thanksgiving
+2	🐔	Huhn	Geflügel Henne Tier Tierkopf
+2	🐓	Hahn	Tier
+2	🐣	schlüpfendes Küken	Ei Küken Küken in Eierschale Piep Tier Vogel schlüpfen
+2	🐤	Küken	Kükenkopf Tier
+2	🐥	Küken von vorne	Geflügel Küken Küken in Frontansicht Tier
+2	🐦	Vogel	Papagei Taube Tier Vogelkopf
+2	🐧	Pinguin	Pinguinkopf Tier Vogel
+2	🕊	Taube	Friede Frieden Friedenstaube Vogel fliegen
+2	🦅	Adler	Tier Vogel
+2	🦆	Ente	Tier Vogel
+2	🦢	Schwan	Tier Vogel hässliches Entlein
+2	🦉	Eule	Raubvogel Tier Uhu Vogel weise
+2	🦤	Dodo	Aussterben Dronte Mauritius Natur Tier Vogel groß
+2	🪶	Feder	Federn Gefieder Vogelfeder federleicht fliegen leicht
+2	🦩	Flamingo	Tier Tropen Vogel bunt farbenfroh rosa tropisch
+2	🦚	Pfau	Tier Vogel bunt stolz stolzieren
+2	🦜	Papagei	Pirat Tier Vogel Wiederholen ausplaudern plappern sprechen
+2	🪽	Flügel	Engel Engelsflügel Federn Flug Mythologie Vogel fliegen himmlisch
+2	🪿	Gans	Ganter Geflügel Gänserich Tier Vogel blöd dumm dumme Gans schnattern
+2	🐸	Frosch	Froschgesicht Gesicht Tier grün quak
+2	🐊	Krokodil	Reptil Schnappi Tier
+2	🐢	Schildkröte	Tier
+2	🦎	Eidechse	Reptil
+2	🐍	Schlange	Schlangenträger Sternzeichen Tier Tierkreis
+2	🐲	Drachengesicht	Drache Gesicht Märchen Tier
+2	🐉	Drache	Märchen Tier chinesisch Neujahr
+2	🦕	Sauropode	Brachiosaurus Brontosaurus Dino Dinosaurier Diplodocus Saurier
+2	🦖	T-Rex	Dino Dinosaurier Saurier Tyrannosaurus Rex dinosaurier saurier t-rex tree
+2	🐳	blasender Wal	Blasender Wal Meer Ozean Tier Wal
+2	🐋	Wal	Ozean Tier
+2	🐬	Delfin	Meer Ozean Strand Tier
+2	🦭	Seehund	Meer Ozean Robbe Seelöwe Tier
+2	🐟	Fisch	Aquarium Fische Meehr Sternzeichen Tier Tierkreis
+2	🐠	Tropenfisch	Fisch Tier
+2	🐡	Kugelfisch	Fisch Meer Tier kugelrund
+2	🦈	Hai	Fisch Haifisch Meer Tier
+2	🐙	Oktopus	Krake Meer Tier Tintenfisch
+2	🐚	Schneckenhaus	Muschel Strand Tier
+2	🪸	Koralle	Great Barrier Reef Klimawandel Korallenriff Meer Ozean Riff Tier
+2	🪼	Qualle	Gallert Glibber Meer Meeresbewohner Meerestier Nesseltier Ozean Tentakeln autsch brennen
+2	🦀	Krebs	Krabbe Meer Sternzeichen Strand Tierkreis
+2	🦞	Hummer	Lobster Meeresfrucht Meeresfrüchte Meerestier Scheren Tier
+2	🦐	Garnele	Gourmet Krustentier Meeresfrucht Shrimp
+2	🦑	Tintenfisch	Kalmar Tier
+2	🦪	Auster	Meer Muschel Perle Tier tauchen
+2	🐌	Schnecke	Tier langsam
+2	🦋	Schmetterling	Insekt schön
+2	🐛	Raupe	Insekt Tier gefräßig
+2	🐜	Ameise	Insekt Tier
+2	🐝	Biene	Honig Honigbiene Hummel Insekt Maja Natur Summ Tier
+2	🪲	Käfer	Insekt Krabbeltier Minzkäfer Tier Wanze
+2	🐞	Marienkäfer	Glückskäfer Insekt Käfer Punkte Tier krabbel
+2	🦗	Grille	Heuschrecke grashüpfer grille insekt tier zikade
+2	🪳	Kakerlake	Insekt Krabbeltier Käfer Küchenschabe La Cucaracha Schabe Tier krabbeln
+2	🕷	Spinne	Insekt Tier
+2	🕸	Spinnennetz	Netz Spinne
+2	🦂	Skorpion	Horoskop Sternzeichen Tierkreis
+2	🦟	Mücke	Biss Fieber Insekt Insektenbiss Insektenstich Krankheit Malaria Moskito Schnake Stechmücke Stich Tier Virus
+2	🪰	Fliege	Insekt Krankheit Made Mücke Plage Schmeißfliege Tier fliegen verwesen
+2	🪱	Wurm	Insekt Natur Parasit Regenwurm Ringelwurm Tier
+2	🦠	Mikrobe	Amöbe Amöben Bakterie Bakterien Einzeller Medizin Virus Wissenschaft
+2	💐	Blumenstrauß	Blumen Bouquet
+2	🌸	Kirschblüte	Blume Blüte Kirsche Pflanze
+2	💮	Blumenstempel	Blume
+2	🪷	Lotusblüte	Blume Buddhismus Erleuchtung Gleichmut Hinduismus Liebe Lotosblume Pflanze Reinheit Ruhe Schönheit
+2	🏵	Rosette	Pflanze
+2	🌹	Rose	Blume Blüte Pflanze
+2	🥀	welke Blume	Blume am sterben sterbend verwelkt welk welkende Blume
+2	🌺	Hibiskus	Blume Blüte Pflanze Rosa
+2	🌻	Sonnenblume	Blume Blüte Pflanze Sonne
+2	🌼	gelbe Blüte	Blume Blüte Gelbe Blüte Pflanze
+2	🌷	Tulpe	Blume Blüte Pflanze
+2	🪻	Hyazinthe	Blume Blüte Frühling Lavendel Lupine Löwenmaul Pflanze blaue Wiesenlupine blühen lila violett
+2	🌱	Spross	junge Pflanze
+2	🪴	Topfpflanze	Dekor Grünpflanze Haus Pflanze Zimmerpflanze pflegen wachsen
+2	🌲	Nadelbaum	Baum Pflanze Tannenbaum
+2	🌳	Laubbaum	Baum Blätter Laub Pflanze Wald grün
+2	🌴	Palme	Baum Kokusnuss Oase Pflanze Strand Tropen
+2	🌵	Kaktus	Dürre Natur Pflanze Trockenzeit Wüste
+2	🌾	Reisähre	Pflanze Reis Reispflanze Ähre
+2	🌿	Kräuter	Blätter Pflanze
+2	☘	Kleeblatt	Pflanze grün
+2	🍀	Glücksklee	Blatt Glück Klee Kleeblatt Pflanze Silverster Vierblättriges Kleeblatt vier vierblättrig
+2	🍁	Ahornblatt	Ahorn Blatt Herbst Laub Pflanze
+2	🍂	Laub	Blatt Blätter Fallendes Laub Herbst Pflanze
+2	🍃	Blätter im Wind	Blatt Blätter Laub Pflanze Wind
+2	🪹	leeres Nest	Heim Nest Nestbau Vogelnest Zuhause nisten
+2	🪺	Nest mit Eiern	Heim Nest Nest mit blauen Eiern Nestbau Vogelnest Zuhause nisten
+2	🍄	Fliegenpilz	Pilz giftig
+3	🍇	Trauben	Frucht Obst Traube Wein
+3	🍈	Honigmelone	Frucht Melone Obst cantaloupe
+3	🍉	Wassermelone	Frucht Melone Obst Wasser
+3	🍊	Mandarine	Apfelsine Frucht Obst Orange Vitamin
+3	🍋	Zitrone	Frucht Obst Zitrusfrucht sauer
+3	🍌	Banane	Frucht Obst Schale
+3	🍍	Ananas	Frucht Obst
+3	🥭	Mango	Essen Frucht Früchte Obst Shaker tropisch
+3	🍎	roter Apfel	Apfel Frucht Obst rot
+3	🍏	grüner Apfel	Apfel Frucht Obst gesund grün
+3	🍐	Birne	Frucht Obst
+3	🍒	Kirschen	Frucht Kirsche Obst
+3	🍓	Erdbeere	Beere Essen Frucht Obst
+3	🫐	Blaubeeren	Beere Blaubeere Essen Frucht Heidelbeere Heidelbeeren Lebensmittel Nahrung Obst blau
+3	🥝	Kiwi	Frucht Obst
+3	🍅	Tomate	Essen Gemüse Obst
+3	🫒	Olive	Essen Lebensmittel Nahrung Olivenzweig Olivenöl Zweig grün
+3	🥥	Kokosnuss	Colada Essen Frucht Palme Piña
+3	🥑	Avocado	Essen Frucht
+3	🥔	Kartoffel	Essen Gemüse
+3	🥕	Karotte	Gemüse Mohrrübe Möhre
+3	🌽	Maiskolben	Gemüse Mais
+3	🌶	Peperoni	Chili Paprika Pfeffer Pflanze scharf
+3	🫑	Paprika	Essen Gemüse Gemüsepaprika Lebensmittel Nahrung Peperoni grün
+3	🥒	Gurke	Essen Gemüse Scheiben
+3	🥬	Blattgemüse	Essen Gemüse Grünkohl Grünzeug Kohl Kraut Mangold Pak Choi Pok Choi Salat Salatblatt Spinat blattgrün
+3	🥦	Brokkoli	Broccoli Gemüse Gemüsekohl Kohl essen
+3	🧄	Knoblauch	Essen Geschmack Lebensmittel Nahrung Würze Zutat
+3	🧅	Zwiebel	Essen Geschmack Gewürz Lebensmittel Nahrung Würze
+3	🥜	Erdnuss	Essen
+3	🫘	Bohnen	Bohne Essen Gemüse Hülsenfrucht Kidney-Bohne Kidneybohne Lebensmittel
+3	🌰	Kastanie	Marone
+3	🫚	Ingwer	Gewürz Ginger Ale Ingwerbier Wurzel gesund scharf würzig
+3	🫛	Erbsenschote	Bohne Edamame Erbse Erbsen Essen Gemüse Hülsenfrucht Hülsenfrüchte Schote
+3	🍞	Brot	Brotlaib Essen Kohlenhydrate Laib Brot Toast Weizen Weißbrot
+3	🥐	Croissant	Corissant Frühstück Frühstückshörnchen französisch
+3	🥖	Baguette	Brot Frühstück französisch
+3	🫓	Fladenbrot	Arepa Brot Essen Lavasch Lebensmittel Naan Nahrung Pita
+3	🥨	Brezel	brezel brezen brezn essen gedreht oktoberfest
+3	🥯	Bagel	Backwaren Brötchen Bäckerei Essen Frühstück Pausenbrot
+3	🥞	Pfannkuchen	Crepe Eierpfannkuchen Essen
+3	🧇	Waffel	Essen Lebensmittel Nahrung Waffel mit Butter
+3	🧀	Käsestück	Käse
+3	🍖	Fleischhachse	Fleisch Knochen Restaurant
+3	🍗	Hähnchenschenkel	Fleisch Geflügel Hühnerbein Restaurant
+3	🥩	Fleischstück	Fleisch Kotelett Lammkotelett Schnitzel Schweinekotelett Steak essen rot
+3	🥓	Bacon	Essen Frühstücksspeck Speck Speckstreifen
+3	🍔	Hamburger	Burger Fast Food Restaurant
+3	🍟	Pommes frites	Fritten Pommes Pommes Frites
+3	🍕	Pizza	Pizzastück Pizzeria
+3	🌭	Hotdog	Essen Frankfurter Hot Dog Wurst Würstchen
+3	🥪	Sandwich	Brot brot essen sandwich
+3	🌮	Taco	Essen mexikanisch
+3	🌯	Burrito	essen mexikanisch
+3	🫔	Tamale	Burrito Essen Lebensmittel Streetfood Wrap eingewickelt mexikanisch
+3	🥙	Döner	Döner Kebab Falafel Wrap
+3	🧆	Falafel	Bällchen Essen Fleischbällchen Kichererbsen Lebensmittel Nahrung
+3	🥚	Ei	Frühstück Frühstücksei
+3	🍳	Spiegelei in Bratpfanne	Bratpfanne Kochen Pfanne Spiegelei braten
+3	🥘	Pfannengericht	Essen Paella Reispfanne
+3	🍲	Topf mit Essen	Eintopf Gericht Schüssel Suppe
+3	🫕	Fondue	Essen Käse Schokolade Topf geschmolzen schweizerisch
+3	🥣	Schüssel mit Löffel	Cerealien Frühstück Reisbrei brei essen haferbrei schüssel suppe
+3	🥗	Salat	Blattgemüse Essen gesund grün
+3	🍿	Popcorn	Kino Snack
+3	🧈	Butter	Essen Lebensmittel Milchprodukt Nahrung
+3	🧂	Salz	Geschmack Gewürz Salzstreuer Würze Zutat gesalzen salzig
+3	🥫	Konserve	Büchse Dose essen
+3	🍱	Bento-Box	Bento Japanisches essen Sushi
+3	🍘	Reiscracker	Cracker
+3	🍙	Reisbällchen	Essen Reis japanisch
+3	🍚	Reis in Schüssel	Essen Reis
+3	🍛	Reis mit Curry	Curry Reis
+3	🍜	Schüssel und Essstäbchen	Eiernudeln Nudeln Schüssel Stäbchen Suppe chinesisches Essen dampfend
+3	🍝	Spaghetti	Essse Nudeln mit Tomatensoße Pasta Restaurant
+3	🍠	geröstete Süßkartoffel	Essen Gemüse Süßkartoffel geröstet
+3	🍢	Oden	Restaurant japanisches Gericht
+3	🍣	Sushi	Restaurant japanisches Gericht
+3	🍤	frittierte Garnele	Frittierte Garnele Garnele Restaurant tempura
+3	🍥	Fischfrikadelle	Fisch Restaurant Spirale
+3	🥮	Mondkuchen	Essen Fest Festival Herbst Kuchen Mondfest Pinyin Yuebing
+3	🍡	Dango	Mochi-Kugeln auf einem Spieß Restaurant japanisches Gericht
+3	🥟	Teigtasche	Empanada Gyōza Jiaozi Pierogi chinesische Teigtasche dumpling empanada essen kloß potsticker
+3	🥠	Glückskeks	Prophezeiung essen
+3	🥡	Takeaway-Schachtel	Takeaway-Box chinesisches essen essen stäbchen
+3	🍦	Softeis	Eis
+3	🍧	Wassereis	Eis Sorbet zerstoßen
+3	🍨	Eiscreme	Eis Eisbecher Eisdiele
+3	🍩	Donut	Doughnut Essen Kuchen süß
+3	🍪	Keks	Cookie Plätchen
+3	🎂	Geburtstagskuchen	Essen Feier Geburtstag Geburtstagstorte Kuchen Lebensmittel Torte feier happy birthday kerzen
+3	🍰	Torte	Kuchen Kuchenstück Stück Torte Tortenstück
+3	🧁	Cupcake	Bäckerei Dessert Essen Gebäck Kalorienbombe Konditorei Muffin Nachspeise Streusel Zucker süß
+3	🥧	Kuchen	Essen Füllung Gebäck Pastete Torte
+3	🍫	Schokoladentafel	Essen Schokolade Süßigkeit
+3	🍬	Bonbon	Süßigkeit süß
+3	🍭	Lutscher	Lolli Süßigkeit
+3	🍮	Pudding	Dessert Flan Nachspeise Nachtisch Schokolade Soße
+3	🍯	Honigtopf	Honig süß
+3	🍼	Babyflasche	Baby Flasche Fläschchen Kind Milch trinken
+3	🥛	Glas Milch	Getränk Glas Milch trinken
+3	☕	Heißgetränk	Cafe Getränk Kaffee Tasse Tee dampfend heiß trinken
+3	🫖	Teekanne	Getränk Kanne Lebensmittel Tee Tee brühen Teekrug trinken
+3	🍵	Teetasse ohne Henkel	Getränk Oolong Schale Tee Teetasse grüner Tee
+3	🍶	Sake-Flasche mit Tasse	Flasche Getränk Sake Sake-Flasche und -tasse Tasse trinken
+3	🍾	Flasche mit knallendem Korken	Champagner Flasche Getränk Korken Sekt knallen trinken
+3	🍷	Weinglas	Alkohol Bar Glas Wein
+3	🍸	Cocktailglas	Bar Cocktail Drink martini
+3	🍹	Cocktail	Bar exotisches Getränk
+3	🍺	Bierkrug	Bar Bier Krug Oktoberfest Weizenbier prost
+3	🍻	Bierkrüge	Bier Oktoberfest Weizen anstoßen prosit prost
+3	🥂	Sektgläser	Feier Getränk Gläser Sekt anstoßen feiern prost
+3	🥃	Trinkglas	Bar Schnaps Whiskey
+3	🫗	Flüssigkeit ausgießen	Getränk Glas Missgeschick ausgießen ausleeren gießen leer tropfende Flüssigkeit verschütten
+3	🥤	Becher mit Strohhalm	Saft Selters becher brause erfrischung soda strohhalm trinken trinkhalm wasser
+3	🧋	Bubble Tea	Blase Essen Getränk Lebensmittel Milch Perle Taiwan Tee
+3	🧃	Trinkpäckchen	Fruchtsaft Getränk Obstsaft Saft Saftpackung
+3	🧉	Mate-Tee	Getränk Tee
+3	🧊	Eiswürfel	Eisberg Würfel gefroren kalt kühlen
+3	🥢	Essstäbchen	Hashi Stäbchen chinesisches essen essen japanisches essen stäbchen
+3	🍽	Teller mit Messer und Gabel	Gabel Geschirr Messer Teller kochen
+3	🍴	Messer und Gabel	Abendessen Besteck Essen Frühstück Gabel Gabel und Messer Geschirr Hunger Messer Mittagessen Restaurant lecker
+3	🥄	Löffel	Besteck
+3	🔪	Küchenmesser	Messer schneiden
+3	🫙	Einmachglas	Einweckglas Essen Gewürzglas Marmeladeglas Schraubglas leer leerer Behälter leeres Einweckglas leeres Glas
+3	🏺	Amphore	Gefäß Krug Sternzeichen Tierkreis Vase Wassermann kochen trinken
+4	🌍	Globus mit Europa und Afrika	Afrika Erde Europa Weltkugel
+4	🌎	Globus mit Amerika	Erde Globus Nordamerika Südamerika Weltkugel
+4	🌏	Globus mit Asien und Australien	Asien Australien Erde Globus Weltkugel
+4	🌐	Globus mit Meridianen	Breitengrad Längengrad
+4	🗺	Weltkarte	Karte Landkarte Welt reisen
+4	🗾	Umriss von Japan	Japan Karte
+4	🧭	Kompass	Himmelsrichtung Navigation Orientierung Richtung Windrose magnetisch
+4	🏔	schneebedeckter Berg	Berg Gebirge Schnee Schneebedeckter Berg kalt
+4	⛰	Berg	Gebirge
+4	🌋	Vulkan	Ausbruch Berg Lava Vulkanausbruch Wetter
+4	🗻	Fuji	Berg Vulkan
+4	🏕	Camping	Zelt campen zelten
+4	🏖	Strand mit Sonnenschirm	Meer Sonnenschirm Strand
+4	🏜	Wüste	heiß
+4	🏝	einsame Insel	Einsame Insel Insel Meer Palme Strand einsam verlassen
+4	🏞	Nationalpark	Berg Fluss Natur Park Schutzgebiet
+4	🏟	Stadion	Arena
+4	🏛	antikes Gebäude	Antikes Gebäude Gebäude antik klassizistisch
+4	🏗	Kran	Bau bauen
+4	🧱	Ziegelstein	Grenze Klinker Mauer Mauerwerk Mörtel Wand Ziegel Ziegelsteine bauen zugemauert
+4	🪨	Felsen	Natur Stein felsig hart schwer steinig
+4	🪵	Holz	Baumstamm Feuerholz Holzscheite Lagerfeuer holzig
+4	🛖	Hütte	Behausung Gebäude Haus Jurte Objekt Rundhaus Schutz
+4	🏘	Wohnhäuser	Dorf Gebäude Haus Häuser Wohnhaus Wohnsiedlung
+4	🏚	verfallenes Haus	Gebäude Haus Verlassenes Haus heruntergekommen verfallen verlassen
+4	🏠	Haus	Gebäude Zuhause
+4	🏡	Haus mit Garten	Baum Haus Haus mit Baum
+4	🏢	Bürogebäude	Hochhaus
+4	🏣	japanisches Postgebäude	Japan Japanisches Postgebäude Post
+4	🏤	Postgebäude	Europa Europäisches Postgebäude Post
+4	🏥	Krankenhaus	Ambulanz Arzt Gebäude Medizin Notaufnahme krank
+4	🏦	Bank	Gebäude Geld
+4	🏨	Hotel	Gebäude Unterkunft übernachten
+4	🏩	Stundenhotel	Gebäude Hotel Liebe Unterkunft
+4	🏪	Minimarkt	Gebäude Geschäft Lebensmittel einkaufen
+4	🏫	Schule	Gebäude Schulgebäude
+4	🏬	Kaufhaus	Gebäude Geschäft einkaufen shoppen
+4	🏭	Fabrik	Fabrikgebäude Gebäude
+4	🏯	japanisches Schloss	Bauwerk Gebäude Japan Japanisches Schloss Schloss japanisch
+4	🏰	Schloss	Bauwerk Burg Europa Gebäude Märchen Märchenschloss europäisch
+4	💒	Hochzeit	Herz Kirche
+4	🗼	Tokyo Tower	Fernsehturm Tokio
+4	🗽	Freiheitsstatue	Amerika Freiheit
+4	⛪	Kirche	Christ Christentum Gebäude Kreuz Religion christlich
+4	🕌	Moschee	Islam Moslem Muslim Religion
+4	🛕	Hindutempel	Gebäude Hindu Tempel
+4	🕍	Synagoge	Jude Religion Tempel jüdisch
+4	⛩	Shinto-Schrein	Religion Schrein Shinto
+4	🕋	Kaaba	Hajj Islam Moslem Muslim Religion
+4	⛲	Springbrunnen	Brunnen Garten Park
+4	⛺	Zelt	Camping Campingurlaub Zeltplatz
+4	🌁	neblig	Nebel Wetter
+4	🌃	Sternenhimmel	City Hochhäuser Nacht Skyline Stadt Sterne
+4	🏙	Skyline	Gebäude Großstadt Hochhäuser Häuser Stadt Wolkenkratzer
+4	🌄	Sonnenaufgang über Bergen	Berge Sonnenaufgang
+4	🌅	Sonnenaufgang über dem Meer	Meer Sonnenaufgang
+4	🌆	Abendstimmung in der Stadt	Hochhäuser New York Skyline Sonnenaufgang Sonnenuntergang Wolkenkratzer
+4	🌇	Sonnenuntergang in der Stadt	Großstadt Hochhäuser Morgenrot Sonnenaufgang Sonnenuntergang Wolkenkratzer
+4	🌉	Brücke vor Nachthimmel	Brücke Golden Gate Nacht nachts
+4	♨	heiße Quellen	Dampf Quelle Quellen dampfend heiß heiße Quelle
+4	🎠	Karussellpferd	Karussell Pferd reiten
+4	🛝	Spielplatzrutsche	Rutschbahn Rutsche Spielplatz Vergnügungspark spielen
+4	🎡	Riesenrad	Freizeitpark Rad Volksfest
+4	🎢	Achterbahn	Freizeitpark Volksfest
+4	💈	Barbershop-Säule	Friseur Herrenfriseur Säule
+4	🎪	Zirkuszelt	Unterhaltung Zelt Zirkus
+4	🚂	Dampflokomotive	Bahn Dampf Dampflok Fahrzeug Lokomotive Schiene Zug
+4	🚃	Eisenbahnwagen	Fahrzeug Straßenbahn Straßenbahnwagen Tram Wagen Waggon Wagon Zug
+4	🚄	Hochgeschwindigkeitszug mit spitzer Nase	ICE Shinkansen TGV Zug
+4	🚅	Hochgeschwindigkeitszug	Bahn Japan Shinkansen Zug
+4	🚆	Zug	Bahn Eisenbahn ICE
+4	🚇	U-Bahn	Metro
+4	🚈	S-Bahn	Bahn ICE Monorail Zug
+4	🚉	Bahnhof	Bahn Zug
+4	🚊	Straßenbahn	Tram Verkehrsmittel
+4	🚝	Einschienenbahn	Bahn Magnetschwebebahn Monorail
+4	🚞	Bergbahn	Bahn Bimmelbahn Zug
+4	🚋	Straßenbahnwagen	Straßenbahn Tram Tramwagen Transport Verkehrsmittel Waggon
+4	🚌	Bus	Fahrzeug Schulbus
+4	🚍	Bus von vorne	Bus Verkehrsmittel Vorderansicht Bus
+4	🚎	Oberleitungsbus	Straßenbahn Trolleybus
+4	🚐	Kleinbus	Bus Fahrzeug
+4	🚑	Krankenwagen	Ambulanz Notfall
+4	🚒	Feuerwehrauto	Brand Löschfahrzeug
+4	🚓	Polizeiwagen	Polizei Streifenwagen
+4	🚔	Polizeiwagen von vorne	Polizei Streifenwagen Vorderansicht Polizeiwagen
+4	🚕	Taxi	Auto Fahrzeug
+4	🚖	Taxi von vorne	Auto Taxi Vorderansicht Taxi fahren gelb
+4	🚗	Auto	Fahrzeug Verkehr fahren rot
+4	🚘	Auto von vorne	Auto Automobil Fahrzeug Vorderansicht Auto rot
+4	🚙	Wohnmobil	Auto blau fahren verreisen
+4	🛻	Pick-up	Auto Fahrzeug LKW Laster Lastwagen Lieferwagen Transport fahren
+4	🚚	Lieferwagen	LKW Lastwagen
+4	🚛	Sattelzug	LKW Lastwagen umziehen ziehen um
+4	🚜	Traktor	Bauernhof Landwirtschaft Trecker
+4	🏎	Rennauto	Autorennen
+4	🏍	Motorrad	Moped Motorrennen
+4	🛵	Motorroller	Motoroller Roller Vespa
+4	🦽	manueller Rollstuhl	Barrierefreiheit Behinderung Rollstuhl
+4	🦼	elektrischer Rollstuhl	Barrierefreiheit Behinderung Rollstuhl
+4	🛺	Autorikscha	Fahrzeug Tuk-Tuk
+4	🚲	Fahrrad	BMX Rad Radeln Radler Spinning
+4	🛴	Tretroller	Roller
+4	🛹	Skateboard	Board Brett Räder Skateboard fahren Skater skaten
+4	🛼	Rollschuh	Rollen Rollerskate Rollschuh laufen Schuh Sport
+4	🚏	Bushaltestelle	Bus Haltestelle
+4	🛣	Autobahn	Schnellstraße
+4	🛤	Bahngleis	Bahn Gleise Schienen
+4	🛢	Ölfass	Fass Öl
+4	⛽	Tanksäule	Benzin Tanke Tankstelle tanken
+4	🛞	Autorad	Autoreifen Rad Reifen Reifen mit Felgen drehen rotieren
+4	🚨	Polizeilicht	Polizei Sirene
+4	🚥	horizontale Verkehrsampel	Ampel Horizontale Verkehrsampel Verkehrsampel vertikal
+4	🚦	vertikale Verkehrsampel	Ampel Verkehrsampel Vertikale Verkehrsampel horizontal
+4	🛑	Stoppschild	Schild Stopp achteckig
+4	🚧	Baustellenabsperrung	Baustelle Baustellenschild Schild
+4	⚓	Anker	Hafen Meer
+4	🛟	Rettungsring	Leben retten Lebensretter Rettung Schwimmring Sicherheit retten
+4	⛵	Segelboot	Boot
+4	🛶	Kanu	Boot Wassersport
+4	🚤	Schnellboot	Boot Luxus See Sommer Wasser Yacht
+4	🛳	Passagierschiff	Aida Rundreise Schiff Seereise Traumschiff
+4	⛴	Fähre	Schiff
+4	🛥	Motorboot	Boot Schiff
+4	🚢	Schiff	Dampfer Kreuzfahrtschiff Traumschiff
+4	✈	Flugzeug	Flieger
+4	🛩	kleines Flugzeug	Flugzeug Kleines Flugzeug Privatjet klein
+4	🛫	Abflug	Flughafen Flugzeug Start Start eines Flugzeugs fliegen
+4	🛬	Landung eines Flugzeugs	Ankunft Flieger Flughafen Flugzeug Landung landen
+4	🪂	Fallschirm	Fallschirmspringen Paragliding Skydiving Sport
+4	💺	Sitzplatz	Bus Flugzeug Sitz Zug
+4	🚁	Hubschrauber	Helikopter fliegen reisen
+4	🚟	Schwebebahn	Hängebahn
+4	🚠	Bergschwebebahn	Schwebebahn
+4	🚡	Bergseilbahn	Gondel Seilbahn
+4	🛰	Satellit	Sputnik Weltraum
+4	🚀	Rakete	All Weltraum
+4	🛸	fliegende Untertasse	Alien Außerirdisch UFO
+4	🛎	Rezeptionsklingel	Klingel
+4	🧳	Gepäck	Ballast Hartschalenkoffer Koffer Reise Trolley-Tasche
+4	⌛	Sanduhr	Prozess Vorgang läuft Zeit
+4	⏳	laufende Sanduhr	Laufende Sanduhr Prozess Sanduhr Vorgang läuft
+4	⌚	Armbanduhr	Uhr Zeit
+4	⏰	Wecker	Uhr Uhrzeit Zeit
+4	⏱	Stoppuhr	Uhr Zeit
+4	⏲	Zeitschaltuhr	Timer Uhr
+4	🕰	Kaminuhr	Uhr tick tack
+4	🕛	Ziffernblatt 12:00 Uhr	0 Uhr 12 12:00 Uhr Mittag Mitternacht Uhr Ziffernblatt 12.00 Uhr zwölf Uhr
+4	🕧	12:30 Uhr	00:30 12:30 Uhr Zeit Ziffernblatt 12.30 Uhr Ziffernblatt 12:30 Uhr halb eins
+4	🕐	1:00 Uhr	01:00 1 13:00 Punkt eins Uhr Zeit Ziffernblatt 1.00 Uhr Ziffernblatt 1:00 Uhr
+4	🕜	1:30 Uhr	1 Uhr 30 Uhr Ziffernblatt 1.30 Uhr Ziffernblatt 1:30 Uhr halb zwei
+4	🕑	2:00 Uhr	2 Uhr Zeit Ziffernblatt 2.00 Uhr Ziffernblatt 2:00 Uhr
+4	🕝	2:30 Uhr	Uhr Zeit Ziffernblatt 2.30 Uhr Ziffernblatt 2:30 Uhr halb drei
+4	🕒	3:00 Uhr	3 Uhr Zeit Ziffernblatt 3.00 Uhr Ziffernblatt 3:00 Uhr
+4	🕞	3:30 Uhr	Uhr Ziffernblatt 3.30 Uhr Ziffernblatt 3:30 Uhr halb vier
+4	🕓	4:00 Uhr	4 Uhr Zeit Ziffernblatt 4.00 Uhr Ziffernblatt 4:00 Uhr
+4	🕟	4:30 Uhr	04:30 16:30 Uhr Zeit Ziffernblatt 4.30 Uhr Ziffernblatt 4:30 Uhr halb fünf
+4	🕔	5:00 Uhr	05:00 17:00 5 Punkt fünf Uhr Zeit Ziffernblatt 5.00 Uhr Ziffernblatt 5:00 Uhr
+4	🕠	5:30 Uhr	05:30 17:30 Uhr Ziffernblatt 5.30 Uhr Ziffernblatt 5:30 Uhr halb sechs
+4	🕕	6:00 Uhr	6 Uhr Zeit Ziffernblatt 6.00 Uhr Ziffernblatt 6:00 Uhr
+4	🕡	6:30 Uhr	Uhr Ziffernblatt 6.30 Uhr halb sieben
+4	🕖	7:00 Uhr	7 Uhr Ziffernblatt 7.00 Uhr Ziffernblatt 7:00 Uhr
+4	🕢	7:30 Uhr	Uhr Zeit Ziffernblatt 7.30 Uhr Ziffernblatt 7:30 Uhr halb acht
+4	🕗	8:00 Uhr	8 Uhr Zeit Ziffernblatt 8.00 Uhr Ziffernblatt 8:00 Uhr um 8
+4	🕣	8:30 Uhr	Uhr Ziffernblatt 8.30 Uhr Ziffernblatt 8:30 Uhr halb neun
+4	🕘	9:00 Uhr	9 Uhr Zeit Ziffernblatt 9.00 Uhr Ziffernblatt 9:00 Uhr
+4	🕤	9:30 Uhr	Uhr Zeit Ziffernblatt 9.30 Uhr Ziffernblatt 9:30 Uhr halb zehn
+4	🕙	10:00 Uhr	10 Uhr Zeit Ziffernblatt 10.00 Uhr Ziffernblatt 10:00 Uhr
+4	🕥	10:30 Uhr	Uhr Ziffernblatt 10.30 Uhr Ziffernblatt 10:30 Uhr halb elf
+4	🕚	11:00 Uhr	11 Uhr Zeit Ziffernblatt 11.00 Uhr Ziffernblatt 11:00 Uhr
+4	🕦	11:30 Uhr	Uhr Zeit Ziffernblatt 11.30 Uhr Ziffernblatt 11:30 Uhr halb zwölf
+4	🌑	Neumond	Mond
+4	🌒	erstes Mondviertel	Erstes Mondviertel Mond zunehmend
+4	🌓	zunehmender Halbmond	Halbmond Mond Zunehmender Halbmond zunehmend
+4	🌔	zweites Mondviertel	Mond Zweites Mondviertel zunehmend
+4	🌕	Vollmond	Mond
+4	🌖	drittes Mondviertel	Drittes Mondviertel Mond abnehmend
+4	🌗	abnehmender Halbmond	Abnehmender Halbmond Halbmond abnehmend
+4	🌘	letztes Mondviertel	Letztes Mondviertel Mond Nacht abnehmend
+4	🌙	Mondsichel	Mond Nacht
+4	🌚	Neumond mit Gesicht	Gesicht Mond Mondgesicht Neumond
+4	🌛	Mondsichel mit Gesicht links	Gesicht Mond Mondsichel Weltall
+4	🌜	Mondsichel mit Gesicht rechts	Gesicht Mondsichel Nacht
+4	🌡	Thermometer	Temperatur Wetter
+4	☀	Sonne	Sonnenstrahlen Strahlen Wetter sonnig
+4	🌝	Vollmond mit Gesicht	Gesicht Vollmond
+4	🌞	Sonne mit Gesicht	Gesicht Sonne Sonnengesicht Sonnenschein
+4	🪐	Ringplanet	Gasplanet Himmelskörper Planet Saturn
+4	⭐	weißer mittelgroßer Stern	Himmel Stern astronomie gelber Stern
+4	🌟	funkelnder Stern	Funkelnder Stern Stern funkeln glitzern
+4	🌠	Sternschnuppe	Himmel
+4	🌌	Milchstraße	Galaxie Universum
+4	☁	Wolke	Wetter wolkig
+4	⛅	Sonne hinter Wolke	Sonne Wolke wolkig
+4	⛈	Wolke mit Blitz und Regen	Blitz Gewitter Regen Wetter Wolke wolkig
+4	🌤	Sonne hinter kleiner Wolke	Sonne Wetter Wolke bewölkt kleine Wolke
+4	🌥	Sonne hinter großer Wolke	Sonne Wetter Wolke bewölkt große Wolke
+4	🌦	Sonne hinter Regenwolke	Regenwolke Sonne Wetter
+4	🌧	Wolke mit Regen	Regen Regenwolke Wetter Wolke
+4	🌨	Wolke mit Schnee	Schnee Wetter Wolke kalt
+4	🌩	Wolke mit Blitz	Blitz Gewitter Wetter Wolke
+4	🌪	Wirbelsturm	Tornado Wetter
+4	🌫	Nebel	Wetter neblig
+4	🌬	Wind	Wetter windig
+4	🌀	Wirbel	Spirale Wirbelsturm
+4	🌈	Regenbogen	Wetter
+4	🌂	geschlossener Regenschirm	Geschlossener Regenschirm Regen Regenschirm
+4	☂	Regenschirm	Bekleidung Regen Wetter
+4	☔	Regenschirm im Regen	Regen Regenschirm
+4	⛱	aufgestellter Sonnenschirm	Aufgestellter Sonnenschirm Sonnenschirm Strand aufgestellt
+4	⚡	Hochspannung	Blitz Elektrizität Gefahr Gewitter Hochspannungszeichen Strom
+4	❄	Schneeflocke	Flocke Schnee Wetter Winter kalt schneien
+4	☃	Schneemann im Schnee	Schnee Schneemann
+4	⛄	Schneemann ohne Schneeflocken	Schnee Schneemann Winter kalt
+4	☄	Komet	Weltall
+4	🔥	Feuer	Flamme brennen heiß
+4	💧	Tropfen	Schweiß Träne Wasser Wassertropfen
+4	🌊	Welle	Meer
+5	🎃	Halloweenkürbis	Halloween Herbst Kürbis Kürbislaterne
+5	🎄	Weihnachtsbaum	Baum Tanne Weihnachten
+5	🎆	Feuerwerk	Silvester
+5	🎇	Wunderkerze	Feiern Feuerwerk Party
+5	🧨	Feuerwerkskörper	Dynamit Explosion Feuer Feuerwerk Funken Knall Knaller Kracher Silvester Sprengstoff Zündstoff explosiv knallen sprengen
+5	✨	funkelnde Sterne	* Funkelnde Sterne Sterne funkel funkeln
+5	🎈	Luftballon	Ballon Feier Geburtstag
+5	🎉	Konfettibombe	Böller Feier Knaller Konfetti Party juhu super yay
+5	🎊	Konfettiball	Feier Konfetti Party
+5	🎋	Tanabata-Baum	Baum Fest Japan Sternenfest Zettel
+5	🎍	Piniendekoration	Japan Neujahrsfest
+5	🎎	japanische Puppen	Japanische Puppen Puppenfest Japan
+5	🎏	traditionelle japanische Windsäcke	Feier Karpfen Traditionelle japanische Windsäcke Windsäcke
+5	🎐	japanisches Windspiel	Bimmel Feier Glocke Japanisches Windspiel Wind
+5	🎑	traditionelles Mondfest	Japan Mond Mondfest Traditionelles Mondfest
+5	🧧	roter Umschlag	Geld Geschenk Glück Hong Bao Hongbao
+5	🎀	pinke Schleife	Feier Geschenk Schleife pink rosa
+5	🎁	Geschenk	Feier Geburtstag Schachtel Schleife Weihnachten verpackt Überraschung
+5	🎗	Gedenkschleife	Schleife
+5	🎟	Eintrittskarten	Billet Eintrittskarte Ticket
+5	🎫	Ticket	Konzert Unterhaltung
+5	🎖	Militärorden	Orden
+5	🏆	Pokal	Bundesliga Champion Preis Sieger Sport Trophäe gewinnen
+5	🏅	Sportmedaille	Gewinn Goldmedaille Medaille
+5	🥇	Goldmedaille	Erster Gewinn Medaille 1. Platz
+5	🥈	Silbermedaille	Medaille 2. Platz Zweiter
+5	🥉	Bronzemedaille	Dritter Medaille 3. Platz
+5	⚽	Fußball	Ball Bundesliga Messi
+5	⚾	Baseball	Ball
+5	🥎	Softball	Ball Baseball Handschuh Sport Unterarm werfen
+5	🏀	Basketball	Ball Korb Sport
+5	🏐	Volleyball	Ball Sport
+5	🏈	Football	American Football Amerika Ball Sport Super Bowl
+5	🏉	Rugbyball	Ball Rugby Sport
+5	🎾	Tennisball	Ball Sport Tennis
+5	🥏	Frisbee	Disc Disk Scheibe Ultimate fliegende Untertasse
+5	🎳	Bowling	Bowlingkugel Kugel Spiel
+5	🏏	Kricket	Ball Cricket Schläger
+5	🏑	Feldhockey	Hockey Schläger
+5	🏒	Eishockey	Eishockey-Schläger und Puck Hockey Puck Schläger
+5	🥍	Lacrosse	Ball Schläger Sport Stick Stock Tor
+5	🏓	Tischtennis	Ball Ping Pong Schläger Spiel Sport
+5	🏸	Badminton	Federball Schläger
+5	🥊	Boxhandschuh	Boxen Handschuh Sport
+5	🥋	Kampfsportanzug	Judo Kampfkunst Kampfsport Karate Taekwondo
+5	🥅	Tor	Fußball Netz Sport
+5	⛳	Golffahne	Golfplatz
+5	⛸	Schlittschuh	Eislauf
+5	🎣	Angel mit Fisch	Angeln Entspannung
+5	🤿	Tauchmaske	Sport Sporttauchen schnorcheln schwimmen tauchen
+5	🎽	Laufshirt	Laufen Laufshirt mit Schärpe Schärpe Sport
+5	🎿	Ski	Ski und Stöcke
+5	🛷	Schlitten	Rodel Rodeln Schnee
+5	🥌	Curlingstein	Spiel Sport Stein
+5	🎯	Darts	Dart Pfeil Spiel Volltreffer Zielscheibe
+5	🪀	Jo-Jo	Spielzeug Yo-Yo
+5	🪁	Drachen	Wind fliegen hochfliegen steigen
+5	🎱	Billardkugel	8-Ball Billard Kugel Spiel schwarz
+5	🔮	Kristallkugel	Wahrsager Zukunft
+5	🪄	Zauberstab	Abrakadabra Hexe Hexer Magie Wunder Zauberei Zauberer Zauberin magisch zaubern
+5	🎮	Gamepad	Gaming Unterhaltung Videospiel
+5	🕹	Joystick	Gaming Videospiel
+5	🎰	Spielautomat	Glücksspiel Spiel
+5	🎲	Spielwürfel	Casino Spiel Unterhaltung Würfel Zufall würfeln
+5	🧩	Puzzleteil	Bestandteile Hinweise Hobby Puzzle Puzzlestück Puzzleteile Spiel Teile passen puzzeln zusammenpassen zusammensetzen
+5	🧸	Teddybär	Bär Kuscheltier Plüschteddy Plüschtier Spielwaren Spielzeug Stoffbär Stofftier Teddy
+5	🪅	Piñata	Feier Hau drauf Mexiko Objekt Party Pinada Pinata Süßigkeiten mexikanisch süß
+5	🪩	Discokugel	Disco Lichtreflexe Party Spiegel Spiegelkugel Tanz tanzen
+5	🪆	Matroschka	Babuschka Matrioschka Matrjoschka Puppe Russland Spielzeug
+5	♠	Pik	Karten Kartenspiel
+5	♥	Herz	Kartenspiel
+5	♦	Karo	Kartenspiel
+5	♣	Kreuz	Kartenspiel
+5	♟	Bauer Schach	Schach
+5	🃏	Jokerkarte	Joker Spielkarte
+5	🀄	Mahjong-Stein	Mahjong Spiel roter Drache
+5	🎴	japanische Blumenkarte	Blume Blumenkarte Hanafuda Japan Japanische Blumenkarte Karte
+5	🎭	Masken	Kunst Theater Unterhaltung
+5	🖼	gerahmtes Bild	Bild Gemälde Kunst Rahmen Zeichnung malen zeichnen
+5	🎨	Mischpalette	Farben Kunst Künstler Palette
+5	🧵	Faden	Nadel Nähen Nähfaden Nähgarn Rolle Spule Zwirn nähen
+5	🪡	Nähnadel	Faden Nadel Nadel und Faden Nähte Stiche einfädeln nähen schneidern sticken
+5	🧶	Wollknäuel	Ball Garn Häkeln Stricken Wolle Zwirn häkeln spinnen stricken
+5	🪢	Knoten	Achterknoten Schnur Schnürsenkel Seemansknoten Segelboot Seil binden segeln verknoten zusammendrehen
+6	👓	Brille	Accessoire
+6	🕶	Sonnenbrille	Augen Brille dunkel
+6	🥽	Schutzbrille	Augenschutz Brille Schweißen Schweißerbrille Schwimmen Taucherbrille schweißen schwimmen tauchen
+6	🥼	Laborkittel	Arzt Arztkittel Doc Doktor Experiment Kleidung Kleidungsstück Labormantel Wissenschaftler weiße Jacke weißer Mantel
+6	🦺	Sicherheitsweste	Kleidung Notfall Sicherheit Weste
+6	👔	Hemd mit Krawatte	Hemd Kleidung Kragen Schlips
+6	👕	T-Shirt	Kleidung Shirt
+6	👖	Jeans	Hose Kleidung
+6	🧣	Schal	Hals Kleidung kalt warm anziehen
+6	🧤	Handschuhe	Hand Handschuh
+6	🧥	Mantel	Jacke Kleidung brr kalt warm anziehen
+6	🧦	Socken	Strümpfe socken strumpf strümpfe
+6	👗	Kleid	Kleidung
+6	👘	Kimono	Kleid Kleidung japanisch
+6	🥻	Sari	Kleid Kleidung
+6	🩱	einteiliger Badeanzug	Badeanzug Kleidung
+6	🩲	Slip	Badeanzug Einteiler Kleidung Unterwäsche
+6	🩳	Shorts	Badebekleidung Badehose Boxershorts Kleidung Schwimmshorts
+6	👙	Bikini	Badeanzug Kleidung
+6	👚	Bluse	Damenmode Kleidung Oberbekleidung Shirt
+6	🪭	Faltfächer	Abkühlung Fächer Luft zufächeln Tanz flirten heiß kühlen schüchtern spanisch warm
+6	👛	Geldbörse	Accessoire Brieftasche Münzen Portemonnaie
+6	👜	Handtasche	Accessoire Tasche einkaufen
+6	👝	Clutch	Accessoire Beutel Handtasche Kulturbeutel Tasche Waschtasche
+6	🛍	Einkaufstüten	Einkaufen Shopping Tasche Tüte einkaufen shoppen
+6	🎒	Schulranzen	Ranzen Rucksack Schule Tornister
+6	🩴	Zehensandale	Badelatschen Flipflops Latschen Sandalen Schuh Strandschuh Zehensandalen
+6	👞	Herrenschuh	Herren Schuh gehen
+6	👟	Sportschuh	Schuh Sneaker Turnschuh laufen rennen sportlich
+6	🥾	Wanderstiefel	Camping Kleidungsstück Outdoor Rucksacktour Schuh Stiefel Wandern Wanderung brauner Schuh campen
+6	🥿	flacher Schuh	Ballerina Ballet-Pumps Frauenschuh Kleidungsstück Schuh Slipper bequem
+6	👠	Stöckelschuh	Absatz Absatzschuh Damen High Heel Highheels Pumps Schuh elegant rot vornehm
+6	👡	Damensandale	Damen Sandale Schuh
+6	🩰	Ballettschuhe	Ballett Kleidung Schuhe Tanz
+6	👢	Damenstiefel	Damen Schuh Stiefel
+6	🪮	Haarkamm	Afro Afro Pick Haare Kamm afro kämmen
+6	👑	Krone	Kopfbedeckung König Königin Majestät
+6	👒	Damenhut	Damenhut mit Schleife Hut Kleidung Kopfbedeckung Schleife
+6	🎩	Zylinder	Hut Kopfbedeckung Unterhaltung Zauberer Zylinderhut
+6	🎓	Doktorhut	Abschlussfeier Diplom
+6	🧢	Baseballmütze	Baseball Baseball-Kappe Baseball-mütze Baseballkappe Mütze Schirmkappe
+6	🪖	Militärhelm	Armee Heer Helm Krieg Kämpfer Kämpferin Militär Schutzhelm Soldat Soldatin
+6	⛑	Rettungshelm	Helm Helm mit weißem Kreuz Hilfe Kreuz Sanitäter bergen erste Hilfe retten roter Helm
+6	📿	Gebetskette	Gebet Kette Religion Rosenkranz beten
+6	💄	Lippenstift	Kosmetik Make-up Rot Schminke makeup
+6	💍	Ring	Diamantring Edelstein Schmuck Verlobung
+6	💎	Edelstein	Diamant
+6	🔇	durchgestrichener Lautsprecher	Durchgestrichener Lautsprecher leise psst stumm stummgeschaltet
+6	🔈	Lautsprecher mit geringer Lautstärke	Ton an eingeschaltet
+6	🔉	Lautsprecher mit mittlerer Lautstärke	Lautsprecher mit einer Schallwelle Ton leise mittellaut
+6	🔊	Lautsprecher mit hoher Lautstärke	Dezibel Lautsprecher mit drei Schallwellen Musik Schallwellen laut
+6	📢	Lautsprecher	Megafon Schallendes Megafon
+6	📣	Megafon	Jubel Lautsprecher
+6	📯	Posthorn	Brief E-Mail Post
+6	🔔	Glocke	Klingeling Ton eingeschaltet ding dong
+6	🔕	durchgestrichene Glocke	Durchgestrichene Glocke Glocke Ton ausgeschaltet kein ton leise
+6	🎼	Notenschlüssel	Musik Noten Partitur Violinschlüssel
+6	🎵	Musiknote	Lied Melodie Musik Note
+6	🎶	Musiknoten	Musik Noten
+6	🎙	Studiomikrofon	Mikrofon
+6	🎚	Schieberegler	Musik
+6	🎛	Drehregler	Bedienknöpfe Knöpfe Stellknöpfe
+6	🎤	Mikrofon	Karaoke Singen Unterhaltung
+6	🎧	Kopfhörer	Musik Unterhaltung
+6	📻	Radio	Musik
+6	🎷	Saxofon	Instrument Musik Musikinstrument
+6	🎺	Trompete	Instrument Musik Musikinstrument
+6	🪗	Akkordeon	Akkordeons Concertina Harmonika Instrument Musik Musikinstrument Quetschkommode Quetschkommoden Schifferklavier Ziehharmonika Ziehharmonikas spielen
+6	🎸	Gitarre	Instrument Musik Musikinstrument
+6	🎹	Klaviatur	Instrument Klavier Musik Musikinstrument Piano Tastatur Tasten
+6	🎻	Geige	Instrument Musik Musikinstrument Violine
+6	🪕	Banjo	Instrument Musik Saiteninstrument Zupfinstrument
+6	🥁	Trommel	Drumsticks Instrument Musik Schlägel Sticks Trommelstöcke
+6	🪘	afrikanische Trommel	Conga Handtrommel Instrument Musikinstrument Rhythmus Trommel trommeln
+6	🪇	Maracas	Cha-Cha-Cha Instrument Musik Musikinstrument Party Percussion Rassel Tanz musizieren rasseln tanzen
+6	🪈	Flöte	Band Blaskapelle Holzblasinstrument Instrument Musik Musikinstrument Orchester Spielmannszug musizieren
+6	📱	Mobiltelefon	Handy Smartphone iPhone telefonieren
+6	📲	Mobiltelefon mit Pfeil	Anruf Anrufen Handy Kommunikation Mobiltelefon Pfeil WhatsApp iPhone
+6	☎	Telefon	Anruf Festnetz anrufen
+6	📞	Telefonhörer	Hörer Kommunikation Telefon anrufen
+6	📟	Pager	Kommunikation Piepser
+6	📠	Faxgerät	Fax Kommunikation
+6	🔋	Batterie	Akku
+6	🪫	schwache Batterie	Akku Akku fast leer Akku leer Batterie Batterie fast leer Batterie leer Elektronik Ladestand aufladen niedriger Akkustand schwacher Akku
+6	🔌	Netzstecker	Stecker Stromstecker
+6	💻	Laptop	Bildschirm Computer Computermonitor Monitor Notebook PC
+6	🖥	Desktopcomputer	Bildschirm Computer Desktop Monitor iMac
+6	🖨	Drucker	Computer
+6	⌨	Tastatur	Computer Keyboard
+6	🖱	Computermaus	Computer Maus
+6	🖲	Trackball	Computer
+6	💽	Minidisc	MD Minidisk
+6	💾	Diskette	Datenträger
+6	💿	CD	Blu-Ray DVD
+6	📀	DVD	CD blu-ray computer
+6	🧮	Abakus	Abaki Abakusse Berechnung Kalkulation Mathe Mathematik Rechenhilfe Rechenrahmen Rechenschieber Rechnen Zählrahmen zählen
+6	🎥	Filmkamera	Film Kino Unterhaltung
+6	🎞	Filmstreifen	Film Filmband Kino
+6	📽	Filmprojektor	Kino Unterhaltung
+6	🎬	Filmklappe	Film Klappe Unterhaltung
+6	📺	Fernseher	Fernsehen Film TV
+6	📷	Fotoapparat	Fotos Kamera
+6	📸	Fotoapparat mit Blitz	Blitz Fotoapparat
+6	📹	Videokamera	Videos filmen
+6	📼	Videokassette	Video vhs
+6	🔍	Lupe nach links	Suche Vergrößerungsglas
+6	🔎	Lupe nach rechts	Lupe Suche Vergrößerungsglas
+6	🕯	Kerze	Licht
+6	💡	Glühbirne	Idee Lampe Licht hell
+6	🔦	Taschenlampe	Lampe Licht
+6	🏮	rote Papierlaterne	Izakaya Japanische Laterne japanisches Lokal
+6	🪔	Öllampe	Diya Lampe Öl
+6	📔	Notizbuch mit dekorativem Einband	Einband Notizbuch
+6	📕	geschlossenes Buch	Buch Geschlossenes Buch geschlossen
+6	📖	offenes Buch	Bibliothek Buch Offenes Buch Seite blättern geöffnet lernen lesen offen
+6	📗	grünes Buch	Buch Grünes Buch grün lesen
+6	📘	blaues Buch	Blaues Buch Buch blau
+6	📙	orangefarbenes Buch	Buch Orangefarbenes Buch orangefarben
+6	📚	Bücherstapel	Bücher Fantasie Roman lesen
+6	📓	Notizbuch	Notizen
+6	📒	Spiralblock	Notizblock
+6	📃	teilweise eingerolltes Blatt	Dokument Papier Seite Teilweise eingerolltes Blatt
+6	📜	Schriftrolle	Papier
+6	📄	Vorderseite eines Blattes	Dokument Papier Seite
+6	📰	Zeitung	Medien Nachrichten Presse
+6	🗞	zusammengerollte Zeitung	Zeitung Zusammengerollte Zeitung zusammengerollt
+6	📑	Pagemarker	Notizen
+6	🔖	Lesezeichen	Etikett Lesen
+6	🏷	Etikett	Label Marke
+6	🪙	Münze	Dollar Euro Geld Gold Goldesel Metall Schatz Silber bezahlen reich sparen
+6	💰	Geldsack	Geld Moneten Sack reich
+6	💴	Yen-Banknote	Geld Geldschein Yen
+6	💵	Dollar-Banknote	Dollar Geld Geldschein Währung
+6	💶	Euro-Banknote	Euro Euroschein Geld Geldschein
+6	💷	Pfund-Banknote	Geld Geldschein Pfund
+6	💸	Geldschein mit Flügeln	Bank Euro Geld Knete Moneten
+6	💳	Kreditkarte	Bankkarte EC-Karte Geldkarte Guthaben Karte
+6	🧾	Beleg	Abrechnung Aufstellung Blatt Buchhalter Buchhaltung Quittung Rechnung Rechnungswesen Schriftstück
+6	💹	steigende Kurve mit Yen-Zeichen	Diagramm Markt Steigender Trend mit Yen-Zeichen
+6	✉	Briefumschlag	Brief E-Mail
+6	📧	E-Mail	Brief E-Mail-Symbol Post
+6	📨	eingehender Briefumschlag	E-Mail Umschlag empfangen
+6	📩	Umschlag mit Pfeil	E-Mail gesendet
+6	📤	Postausgang	Ablage E-Mail
+6	📥	Posteingang	Ablage E-Mail
+6	📦	Paket	Päckchen
+6	📫	geschlossener Briefkasten mit Post	Briefkasten E-Mail Geschlossener Briefkasten mit Post Post geschlossen
+6	📪	geschlossener Briefkasten ohne Post	Briefkasten Geschlossener Briefkasten ohne Post Post geschlossen keine E-Mail keine Post
+6	📬	offener Briefkasten mit Post	Briefkasten E-Mail Offener Briefkasten mit Post Post offen
+6	📭	offener Briefkasten ohne Post	Briefkasten Post keine E-Mail keine Post offen
+6	📮	Briefkasten	Brief Post
+6	🗳	Urne mit Wahlzettel	Urne Wahlen Wahlzettel
+6	✏	Bleistift	Stift
+6	✒	schwarzer Federhalter	Federhalter Füller Schwarzer Federhalter Stift schwarz
+6	🖋	Füllhalter	Füller Füllfedehalter Füllfederhalter Stift schreiben
+6	🖊	Kugelschreiber	Stift
+6	🖌	Pinsel	Kunst malen
+6	🖍	Wachsmalstift	Buntstift Filzstift
+6	📝	Papier und Bleistift	Bleistift Kurzmitteilung Nachricht Notiz Papier Schreibblock schreiben
+6	💼	Aktentasche	Tasche
+6	📁	Ordner	Akten Büro Dokument geschlossen
+6	📂	geöffneter Ordner	Dokument Geöffneter Ordner Ordner offen
+6	🗂	Karteireiter	Akten Büro Büroausstattung Büromaterial Karteibahnen Karteikarten
+6	📅	Kalender	Datum Kalenderblatt
+6	📆	Abreißkalender	Datum Kalender Termin
+6	🗒	Notizblock	Block Notiz Papier
+6	🗓	Spiralkalender	Kalender
+6	📇	Rotationskartei	Visitenkarten
+6	📈	Aufwärtstrend	Diagramm Kurve steigend
+6	📉	Abwärtstrend	Diagramm Kurve fallend
+6	📊	Balkendiagramm	Balken Diagramm
+6	📋	Klemmbrett	Clipboard Clpboard Zwischenablage
+6	📌	Reißzwecke	anpinnen
+6	📍	Stecknadel	Reißzwecke anpinnen rund runde Reißzwecke
+6	📎	Büroklammer	Büroklammer
+6	🖇	verhakte Büroklammern	Büroklammer Büroklammern Verhakte Büroklammern verhakt
+6	📏	Lineal	Lineal
+6	📐	dreieckiges Lineal	Dreieckiges Lineal Geodreieck Lineal
+6	✂	Schere	schneiden schnipp
+6	🗃	Karteikasten	Büroausstattung Büromaterial
+6	🗄	Aktenschrank	Ablage Archiv Schublade
+6	🗑	Papierkorb	Abfalleimer
+6	🔒	geschlossenes Schloss	Datenschutz Geschlossenes Schloss Schloss Sicherheit geschlossen
+6	🔓	offenes Schloss	Offenes Schloss Schloss nicht gesichert offen
+6	🔏	Schloss mit Füller	Datenschutz Sicherheit privat
+6	🔐	Schloss mit Schlüssel	Datenschutz Sicherheit privat
+6	🔑	Schlüssel	Passwort schließen
+6	🗝	alter Schlüssel	Alter Schlüssel Schloss Schlüssel alt
+6	🔨	Hammer	Werkzeug
+6	🪓	Axt	Beil Holz Werkzeug hacken spalten
+6	⛏	Pickel	Werkzeug
+6	⚒	Hammer und Pickel	Arbeiter Hammer Pickel Werkzeug
+6	🛠	Hammer und Schraubenschlüssel	Hammer Schraubenschlüssel Werkzeug
+6	🗡	Dolch	Schwert Waffe
+6	⚔	gekreuzte Schwerter	Gekreuzte Schwerter Schwerter Waffe gekreuzt
+6	💣	Bombe	Comic Dynamit Explodieren
+6	🪃	Bumerang	Aborigines Australien Boomerang Schleuder Waffe werfen
+6	🏹	Pfeil und Bogen	Bogen Pfeil
+6	🛡	Schutzschild	Schild
+6	🪚	Handsäge	Holz Säge Tischler Werkzeug sägen trimmen
+6	🔧	Schraubenschlüssel	Werkzeug
+6	🪛	Schraubenzieher	Schraube Schraubendreher Werkzeug schrauben
+6	🔩	Mutter und Schraube	Schraube
+6	⚙	Zahnrad	Werkzeug
+6	🗜	Schraubzwinge	Werkzeug
+6	⚖	Waage	Gerechtigkeit Gewicht Werkzeug wiegen
+6	🦯	Blindenstock	Barrierefreiheit Behinderung Gehstock blind
+6	🔗	Linksymbol	Kettenglieder Verknüpfung Verknüpfungssymbol verknüpfen zwei Ringe
+6	⛓	Ketten	Eisen Kette
+6	🪝	Haken	Angelhaken Metallhaken aufhaken aufhängen einhaken hängen
+6	🧰	Werkzeugkasten	Box Handkasten Kasten Kiste Mechaniker Werkzeug Werkzeugkiste Werkzeugkoffer rote Kiste
+6	🧲	Magnet	Anziehung Anziehungskraft Hufeisen Pole U-Form magnetisch positiv negativ
+6	🪜	Leiter	Holzleiter Sprosse Stufe hochsteigen klettern
+6	⚗	Destillierapparat	Werkzeug
+6	🧪	Reagenzglas	Chemie Chemikalie Chemiker Experiment Labor Substanz Versuche Wissenschaft
+6	🧫	Petrischale	Bakterien Bakterienkultur Biologe Biologie Biologin Kultur Labor Pipette Probe
+6	🧬	DNA	Biologe Biologie Biologin DNS Evolution Gen Genetik Genmanipulation Leben
+6	🔬	Mikroskop	Labor Wissenschaft untersuchen
+6	🔭	Teleskop	Himmel
+6	📡	Satellitenschüssel	Antenne Sat-Schüssel Satschüssel Schüssel
+6	💉	Spritze	Arzt Impfung Injektion Kanüle Nadel impfen
+6	🩸	Blutstropfen	Blutspende Flüssigkeit Medizin Menstruation
+6	💊	Kapsel	Arznei Arzt Medizin Pille Tabletten
+6	🩹	Heftpflaster	Pflaster Wunde verletzt
+6	🩼	Krücke	Behinderung Beinverletzung Fußverletzung Gehhilfe Gehstütze Hilfe Schmerzen Stock Verletzung verletzt
+6	🩺	Stethoskop	Arzt Doktor Herz Herzschlag Medizin Untersuchung abhören
+6	🩻	Röntgenbild	Knochen Medizin Radiologie Rippen Röntgen Röntgenstrahlen Skelett durchleuchten
+6	🚪	Tür	Eingang geschlossen
+6	🛗	Fahrstuhl	Aufzug Haus Lift Symbol Transport
+6	🪞	Spiegel	Holzspiegel Reflexion Spiegelbild Wandspiegel
+6	🪟	Fenster	Aussicht Fensterrahmen Glas Haus Rahmen durchsichtig frische Luft lüften Öffnung
+6	🛏	Bett	Hotel schlafen Übernachtung
+6	🛋	Sofa und Lampe	Couch Lampe Sofa
+6	🪑	Stuhl	Holzstuhl Möbel sitzen
+6	🚽	Toilette	Klo WC
+6	🪠	Saugglocke	Abfluss Gummiglocke Klempner Klo Pömpel Pümpel Sanitär Saugglocken Toilette WC Werkzeug verstopft
+6	🚿	Dusche	Duschkopf
+6	🛁	Badewanne	Bad Badezimmer Dusche
+6	🪤	Mausefalle	Falle Käse Maus Mäusefalle anlocken
+6	🪒	Rasierer	Klinge Rasiermesser rasieren scharf
+6	🧴	Creme	Feuchtigkeitscreme Feuchtigkeitsmilch Haarwaschmittel Körpercreme Lotion Nachtcreme Shampoo Sonnencreme
+6	🧷	Sicherheitsnadel	Punk Windel
+6	🧹	Besen	Fegen Hexe Hexenbesen Kehren fegen kehren reinigen sauber machen säubern
+6	🧺	Korb	Bauernhof Landwirtschaft Picknick Tragekorb Wäsche Wäschekorb
+6	🧻	Küchenrolle	Hygiene Klopapier Papierrolle Papiertücher Toilette Toilettenpapier WC WC-Papier
+6	🪣	Eimer	Behälter Bottich Kübel Wassereimer
+6	🧼	Seife	Baden Riegel Schaum Seifenschale Seifenstück baden putzen reinigen sauber sauber machen schäumen säubern
+6	🫧	Blasen	Perlen Schaum Seife Seifenblasen Wasserblasen reinigen schweben unter Wasser
+6	🪥	Zahnbürste	Badezimmer Bürste Körperpflege Mundhygiene Zahnhygiene Zähne putzen sauber
+6	🧽	Schwamm	Putzmittel Schaum absorbieren aufsaugen löchrig porös putzen reinigen sauber machen schäumen
+6	🧯	Feuerlöscher	Feuer löschen
+6	🛒	Einkaufswagen	einkaufen
+6	⚰	Sarg	Beerdigung Tod Vampir tot
+6	🪦	Grabstein	Friedhof Grab RIP tot
+6	⚱	Urne	Beerdigung Tod tot
+6	🧿	Nazar-Amulett	Amulett Glasperle Glücksbringer Kügelchen Nazar Perle Talisman blau böser Blick
+6	🪬	Hamsa	Amulett Auge in offener Hand Fatima Glückssymbol Hand Maria Schutz jüdisch muslimisch
+6	🗿	Statue	Gesicht Maske Osterinsel
+6	🪧	Protestschild	Ankündigung Bekanntmachung Demonstration Hinweis Mahnwache Plakat Protest Schild
+6	🪪	Ausweis	Dokument Führerschein Karte Pass Personalausweis Plakette Reisepass
+7	🏧	Symbol „Geldautomat“	ATM Geldautomat
+7	🚮	Symbol „Papierkorb“	Abfall Müll Mülleimer Sauberkeit wegschmeißen wegwerfen
+7	🚰	Trinkwasser	Wasser Wasserhahn
+7	♿	Symbol „Rollstuhl“	Rollstuhl barrierefrei behindertengerecht
+7	🚹	Herren	Herrentoilette WC
+7	🚺	Damen	Damentoilette WC
+7	🚻	Toiletten	Toilette WC
+7	🚼	Symbol „Baby“	Baby Wickelraum
+7	🚾	WC	Toilette
+7	🛂	Passkontrolle	Pass
+7	🛃	Zollkontrolle	Zoll
+7	🛄	Gepäckausgabe	Gepäck
+7	🛅	Gepäckaufbewahrung	Gepäck Schließfach
+7	⚠	Warnung	Achtung Dreieck Vorsicht Warnschild
+7	🚸	Kinder überqueren die Straße	Kinder Kinder-queren-die-Straße-Schild Straßenschild Vorsicht
+7	⛔	Zutritt verboten	Einbahnstrasse Zutritt-verboten-Schild kein Zutritt keine Durchfahrt verboten
+7	🚫	Verboten	Kein-Zutritt-Zeichen Verbotszeichen kein zutritt
+7	🚳	Fahrräder verboten	Fahhrad Fahrrad-verboten-Schild Radfahren verboten verboten
+7	🚭	Rauchverbot	Rauchen verboten Zigarette
+7	🚯	Abfall verboten	Abfall Müll Müll-verboten-Zeichen verboten
+7	🚱	Kein Trinkwasser	Wasser kein Trinkwasser verboten verschmutzt
+7	🚷	Fußgänger verboten	Fußgänger-verboten-Schild verboten
+7	📵	Mobiltelefone verboten	Handy Mobiltelefon Verbot
+7	☢	Radioaktiv	radioaktiv
+7	☣	Biogefährdung	Zeichen
+7	⬆	Pfeil nach oben	Aufwärtspfeil Norden Pfeil aufwärts nach oben
+7	↗	Pfeil nach rechts oben	Nordosten Pfeil nach rechts oben
+7	➡	Pfeil nach rechts	Osten Pfeil Rechtspfeil nach rechts rechts
+7	↘	Pfeil nach rechts unten	Pfeil Südosten nach rechts unten
+7	⬇	Pfeil nach unten	Abwärtspfeil Pfeil Süden abwärts nach unten
+7	↙	Pfeil nach links unten	Pfeil nach links unten
+7	⬅	Pfeil nach links	Linkspfeil Pfeil Westen nach links
+7	↖	Pfeil nach links oben	Nordwesten Pfeil nach links oben
+7	↕	Pfeil nach oben und unten	Pfeil entgegengesetzt nach oben und unten
+7	↔	Pfeil nach links und rechts	Pfeil entgegengesetzt nach links und rechts
+7	↩	geschwungener Pfeil nach links	Geschwungener Pfeil nach links Pfeil geschwungen links nach links
+7	↪	geschwungener Pfeil nach rechts	Pfeil geschwungen nach rechts rechts umdrehen
+7	⤴	geschwungener Pfeil nach oben	Pfeil geschwungen nach oben oben
+7	⤵	geschwungener Pfeil nach unten	Pfeil geschwungen nach unten unten
+7	🔃	kreisförmige Pfeile im Uhrzeigersinn	Kreisförmige Pfeile im Uhrzeigersinn Pfeile im Uhrzeigersinn
+7	🔄	Pfeile gegen den Uhrzeigersinn	Kreisförmige Pfeile gegen den Uhrzeigersinn Pfeile gegen den Uhrzeigersinn kreisförmige Pfeile gegen den Uhrzeigersinn
+7	🔙	BACK-Pfeil	Pfeil links zurück
+7	🔚	END-Pfeil	Ende-Zeichen Pfeil links
+7	🔛	ON!-Pfeil	Ein-Zeichen Pfeil anschalten einschaltem rechts und links
+7	🔜	SOON-Pfeil	Bald-Zeichen Pfeil rechts
+7	🔝	TOP-Pfeil	Pfeil nach oben Top-Zeichen
+7	🛐	religiöse Stätte	Kultstätte Religion
+7	⚛	Atomzeichen	Atheist Atom
+7	🕉	om	Hinduismus Religion
+7	✡	Davidstern	Religion jüdisch
+7	☸	Dharma-Rad	Buddhismus Dharma
+7	☯	Yin und Yang	Daoismus Religion Yang Yin
+7	✝	lateinisches Kreuz	Christentum Kreuz Religion lateinisch römisch
+7	☦	orthodoxes Kreuz	Christentum Kreuz Religion orthodox
+7	☪	Hilal und Stern	Hilal Islam Muslim Religion Stern
+7	☮	Friedenszeichen	Friedensbewegung Friedenssymbol
+7	🕎	Menora	Leuchter Religion
+7	🔯	Hexagramm mit Punkt	Wahrsager
+7	🪯	Khanda	Deg Tegh Fateh Glaube Khalsa Khanda-Emblem Religion Schwert Sikh Sikhismus
+7	♈	Widder (Sternzeichen)	Sternzeichen Widder
+7	♉	Stier (Sternzeichen)	Horoskop Sternzeichen Stier
+7	♊	Zwillinge (Sternzeichen)	Horoskop Sternzeichen Zwilling Zwillinge
+7	♋	Krebs (Sternzeichen)	Krebs Sternzeichen
+7	♌	Löwe (Sternzeichen)	Horoskop Löwe Sternzeichen
+7	♍	Jungfrau (Sternzeichen)	Horoskop Jungfrau Sternzeichen
+7	♎	Waage (Sternzeichen)	Horoskop Sternzeichen Waage
+7	♏	Skorpion (Sternzeichen)	Horoskop Skorpion Sternzeichen
+7	♐	Schütze (Sternzeichen)	Schütze Sternzeichen
+7	♑	Steinbock (Sternzeichen)	Steinbock Sternzeichen
+7	♒	Wassermann (Sternzeichen)	Sternzeichen Wassermann
+7	♓	Fische (Sternzeichen)	Fische Horoskop Sternzeichen
+7	⛎	Schlangenträger	Schlagenträger Sternbild
+7	🔀	Zufallsmodus	Pfeile Richtung Verschlungene Pfeile nach rechts gekreuzt verschlungene Pfeile nach rechts
+7	🔁	Wiederholen	Pfeile im Uhrzeigersinn keycap tastenkappe wiederholen
+7	🔂	Titel wiederholen	Pfeile dasselbe wiederholen einmal im Uhrzeigersinn noch einmal wiederholen
+7	▶	Wiedergabe	Dreieck Pfeil abspielen rechts
+7	⏩	Doppelpfeile nach rechts	Doppelpfeil vorwärts weiter überspringen
+7	⏭	Nächster Titel	Doppelpfeil Dreieck nächster Titel vorwärts weiter
+7	⏯	Wiedergabe oder Pause	Dreieck Pause Pfeil Wiedergabe rechts
+7	◀	Pfeil zurück	Dreieck Pfeil links zurück
+7	⏪	Zurückspulen	Doppelpfeil Doppelpfeile nach links Dreieck Pfeil vorheriger Titel zurück
+7	⏮	Vorheriger Titel	Doppelpfeil Dreieck Pfeil vorheriger Titel zurück
+7	🔼	Aufwärts-Schaltfläche	Pfeil Schaltfläche aufwärts nach oben
+7	⏫	Doppelpfeile nach oben	Doppelpfeil Pfeil aufwärts doppelt nach oben
+7	🔽	Abwärts-Schaltfläche	Pfeil Schaltfläche abwärts nach unten
+7	⏬	Doppelpfeile nach unten	Doppelpfeil Pfeil doppelt abwärts nach unten
+7	⏸	Pause	Streifen Tastenkappe keycap vertikal
+7	⏹	Stopp	Aufnahme stoppen Quadrat Tastenkappe keycap
+7	⏺	Aufnehmen	Aufnahme Kreis Tastenkappe aufnehmen keycap
+7	⏏	Auswerfen	Auswurf Auswurftaste Medien auswerfen
+7	🎦	Kinosymbol	Film Filmkamera Filmkamera in blauem Quadrat Kino Unterhaltung
+7	🔅	Taste Dimmen	Helligkeit Schwache Helligkeit dimmen gedimmt schwache Helligkeit
+7	🔆	Heller-Taste	Helligkeit Starke Helligkeit heller starke Helligkeit
+7	📶	balkenförmige Signalstärkenanzeige	Balkenförmige Signalstärkenanzeige Empfang Mobilfunksignal Mobiltelefon Signalstärke
+7	🛜	WLAN	Computer Hotspot Internet Netzwerk Router Verbindung Wi-Fi drahtlos kabellos
+7	📳	Vibrationsmodus	Handy Kommunikation Mobiltelefon Symbol für Vibrationsalarm Vibration vibrieren
+7	📴	Mobiltelefon aus	Handy aus Mobiltelefon ausschalten
+7	♀	Frauensymbol	Frau Zeichen weiblich
+7	♂	Männersymbol	Mann Symbol Zeichen
+7	⚧	Transgender-Symbol	Symbol für Transgender Transgender
+7	✖	mal	Multiplikation Multiplikationszeichen abbrechen multiplizieren x ×
+7	➕	plus	+ Plus Pluszeichen addieren mathe
+7	➖	minus	- Mathe Minus Minuszeichen −
+7	➗	geteilt durch	Division Divisionszeichen Geteiltzeichen Mathe geteilt ÷
+7	🟰	Gleichheitszeichen extrafett	Gleichheit Gleichheitszeichen Mathematik Vergleichszeichen gleich ist gleich
+7	♾	Unendlichkeit	ewig grenzenlos unendlich
+7	‼	doppeltes Ausrufezeichen	Ausrufezeichen Doppeltes Ausrufezeichen Satzzeichen doppelt muss rot
+7	⁉	Ausrufe- und Fragezeichen	Ausrufezeichen Fragezeichen Satzzeichen rot
+7	❓	rotes Fragezeichen	Frage Fragezeichen Rotes Fragezeichen Satzzeichen rot warum wieso
+7	❔	weißes Fragezeichen	Frage Fragezeichen Satzzeichen warum weiß
+7	❕	weißes Ausrufezeichen	Ausrufezeichen Satzzeichen muss weiß
+7	❗	rotes Ausrufezeichen	! Ausrufezeichen Satzzeichen rot
+7	〰	Wellenlinie	Linie gewellt
+7	💱	Geldwechsel	Geld Wechsel Währung
+7	💲	Dollarzeichen extrafett	Dollar Dollar-Zeichen Geld Knete Moneten USD Währung bezahlen teuer
+7	⚕	Äskulapstab	Apotheke Arznei Asklepiosstab Medizin
+7	♻	Recycling-Symbol	Recycling grüne Punkt grüner Punkt
+7	⚜	Lilie	Fleur-de-Lis
+7	🔱	Dreizack	Anker Poseidon Triton
+7	📛	Namensschild	Schild
+7	🔰	japanisches Anfänger-Zeichen	Anfänger Japanisches Anfänger-Zeichen japanisches Symbol
+7	⭕	hohler roter Kreis	Großer Kreis Kreis großer Kreis o rot
+7	✅	weißes Häkchen	Weißes Häkchen abgehakt erledigt
+7	☑	abgehaktes Kästchen	Abstimmungsfeld Abstimmungsfeld mit Häkchen Feld Häkchen Kästchen Kästchen mit Häkchen Wahlurne ankreuz ✓
+7	✔	kräftiges Häkchen	Haken Häkchen abhaken erledigt fertig
+7	❌	Kreuzzeichen	Multiplikation Rotes Kreuz abbrechen durchgestrichen mal multiplizieren x
+7	❎	angekreuztes Kästchen	Feld Kreuz Kreuzsymbol im Quadrat Quadrat X angekreuztes Feld
+7	➰	Schleife	Schleife
+7	➿	Doppelschleife	Rechteck Schleife blau
+7	〽	Teilalternationszeichen	Zeichensetzung japanisch
+7	✳	achtzackiger Stern	* Quadrat Stern achtzackig grün
+7	✴	achtstrahliger Stern	* Stern
+7	❇	Funkeln	* Quadrat grün
+7	©	Copyright	C
+7	®	Registered-Trademark	Markenzeichen R
+7	™	Markenzeichen	TM Trademark
+7	🔟	Taste: 10	Taste
+7	🔠	Eingabesymbol lateinische Großbuchstaben	Buchstaben Eingabe Eingabesymbol Großbuchstaben abcd großschreiben lateinisch
+7	🔡	Eingabesymbol lateinische Kleinbuchstaben	Kleinbuchstaben lateinische Kleinbuchstaben
+7	🔢	Eingabesymbol Zahlen	1234 Eingabe Eingabesymbol Symbol Zahlen Ziffern
+7	🔣	Eingabesymbol Sonderzeichen	% & Eingabe Eingabesymbol Sonderzeichen Symbol Tastenkappe keycap ♪ 〒
+7	🔤	Eingabesymbol lateinische Buchstaben	Alphabet Buchstaben Eingabe Eingabesymbol Symbol abc lateinisch
+7	🅰	Großbuchstabe A in rotem Quadrat	Blut Blutgruppe Großbuchstabe a negativ positiv
+7	🆎	Großbuchstaben AB in rotem Quadrat	Blut Blutgruppe ab negativ positiv
+7	🅱	Großbuchstabe B in rotem Quadrat	Blut Blutgruppe Großbuchstabe b negativ positiv
+7	🆑	Großbuchstaben CL in rotem Quadrat	CL
+7	🆒	Wort „Cool“ in blauem Quadrat	Cool
+7	🆓	Wort „Free“ in blauem Quadrat	Free
+7	ℹ	Buchstabe „i“ in blauem Quadrat	Information i
+7	🆔	Großbuchstaben ID in lila Quadrat	ID
+7	Ⓜ	Buchstabe „M“ in Kreis	Buchstabe Großbuchstabe Kreis M eingekreist
+7	🆕	Wort „New“ in blauem Quadrat	Neu New
+7	🆖	Großbuchstaben NG in blauem Quadrat	NG
+7	🅾	Großbuchstabe O in rotem Quadrat	0 Blut Blutgruppe Großbuchstabe O negativ positiv
+7	🆗	Großbuchstaben OK in blauem Quadrat	Großbuchstaben OK Taste Tastenkappe keycap okay
+7	🅿	Großbuchstabe P in blauem Quadrat	Großbuchstabe P Parkplatz Taste parken
+7	🆘	SOS-Zeichen	Hilfe SOS
+7	🆙	Schriftzug „UP!“ im blauen Quadrat	Keycap Taste Tastenkappe UP UP!
+7	🆚	Schriftzug VS in orangem Quadrat	Taste VS gegen versus
+7	🈁	Schriftzeichen „koko“	japanisches Schriftzeichen „koko“
+7	🈂	Schriftzeichen „sa“	japanisches Schriftzeichen „sa“
+7	🈷	Schriftzeichen für „Monatsbetrag“	Monatsbetrag Mond Schriftzeichen Taste japanisch monatlich
+7	🈶	Schriftzeichen für „nicht gratis“	Schriftzeichen Taste berechnen existieren japanisch nicht gratis
+7	🈯	Schriftzeichen für „reserviert“	Finger Schriftzeichen für „Finger“ japanisches Schriftzeichen reserviert
+7	🉐	Schriftzeichen für „Schnäppchen“	Schnäppchen Schriftzeichen für „Vorteil“ Vorteil japanisches Schriftzeichen
+7	🈹	Schriftzeichen für „Rabatt“	Rabatt Schriftzeichen für „teilen“ japanisches Schriftzeichen teilen
+7	🈚	Schriftzeichen für „gratis“	Schriftzeichen für „Verhandlung“ Verhandlung gratis japanisches Schriftzeichen
+7	🈲	Schriftzeichen für „verbieten“	Kanji japanisches Schriftzeichen verbieten
+7	🉑	Schriftzeichen für „akzeptieren“	Schriftzeichen akzeptieren japanisch
+7	🈸	Schriftzeichen für „anwenden“	anwenden chinesisches Schriftzeichen japanisches Schriftzeichen
+7	🈴	Schriftzeichen für „Note zum Bestehen“	Schriftzeichen für „zusammen“ bestanden bestehen chinesisches Schriftzeichen japanisches Schriftzeichen zusammen
+7	🈳	Schriftzeichen für „Zimmer frei“	Schriftzeichen für „leer“ Zimmer frei chinesisches Schriftzeichen japanisches Schriftzeichen leer
+7	㊗	Schriftzeichen für „Gratulation“	Gratulation chinesisches Schriftzeichen japanisches Schriftzeichen
+7	㊙	Schriftzeichen für „Geheimnis“	Geheimnis Japanisches Schriftzeichen chinesisches Schriftzeichen japanisches Schriftzeichen
+7	🈺	Schriftzeichen für „Geöffnet“	Betrieb Schriftzeichen für „Betrieb“ chinesisches Schriftzeichen geöffnet japanisches Schriftzeichen
+7	🈵	Schriftzeichen für „Kein Zimmer frei“	Fülle Kanji Schriftzeichen für „Fülle“ belegt besetzt chinesisches Schriftzeichen japanisches Schriftzeichen kein Zimmer frei
+7	🔴	roter Punkt	Ball Punkt rot
+7	🟠	oranger Punkt	Form Kreis Punkt orange orange Scheibe oranger Kreis
+7	🟡	gelber Punkt	Form Kreis Punkt Scheibe gelb gelbe Scheibe gelber Kreis
+7	🟢	grüner Punkt	Form Kreis Punkt grün grüne Scheibe grüner Kreis
+7	🔵	blauer Punkt	Ball Großer blauer Kreis Kreis Punkt blau
+7	🟣	lila Punkt	Form Kreis Punkt Scheibe lila violett
+7	🟤	brauner Punkt	Form Kreis Punkt braun braune Scheibe brauner Kreis
+7	⚫	schwarzer Punkt	Ball Großer schwarzer Kreis Kreis Punkt rund schwarz
+7	⚪	weißer Punkt	Ball Großer weißer Kreis Kreis Punkt weiß
+7	🟥	rotes Quadrat	Form Quadrat Viereck rot rotes Viereck
+7	🟧	oranges Quadrat	Form Quadrat Viereck orange oranges Viereck
+7	🟨	gelbes Quadrat	Form Quadrat Viereck gelb gelbes Viereck
+7	🟩	grünes Quadrat	Form Quadrat Viereck grün grünes Viereck
+7	🟦	blaues Quadrat	Form Quadrat Viereck blau blaues Viereck
+7	🟪	lila Quadrat	Form Quadrat Viereck lila violett
+7	🟫	braunes Quadrat	Form Quadrat Viereck braun braunes Viereck
+7	⬛	großes schwarzes Quadrat	Großes schwarzes Quadrat Quadrat schwarz
+7	⬜	großes weißes Quadrat	Großes weißes Quadrat Quadrat weiß
+7	◼	mittelgroßes schwarzes Quadrat	Mittelgroßes schwarzes Quadrat Quadrat schwarz
+7	◻	mittelgroßes weißes Quadrat	Quadrat weiß
+7	◾	mittelkleines schwarzes Quadrat	Mittelkleines schwarzes Quadrat Quadrat schwarz
+7	◽	mittelkleines weißes Quadrat	Mittelkleines weißes Quadrat Quadrat geometrisch weiß
+7	▪	kleines schwarzes Quadrat	Kleines schwarzes Quadrat Punkt Quadrat schwarz
+7	▫	kleines weißes Quadrat	Kleines weißes Quadrat Quadrat weiß
+7	🔶	große orangefarbene Raute	Große orangefarbene Raute Raute orangefarben
+7	🔷	große blaue Raute	Große blaue Raute Raute blau
+7	🔸	kleine orangefarbene Raute	Kleine orangefarbene Raute Raute orangefarben
+7	🔹	kleine blaue Raute	Kleine blaue Raute Raute blau
+7	🔺	rotes Dreieck mit der Spitze nach oben	Dreieck Rotes Dreieck mit Spitze oben aufwärts rot
+7	🔻	rotes Dreieck mit der Spitze nach unten	Dreieck abwärts rot
+7	💠	Rautenform mit Punkt	Diamant Rautenform mit Punkt
+7	🔘	Optionsfeld	Schaltfläche
+7	🔳	weiße quadratische Schaltfläche	Quadrat Schaltfläche Weiße quadratische Schaltfläche quadratisch weiß
+7	🔲	schwarze quadratische Schaltfläche	Schaltfläche Schwarze quadratische Schaltfläche quadratisch schwarz

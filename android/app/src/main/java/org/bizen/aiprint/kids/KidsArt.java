@@ -16,6 +16,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
+import org.bizen.aiprint.R;
 import org.bizen.aiprint.doc.BlockRenderer;
 import org.bizen.aiprint.printer.MonoImage;
 
@@ -29,11 +30,13 @@ public final class KidsArt {
     static final int GRID = 10;
     private static Typeface icons;
 
+    private final Context context;
     private final Typeface font;
     private final int width;
 
     public KidsArt(Context c, int width) {
         this.width = width;
+        context = c;
         font = iconFont(c);
     }
 
@@ -143,7 +146,7 @@ public final class KidsArt {
         p.frame(8, 8, 568, 692, 40, 7);
         p.frame(22, 22, 554, 678, 30, 2.5f);
         p.icon(icon, W / 2f, 300, 440);
-        p.text(caption, W / 2f, 625, 62, 480, true);
+        p.text(Names.of(context, caption), W / 2f, 625, 62, 480, true);
         return p.ink();
     }
 
@@ -270,7 +273,7 @@ public final class KidsArt {
         carve(right, down, new Random(seed));
         float cell = 548f / cols, x0 = 14, y0 = 190;
         Page p = new Page(Math.round(y0 + rows * cell + 140));
-        p.text(hint, W / 2f, 40, 32, 550, false);
+        p.text(Names.of(context, hint), W / 2f, 40, 32, 550, false);
         p.icon(from, x0 + cell / 2 + 30, 122, 104);
         p.icon(to, x0 + 548 - cell / 2 - 30, y0 + rows * cell + 72, 104);
         Paint wall = stroke(level == 0 ? 7 : 5);
@@ -324,7 +327,7 @@ public final class KidsArt {
         char[][] grid = new char[size][size];
         List<Catalog.Drawing> hidden = hide(theme, grid, r);
         Page p = new Page(700 + 62 * ((hidden.size() + 1) / 2));
-        p.text("Mots mêlés : " + theme.name, W / 2f, 44, 38, 550, true);
+        p.text(context.getString(R.string.page_search, Names.of(context, theme.name)), W / 2f, 44, 38, 550, true);
         float cell = 55, x0 = 13, y0 = 70;
         p.frame(x0, y0, x0 + size * cell, y0 + size * cell, 18, 5);
         for (int y = 0; y < size; y++)
@@ -333,25 +336,33 @@ public final class KidsArt {
         for (int i = 0; i < hidden.size(); i++) {
             float x = i % 2 == 0 ? 0 : W / 2f, y = 665 + 62 * (i / 2);
             p.icon(hidden.get(i).icon, x + 36, y + 14, 50);
-            p.text(letters(hidden.get(i).name), x + 172, y + 25, 30, 205, false);
+            p.text(letters(Names.of(context, hidden.get(i).name)), x + 172, y + 25, 30, 205, false);
         }
         return p.ink();
     }
 
-    static boolean canHide(String name, int size) {
+    private boolean canHide(Catalog.Drawing d) {
+        String name = Names.of(context, d.name);
         int n = letters(name).length();
-        return name.matches("\\p{L}+") && n >= 3 && n <= size;
+        return name.matches("\\p{L}+") && n >= 3 && n <= GRID;
+    }
+
+    /** Vrai si le thème a au moins six noms d'un seul mot à cacher dans une grille. */
+    public boolean hasWordSearch(Catalog.Theme theme) {
+        int n = 0;
+        for (Catalog.Drawing d : theme.drawings) if (canHide(d)) n++;
+        return n >= 6;
     }
 
     /** Place les mots, puis complète. Rend les mots réellement placés. */
-    static List<Catalog.Drawing> hide(Catalog.Theme theme, char[][] grid, Random r) {
+    private List<Catalog.Drawing> hide(Catalog.Theme theme, char[][] grid, Random r) {
         int size = grid.length;
         List<Catalog.Drawing> pool = new ArrayList<>(java.util.Arrays.asList(theme.drawings)), placed = new ArrayList<>();
         Collections.shuffle(pool, r);
         int[][] ways = {{1, 0}, {0, 1}, {1, 1}};
         for (Catalog.Drawing d : pool) {
-            String word = letters(d.name);
-            if (placed.size() == 6 || !canHide(d.name, size)) continue;
+            String word = letters(Names.of(context, d.name));
+            if (placed.size() == 6 || !canHide(d)) continue;
             for (int attempt = 0; attempt < 200; attempt++) {
                 int[] way = ways[r.nextInt(3)];
                 int x = r.nextInt(size), y = r.nextInt(size), i = 0;
@@ -373,10 +384,13 @@ public final class KidsArt {
         return placed;
     }
 
-    /** Majuscules sans accent ; les espaces et tirets disparaissent. */
+    /** Majuscules sans accent, sauf les lettres à part entière de l'allemand et de l'espagnol. */
     static String letters(String s) {
-        return Normalizer.normalize(s.replace("œ", "oe").replace("Œ", "OE"), Normalizer.Form.NFD)
-                .replaceAll("[^A-Za-z]", "").toUpperCase(Locale.ROOT);
+        StringBuilder out = new StringBuilder();
+        for (char c : s.toUpperCase(Locale.ROOT).replace("Œ", "OE").toCharArray()) // ß devient SS
+            out.append("ÄÖÜÑ".indexOf(c) >= 0 ? String.valueOf(c)
+                    : Normalizer.normalize(String.valueOf(c), Normalizer.Form.NFD).replaceAll("[^A-Z]", ""));
+        return out.toString();
     }
 
     /** Six paires de cartes à découper. */
@@ -388,7 +402,7 @@ public final class KidsArt {
         cards.addAll(pool.subList(0, 6));
         Collections.shuffle(cards, r);
         Page p = new Page(60 + 4 * 192);
-        p.text("Memory : découpe les cartes", W / 2f, 40, 34, 550, true);
+        p.text(context.getString(R.string.page_memory), W / 2f, 40, 34, 550, true);
         for (int i = 0; i < 12; i++) p.icon(cards.get(i).icon, 96 + 192 * (i % 3), 156 + 192 * (i / 3), 146);
         for (int i = 0; i <= 4; i++) p.cut(2, 60 + 192 * i - (i == 4 ? 3 : 0), W - 2, 60 + 192 * i - (i == 4 ? 3 : 0));
         for (int i = 0; i <= 3; i++) p.cut(i == 0 ? 2 : i == 3 ? W - 2 : 192 * i, 60, i == 0 ? 2 : i == 3 ? W - 2 : 192 * i, 826);
@@ -398,7 +412,7 @@ public final class KidsArt {
     /** Quatre grilles de morpion. */
     public MonoImage ticTacToe() {
         Page p = new Page(630);
-        p.text("Morpion", W / 2f, 44, 42, 400, true);
+        p.text(context.getString(R.string.page_tictactoe), W / 2f, 44, 42, 400, true);
         Paint line = stroke(6);
         for (int g = 0; g < 4; g++) {
             float x = 24 + 288 * (g % 2), y = 80 + 280 * (g / 2), s = 80;
@@ -413,8 +427,8 @@ public final class KidsArt {
     /** Grille de points : chacun son tour trace un trait, qui ferme un carré le gagne. */
     public MonoImage dots() {
         Page p = new Page(700);
-        p.text("Les petits carrés", W / 2f, 44, 42, 500, true);
-        p.text("Trace un trait chacun ton tour. Qui ferme un carré le gagne !", W / 2f, 86, 24, 560, false);
+        p.text(context.getString(R.string.page_dots), W / 2f, 44, 42, 500, true);
+        p.text(context.getString(R.string.page_dots_rule), W / 2f, 86, 24, 560, false);
         for (int y = 0; y < 9; y++)
             for (int x = 0; x < 9; x++) p.c.drawCircle(32 + 64 * x, 140 + 64 * y, 6, fill());
         return p.ink();
@@ -434,7 +448,7 @@ public final class KidsArt {
         Page p = new Page(760);
         p.frame(6, 6, 570, 754, 44, 8);
         p.frame(24, 24, 552, 736, 32, 3);
-        p.text("Chambre de", W / 2f, 110, 54, 480, false);
+        p.text(context.getString(R.string.page_room), W / 2f, 110, 54, 480, false);
         p.text(name, W / 2f, 235, 120, 490, true);
         p.icon(icon, W / 2f, 495, 410);
         return p.ink();
@@ -457,21 +471,21 @@ public final class KidsArt {
         p.frame(6, 6, 570, 934, 30, 9);
         p.frame(24, 24, 552, 916, 20, 3);
         for (int i = 0; i < 4; i++) p.icon(Catalog.STAR, i % 2 == 0 ? 70 : 506, i < 2 ? 72 : 868, 56);
-        p.text("DIPLÔME", W / 2f, 108, 74, 350, true);
+        p.text(context.getString(R.string.page_diploma), W / 2f, 108, 74, 350, true);
         p.icon(icon, W / 2f, 295, 280);
-        p.text(title, W / 2f, 520, 58, 490, true);
-        p.text("décerné à", W / 2f, 590, 36, 480, false);
+        p.text(Names.of(context, title), W / 2f, 520, 58, 490, true);
+        p.text(context.getString(R.string.page_awarded), W / 2f, 590, 36, 480, false);
         if (name.isEmpty()) p.cut(100, 690, 476, 690);
         else p.text(name, W / 2f, 690, 92, 470, true);
-        p.text("Bravo !", W / 2f, 780, 50, 480, true);
-        p.text("Le", 150, 868, 32, 60, false);
+        p.text(context.getResources().getStringArray(R.array.page_praise)[0], W / 2f, 780, 50, 480, true);
+        p.text(context.getString(R.string.page_date), 140, 868, 32, 80, false);
         p.cut(185, 872, 430, 872);
         return p.ink();
     }
 
     /** Six bons points à découper. */
     public MonoImage rewards(long seed) {
-        String[] words = {"Bravo !", "Super !", "Génial !", "Champion !", "Magnifique !", "Très bien !"};
+        String[] words = context.getResources().getStringArray(R.array.page_praise);
         Random r = new Random(seed);
         Catalog.Drawing[] pool = Catalog.THEMES[r.nextInt(Catalog.THEMES.length)].drawings;
         int start = r.nextInt(pool.length);
@@ -500,7 +514,7 @@ public final class KidsArt {
             p.icon(pool.get(i).icon, W / 2f, 255 + 300 * i, 250);
             if (i < 3) for (int d = -1; d < 2; d++) p.c.drawCircle(W / 2f + 40 * d, 405 + 300 * i, 7, fill());
         }
-        p.text(name.isEmpty() ? "Je lis !" : name, W / 2f, 1420, 80, 370, true);
+        p.text(name.isEmpty() ? context.getString(R.string.page_reading) : name, W / 2f, 1420, 80, 370, true);
         return p.ink();
     }
 }

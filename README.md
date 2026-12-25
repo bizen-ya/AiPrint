@@ -9,19 +9,21 @@ Une application Android sans publicité pour la mini-imprimante thermique Phomem
 | `deploy/` | Installation du service avec Podman et httpd |
 | `tests/` | Tests du service |
 
+L'application parle français, anglais, allemand, espagnol et italien.
+
 ## Le mode enfant
 
 Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
 
 - des dessins par thème, des rosaces à colorier, des labyrinthes, des jeux, des étiquettes, des diplômes et des marque-pages, tous disponibles sans connexion
 - des mots illustrés à combiner, que le service dessine. Aucun texte libre ne part au serveur
-- une multiplication à résoudre pour en sortir
+- un bouton « Mode normal » pour en sortir ; l'application se rouvre dans le dernier mode utilisé
 
-Thèmes et mots se trouvent dans [`Catalog.java`](android/app/src/main/java/org/bizen/aiprint/kids/Catalog.java). Après avoir ajouté une icône, relancez `android/tools/police.py`.
+Thèmes et mots se trouvent dans [`Catalog.java`](android/app/src/main/java/org/bizen/aiprint/kids/Catalog.java). Après avoir ajouté un mot, traduisez-le dans [`enfant.tsv`](android/app/src/main/assets/enfant.tsv) ; après une icône, relancez `android/tools/police.py`.
 
 ## Le mode création
 
-Une page libre où l'on pose des icônes et des textes, à déplacer, agrandir et tourner au doigt : 1 366 icônes avec recherche en français, 24 polices décoratives, des cadres. Sans connexion. `android/tools/police.py` prépare les icônes et les polices.
+Une page libre où l'on pose des icônes et des textes, à déplacer, agrandir et tourner au doigt : 1 366 icônes avec recherche, 24 polices décoratives, des cadres. Sans connexion. `android/tools/police.py` prépare les icônes et les polices.
 
 ## Le service de vignettes
 
@@ -67,6 +69,11 @@ Le service n'écoute que sur `127.0.0.1:8091` et ne fait pas de HTTPS. [`deploy/
 | `AIPRINT_TIMEOUT` | `1800` | Durée maximale d'une image, en secondes |
 | `AIPRINT_MAX_QUEUE` | `10` | Images en attente au maximum |
 | `AIPRINT_KEEP_MINUTES` | `1440` | Durée de conservation d'une image |
+| `AIPRINT_MIN_FREE_GB` | `6.5` | Mémoire libre exigée avant de commencer un dessin, en Gio |
+| `AIPRINT_MAX_GPU_BUSY` | `40` | Occupation du GPU tolérée avant de commencer, en % |
+| `AIPRINT_PATIENCE` | `1800` | Attente maximale d'une machine libre, en secondes |
+
+Si d'autres services partagent la machine, AiPrint attend qu'ils aient fini avant de dessiner.
 
 ### Tester
 
@@ -77,4 +84,4 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt httpx
 
 ## Crédits
 
-[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0), [Noto Emoji](https://github.com/googlefonts/noto-emoji) (licence SIL OFL 1.1), noms français des icônes : [Emojibase](https://emojibase.dev) (licence MIT). Les polices décoratives viennent de Google Fonts ; leurs licences sont dans [`licences.txt`](android/app/src/main/assets/polices/licences.txt).
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0), [Noto Emoji](https://github.com/googlefonts/noto-emoji) (licence SIL OFL 1.1), noms des icônes : [Emojibase](https://emojibase.dev) (licence MIT). Les polices décoratives viennent de Google Fonts ; leurs licences sont dans [`licences.txt`](android/app/src/main/assets/polices/licences.txt).

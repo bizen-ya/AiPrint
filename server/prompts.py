@@ -31,8 +31,9 @@ CHARACTERS = {
     "pirate": ("a cheerful cartoon pirate with a pirate hat and a small parrot on the shoulder", KEEP),
     "astronaute": ("a cheerful cartoon astronaut in a space suit with an open helmet, a few stars around", KEEP),
     "robot": (
-        "a friendly cartoon robot. The head is a metal robot head with round lamp eyes, bolts and an antenna, no human skin",
-        "Keep only the pose, the shape of the hair as metal parts, and the glasses if there are any.",
+        "a cute cartoon toy robot, entirely made of metal. The head is a rounded metal box with two big round lamp eyes, "
+        "a small speaker grille instead of a mouth, no nose, bolts and one antenna",
+        "Keep only the glasses if there are any, and suggest the hair with a few curly metal springs.",
     ),
     "magicien": ("a cheerful cartoon wizard with a pointed hat, a robe and a magic wand", KEEP),
 }
