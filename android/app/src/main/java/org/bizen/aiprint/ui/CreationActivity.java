@@ -1,6 +1,5 @@
 package org.bizen.aiprint.ui;
 
-import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
@@ -39,7 +38,7 @@ import org.bizen.aiprint.creation.IconIndex;
 import org.bizen.aiprint.printer.MonoImage;
 
 /** Mode créatif : icônes et textes posés librement sur une page. */
-public final class CreationActivity extends Activity implements PageView.Listener, PrintFlow.Host {
+public final class CreationActivity extends LocalizedActivity implements PageView.Listener, PrintFlow.Host {
     /** Présent quand l'écran est ouvert depuis le mode enfant, qui garde sa propre page. */
     static final String FROM_KIDS = "enfant";
     private static final int MAX_UNDO = 40, MAX_ELEMENTS = 80;

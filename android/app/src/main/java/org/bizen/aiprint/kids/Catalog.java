@@ -1,9 +1,14 @@
 package org.bizen.aiprint.kids;
 
+import android.content.Context;
 import java.util.List;
 import java.util.Locale;
+import org.bizen.aiprint.R;
 
-/** Contenu du mode enfant : thèmes de dessins et mots à combiner. Les icônes viennent de Noto Emoji. */
+/**
+ * Contenu du mode enfant : thèmes de dessins et mots à combiner. Les icônes viennent de Noto Emoji.
+ * Chaque texte français doit avoir ses traductions dans assets/enfant.tsv.
+ */
 public final class Catalog {
     private Catalog() {}
 
@@ -27,13 +32,6 @@ public final class Catalog {
             this.name = name;
             drawings = new Drawing[specs.length];
             for (int i = 0; i < specs.length; i++) drawings[i] = new Drawing(specs[i]);
-        }
-
-        /** Vrai si le thème a au moins six noms d'un seul mot à cacher dans une grille. */
-        public boolean hasWordSearch() {
-            int n = 0;
-            for (Drawing d : drawings) if (KidsArt.canHide(d.name, KidsArt.GRID)) n++;
-            return n >= 6;
         }
     }
 
@@ -165,33 +163,35 @@ public final class Catalog {
             DIPLOMA = "🏆", BOOKMARK = "📖", DOOR = "🚪", NOTEBOOK = "📒", SEARCH = "🔍", MEMORY = "🧠", STAR = "🌟";
 
     /** Phrase lue par l'enfant : « Un dragon et un chat en pirate, sur la lune, avec un gâteau ». */
-    public static String sentence(List<Word> who, Word how, Word where, List<Word> with) {
-        return capital(join(who, how, where, with, false));
+    public static String sentence(Context c, List<Word> who, Word how, Word where, List<Word> with) {
+        String s = join(c, who, how, where, with);
+        return s.substring(0, 1).toUpperCase(Locale.ROOT) + s.substring(1);
     }
 
-    /** La même phrase en anglais, pour le dessinateur. */
+    /** La même phrase en anglais, plus détaillée, pour le dessinateur du serveur. */
     public static String request(List<Word> who, Word how, Word where, List<Word> with) {
-        return join(who, how, where, with, true);
+        return join(null, who, how, where, with);
     }
 
-    private static String join(List<Word> who, Word how, Word where, List<Word> with, boolean english) {
-        StringBuilder s = new StringBuilder(list(who, english));
-        if (how != null) s.append(' ').append(english ? how.english : how.french);
-        if (where != null) s.append(", ").append(english ? where.english : where.french);
-        if (!with.isEmpty()) s.append(english ? ", with " : ", avec ").append(list(with, english));
+    /** Sans contexte, donne la phrase destinée au dessinateur. */
+    private static String join(Context c, List<Word> who, Word how, Word where, List<Word> with) {
+        StringBuilder s = new StringBuilder(list(c, who));
+        if (how != null) s.append(' ').append(word(c, how));
+        if (where != null) s.append(", ").append(word(c, where));
+        if (!with.isEmpty()) s.append(c == null ? ", with " : c.getString(R.string.word_with)).append(list(c, with));
         return s.toString();
     }
 
-    private static String list(List<Word> words, boolean english) {
+    private static String list(Context c, List<Word> words) {
         StringBuilder s = new StringBuilder();
         for (Word w : words) {
-            if (s.length() > 0) s.append(english ? " and " : " et ");
-            s.append(english ? w.english : w.french);
+            if (s.length() > 0) s.append(c == null ? " and " : c.getString(R.string.word_and));
+            s.append(word(c, w));
         }
         return s.toString();
     }
 
-    private static String capital(String s) { return s.substring(0, 1).toUpperCase(Locale.FRENCH) + s.substring(1); }
+    private static String word(Context c, Word w) { return c == null ? w.english : Names.of(c, w.french); }
 
     private static Drawing[] make(String... specs) {
         Drawing[] d = new Drawing[specs.length];

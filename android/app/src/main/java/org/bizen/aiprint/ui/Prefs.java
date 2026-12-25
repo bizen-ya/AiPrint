@@ -26,6 +26,10 @@ final class Prefs {
         p.edit().putString("address", address).putString("model", model.id).apply();
     }
 
+    /** Langue choisie à la main (« fr », « en »…), ou null pour suivre l'appareil. */
+    String language() { return p.getString("language", null); }
+    void setLanguage(String v) { p.edit().putString("language", v).commit(); }
+
     int feedLines() { return p.getInt("feed", 4); }
     void setFeedLines(int v) { p.edit().putInt("feed", v).apply(); }
 

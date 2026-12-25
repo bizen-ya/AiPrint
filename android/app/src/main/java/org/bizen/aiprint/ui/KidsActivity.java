@@ -1,6 +1,5 @@
 package org.bizen.aiprint.ui;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -36,10 +35,11 @@ import org.bizen.aiprint.ia.DrawingClient;
 import org.bizen.aiprint.kids.Catalog;
 import org.bizen.aiprint.kids.Gallery;
 import org.bizen.aiprint.kids.KidsArt;
+import org.bizen.aiprint.kids.Names;
 import org.bizen.aiprint.printer.MonoImage;
 
 /** Mode enfant : des dessins à choisir, des mots à combiner, et rien à régler. */
-public final class KidsActivity extends Activity implements PrintFlow.Host, Vignettes.Host {
+public final class KidsActivity extends LocalizedActivity implements PrintFlow.Host, Vignettes.Host {
     private static final int INK = 0xFF1B1D22;
     private static final int[] PASTELS = {0xFFFFD9A8, 0xFFBFE8C4, 0xFFB9DCF7, 0xFFF9C9DD, 0xFFFFEB9C, 0xFFD6CCF5, 0xFFB5E9E3};
 
@@ -374,14 +374,16 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
         };
     }
 
+    private String name(String french) { return Names.of(this, french); }
+
     private static int pastel(int i) { return PASTELS[i % PASTELS.length]; }
 
     private Screen drawings(final Catalog.Theme theme) {
-        return new Screen(theme.name) {
+        return new Screen(name(theme.name)) {
             @Override View build() {
                 List<View> tiles = new ArrayList<>();
                 for (final Catalog.Drawing d : theme.drawings)
-                    tiles.add(tile(d.icon, d.name, pastel(tiles.size()), 60, new View.OnClickListener() {
+                    tiles.add(tile(d.icon, name(d.name), pastel(tiles.size()), 60, new View.OnClickListener() {
                         @Override public void onClick(View v) { open(drawing(d)); }
                     }));
                 return scrolling(grid(tiles, 130));
@@ -434,6 +436,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
         return new Screen(getString(R.string.kids_games)) {
             @Override View build() {
                 List<View> tiles = new ArrayList<>();
+                KidsArt art = new KidsArt(KidsActivity.this, 192);
                 Sheet morpion = new Sheet() {
                     @Override MonoImage draw(KidsArt a, long seed) { return a.ticTacToe(); }
                 };
@@ -445,13 +448,13 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
                 dots.varies = false;
                 tiles.add(item(Catalog.GAMES, getString(R.string.kids_dots), pastel(1), dots));
                 for (final Catalog.Theme t : Catalog.THEMES) {
-                    if (!t.hasWordSearch()) continue;
-                    tiles.add(item(Catalog.SEARCH, getString(R.string.kids_search, t.name), pastel(2), new Sheet() {
+                    if (!art.hasWordSearch(t)) continue;
+                    tiles.add(item(Catalog.SEARCH, getString(R.string.kids_search, name(t.name)), pastel(2), new Sheet() {
                         @Override MonoImage draw(KidsArt a, long seed) { return a.wordSearch(t, seed); }
                     }));
                 }
                 for (final Catalog.Theme t : Catalog.THEMES)
-                    tiles.add(item(t.icon, getString(R.string.kids_memory, t.name), pastel(3), new Sheet() {
+                    tiles.add(item(t.icon, getString(R.string.kids_memory, name(t.name)), pastel(3), new Sheet() {
                         @Override MonoImage draw(KidsArt a, long seed) { return a.memory(t, seed); }
                     }));
                 return scrolling(grid(tiles, 150));
@@ -537,7 +540,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
                         @Override MonoImage draw(KidsArt a, long seed) { return a.diploma(d.icon, d.name, prefs.kidName()); }
                     };
                     s.varies = false;
-                    tiles.add(item(d.icon, d.name, pastel(tiles.size()), s));
+                    tiles.add(item(d.icon, name(d.name), pastel(tiles.size()), s));
                 }
                 return scrolling(nameButton(), grid(tiles, 150));
             }
@@ -549,7 +552,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
             @Override View build() {
                 List<View> tiles = new ArrayList<>();
                 for (final Catalog.Theme t : Catalog.THEMES)
-                    tiles.add(item(t.icon, t.name, pastel(tiles.size()), new Sheet() {
+                    tiles.add(item(t.icon, name(t.name), pastel(tiles.size()), new Sheet() {
                         @Override MonoImage draw(KidsArt a, long seed) { return a.bookmark(t, prefs.kidName(), seed); }
                     }));
                 return scrolling(nameButton(), grid(tiles, 150));
@@ -593,7 +596,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
             }
         };
         s.varies = false;
-        return preview(d.name, s, format);
+        return preview(name(d.name), s, format);
     }
 
     private Screen preview(String name, Sheet sheet) { return preview(name, sheet, null); }
@@ -752,7 +755,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
             private View group(Catalog.Word[] words, final int kind) {
                 List<View> mine = new ArrayList<>();
                 for (final Catalog.Word w : words) {
-                    View t = tile(w.icon, w.french, pastel(kind), 48, new View.OnClickListener() {
+                    View t = tile(w.icon, name(w.french), pastel(kind), 48, new View.OnClickListener() {
                         @Override public void onClick(View v) {
                             choose(w, kind);
                             refresh();
@@ -830,7 +833,7 @@ public final class KidsActivity extends Activity implements PrintFlow.Host, Vign
 
     private Catalog.Word pick(Catalog.Word[] from) { return from[random.nextInt(from.length)]; }
 
-    private String sentence() { return Catalog.sentence(who, how, where, with); }
+    private String sentence() { return Catalog.sentence(this, who, how, where, with); }
 
     private void drawWords() {
         if (who.isEmpty()) return;

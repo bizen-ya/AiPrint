@@ -9,6 +9,8 @@ Une application Android sans publicité pour la mini-imprimante thermique Phomem
 | `deploy/` | Installation du service avec Podman et httpd |
 | `tests/` | Tests du service |
 
+L'application parle français, anglais, allemand, espagnol et italien.
+
 ## Le mode enfant
 
 Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
@@ -17,11 +19,11 @@ Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
 - des mots illustrés à combiner, que le service dessine. Aucun texte libre ne part au serveur
 - un bouton « Mode normal » pour en sortir ; l'application se rouvre dans le dernier mode utilisé
 
-Thèmes et mots se trouvent dans [`Catalog.java`](android/app/src/main/java/org/bizen/aiprint/kids/Catalog.java). Après avoir ajouté une icône, relancez `android/tools/police.py`.
+Thèmes et mots se trouvent dans [`Catalog.java`](android/app/src/main/java/org/bizen/aiprint/kids/Catalog.java). Après avoir ajouté un mot, traduisez-le dans [`enfant.tsv`](android/app/src/main/assets/enfant.tsv) ; après une icône, relancez `android/tools/police.py`.
 
 ## Le mode création
 
-Une page libre où l'on pose des icônes et des textes, à déplacer, agrandir et tourner au doigt : 1 366 icônes avec recherche en français, 24 polices décoratives, des cadres. Sans connexion. `android/tools/police.py` prépare les icônes et les polices.
+Une page libre où l'on pose des icônes et des textes, à déplacer, agrandir et tourner au doigt : 1 366 icônes avec recherche, 24 polices décoratives, des cadres. Sans connexion. `android/tools/police.py` prépare les icônes et les polices.
 
 ## Le service de vignettes
 
@@ -82,4 +84,4 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt httpx
 
 ## Crédits
 
-[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0), [Noto Emoji](https://github.com/googlefonts/noto-emoji) (licence SIL OFL 1.1), noms français des icônes : [Emojibase](https://emojibase.dev) (licence MIT). Les polices décoratives viennent de Google Fonts ; leurs licences sont dans [`licences.txt`](android/app/src/main/assets/polices/licences.txt).
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) de Black Forest Labs et [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B) (licence Apache 2.0), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) (licence MIT), [ZXing](https://github.com/zxing/zxing) (licence Apache 2.0), [Noto Emoji](https://github.com/googlefonts/noto-emoji) (licence SIL OFL 1.1), noms des icônes : [Emojibase](https://emojibase.dev) (licence MIT). Les polices décoratives viennent de Google Fonts ; leurs licences sont dans [`licences.txt`](android/app/src/main/assets/polices/licences.txt).
