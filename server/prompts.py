@@ -13,6 +13,13 @@ FRESCO = (
     "different, with medium-sized scenery between them. Cheerful, gentle, for young children. "
     "No large empty area, no tiny details. " + PAPER
 )
+# Un seul thème : mieux rempli ainsi. Avec deux thèmes, cette consigne laisse un personnage vide au milieu.
+FRESCO_ONE = (
+    "One continuous landscape filled evenly from the left edge to the right edge, including the middle. Six to eight large "
+    "friendly characters stand at regular intervals, one of them right in the center, each clearly recognizable, with a "
+    "complete simple body and two matching eyes, each doing something different, with medium-sized scenery between them. "
+    "Cheerful, gentle, for young children. No empty gap, no tiny details, no solid black areas. " + PAPER
+)
 
 STYLES = {
     "trait": ("Simple black and white line art, clean bold uniform outlines, coloring book page, no shading, no gray, no color.", SUBJECT),
@@ -65,4 +72,6 @@ def character(style: str, seed: int) -> str:
 
 def build(description: str, style: str) -> str:
     look, rules = STYLES[style]
+    if style == "fresque" and not description.startswith("on the left, "):  # voir Fresco.request dans l'application
+        rules = FRESCO_ONE
     return f"{look} Subject: {description.strip()}. {rules}"

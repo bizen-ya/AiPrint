@@ -538,14 +538,25 @@ public class ScreenTest {
             assertNotNull(byText(root, "Code d'accès refusé"));
             tap(KidsTest.described(root, "Déconnecter"));
             settle();
-            AlertDialog d = (AlertDialog) ShadowDialog.getLatestDialog();
-            shot(prefix + "-4", a, d);
-            tap(d.getButton(AlertDialog.BUTTON_POSITIVE));
+            shot(prefix + "-4", a, null);
+            assertNotNull(byText(root, "Déconnecté"));
+            assertFalse(new org.bizen.aiprint.ia.Server(a).isReady());
+            assertEquals("code gardé", "abcd", p.getString("code", null));
+            assertEquals("a1", p.getString("pending", null));
+            assertNull("plus de demande", new org.bizen.aiprint.ia.Pending(a, "").id());
+            // Rouvert, l'écran reste déconnecté ; une touche suffit à reprendre.
+            answer[0] = 200;
+            a = Robolectric.buildActivity(org.bizen.aiprint.ui.ServerActivity.class).setup().get();
+            root = a.getWindow().getDecorView();
             settle();
-            assertNotNull(byText(root, "Aucun serveur connecté"));
-            assertFalse(p.contains("code"));
-            assertFalse(p.contains("pending"));
-            assertTrue("adresse gardée", field(root).getText().toString().contains("127.0.0.1"));
+            assertNotNull(byText(root, "Déconnecté"));
+            tap(byText(root, "Se reconnecter"));
+            settle();
+            assertNotNull(byText(root, "Connecté"));
+            assertEquals("a1", new org.bizen.aiprint.ia.Pending(a, "").id());
+            tap(byText(root, "Changer l'adresse ou le code"));
+            assertTrue(field(root).getText().toString().contains("127.0.0.1"));
+            shot(prefix + "-5", a, null);
         } finally {
             server.stop(0);
         }

@@ -308,7 +308,8 @@
     <string name="server_down">Der Server antwortet nicht</string>
     <string name="server_connect">Verbinden</string>
     <string name="server_disconnect">Trennen</string>
-    <string name="server_disconnect_ask">Server trennen?</string>
-    <string name="server_disconnect_hint">Ein laufendes Bild wird verworfen. Deine Bilder bleiben auf dem Gerät. Der Zugangscode muss neu eingegeben werden.</string>
     <string name="server_uses">Der Server zeichnet die KI-Bilder, die Figuren nach Foto und die erfundenen Bilder im Kindermodus. Alles andere in AiPrint geht ohne ihn.</string>
+    <string name="server_off">Getrennt</string>
+    <string name="server_reconnect">Wieder verbinden</string>
+    <string name="server_change">Adresse oder Code ändern</string>
 </resources>

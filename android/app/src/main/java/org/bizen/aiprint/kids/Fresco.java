@@ -71,7 +71,7 @@ public final class Fresco {
                 SNOW, "🐧 ⛄ 🦌 🐻 🦭 🛷", "🎄 🌲 🏡 🌲", "❄ 🌙 ❄", "❄ 🎿 🎁"),
         new World("🎅", "Noël", "Santa Claus, reindeer, snowmen and elves, with Christmas trees and big presents",
                 SNOW, "🎅 ⛄ 🦌 🐧 🛷", "🎄 🏡 🎄", "🔔 🌟 ❄", "🎁 🧸 🍭 🔔"),
-        new World("👻", "les fantômes", "cute smiling ghosts, a little vampire, a black cat and an owl, with a funny castle and pumpkins",
+        new World("👻", "les fantômes", "a little vampire boy with a cape, cute smiling ghosts, a cat and an owl, with a funny castle and pumpkins",
                 MEADOW, "👻 🧛 🧟 🐈 🦉", "🏰 🌳 🏚", "🌙 🦇 👻", "🎃 🕷 🍬 🕸"),
         new World("🤖", "les robots", "funny friendly toy robots of different shapes, with a city, gears and flying saucers",
                 CITY, "🤖 👾 🤖 🦾", "🏢 🏠 🗼", "🛸 🚁 🛰", "🔋 🔧 ⚙ 💡"),
@@ -114,7 +114,7 @@ public final class Fresco {
     /** Demande au serveur, faite seulement de nos propres mots. */
     public static String request(List<World> worlds) {
         return worlds.size() < 2 ? worlds.get(0).english
-                : "on the left, " + worlds.get(0).english + "; on the right, " + worlds.get(1).english + "; both worlds meet in the middle";
+                : "on the left, " + worlds.get(0).english + "; on the right, " + worlds.get(1).english + "; in the middle, a character from each side wave at each other";
     }
 
     /** Pour l'imprimante : la longueur de la frise suit celle du papier. */

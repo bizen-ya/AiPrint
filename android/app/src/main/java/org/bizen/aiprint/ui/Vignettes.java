@@ -91,7 +91,7 @@ final class Vignettes {
 
     /** Vérifie en arrière-plan que le serveur répond toujours. */
     private void checkServer() {
-        if (server.state() == Server.NONE) return;
+        if (server.state() == Server.NONE || server.state() == Server.OFF) return;
         network.execute(new Runnable() {
             @Override public void run() {
                 server.check();

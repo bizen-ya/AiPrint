@@ -45,7 +45,8 @@ public final class Pending {
 
     public DrawingClient client() { return new DrawingClient(prefs.getString("address", ""), prefs.getString("code", "")); }
 
-    public String id() { return prefs.getString(slot + "pending", null); }
+    /** Numéro du dessin en cours, ou null. Serveur déconnecté : la demande attend, sans compter. */
+    public String id() { return Server.isOff(prefs) ? null : prefs.getString(slot + "pending", null); }
 
     public void start(DrawingClient.State s, String description, int style) {
         prefs.edit().putString(slot + "pending", s.id).putString(slot + "description", description)

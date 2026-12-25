@@ -308,7 +308,8 @@
     <string name="server_down">The server is not answering</string>
     <string name="server_connect">Connect</string>
     <string name="server_disconnect">Disconnect</string>
-    <string name="server_disconnect_ask">Disconnect the server?</string>
-    <string name="server_disconnect_hint">A drawing in progress will be dropped. Your pictures stay on the device. You will need to type the access code again.</string>
     <string name="server_uses">The server makes the AI drawings, the characters from photos and the drawings invented in kids mode. Everything else in AiPrint works without it.</string>
+    <string name="server_off">Disconnected</string>
+    <string name="server_reconnect">Reconnect</string>
+    <string name="server_change">Change the address or code</string>
 </resources>

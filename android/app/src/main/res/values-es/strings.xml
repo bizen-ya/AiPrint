@@ -308,7 +308,8 @@
     <string name="server_down">El servidor no responde</string>
     <string name="server_connect">Conectar</string>
     <string name="server_disconnect">Desconectar</string>
-    <string name="server_disconnect_ask">¿Desconectar el servidor?</string>
-    <string name="server_disconnect_hint">Se abandonará el dibujo en curso. Tus imágenes se quedan en el dispositivo. Habrá que volver a escribir el código de acceso.</string>
     <string name="server_uses">El servidor hace los dibujos, los personajes a partir de fotos y los dibujos inventados del modo infantil. Todo lo demás de AiPrint funciona sin él.</string>
+    <string name="server_off">Desconectado</string>
+    <string name="server_reconnect">Volver a conectar</string>
+    <string name="server_change">Cambiar la dirección o el código</string>
 </resources>
