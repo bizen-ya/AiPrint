@@ -444,9 +444,14 @@ public class ScreenTest {
         tap(byText(d.getWindow().getDecorView(), "Cacher les lignes cochées"));
         shot("17-keep", a, d);
         BlockRenderer r = new BlockRenderer(a, new ImageStore(a));
-        int all = r.render(l.get(1), 576).height;
-        l.get(1).style = Block.HIDE_CHECKED;
-        assertTrue(r.render(l.get(1), 576).height < all);
+        assertEquals("lignes cochées masquées dès le partage", Block.HIDE_CHECKED, l.get(1).style);
+        int left = r.render(l.get(1), 576).height;
+        l.get(1).style = 0;
+        assertTrue(left < r.render(l.get(1), 576).height);
+        tap(byText(d.getWindow().getDecorView(), "Terminé"));
+        settle();
+        Ticket t = Ticket.fromJson(a.getSharedPreferences("aiprint", 0).getString("ticket", ""));
+        assertEquals("le bouton les réaffiche", 0, t.blocks.get(1).style);
         // Autres écritures des cases, titre dans le texte, et texte ordinaire laissé tel quel.
         l = org.bizen.aiprint.doc.SharedText.blocks(null, "Valise\n☐ Pull\n☑ Carte\n- [X] Billets\n✔️ Clés");
         assertEquals("Valise", l.get(0).text);

@@ -286,4 +286,5 @@
     <string name="notify_retry">Tocca per aprire AiPrint</string>
     <string name="to_list">Trasforma in lista da spuntare</string>
     <string name="hide_checked">Nascondi le voci spuntate</string>
+    <string name="render_all_checked">Tutto è già spuntato: tocca per mostrarlo</string>
 </resources>
