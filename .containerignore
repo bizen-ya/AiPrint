@@ -1,0 +1,6 @@
+.git
+android
+deploy
+tests
+**/__pycache__
+*.md

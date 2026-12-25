@@ -1,0 +1,212 @@
+package org.bizen.aiprint;
+
+import static org.junit.Assert.*;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.graphics.*;
+import android.os.Looper;
+import android.view.View;
+import java.io.*;
+import java.util.*;
+import org.bizen.aiprint.doc.BlockRenderer;
+import org.bizen.aiprint.kids.*;
+import org.bizen.aiprint.printer.MonoImage;
+import org.bizen.aiprint.ui.KidsActivity;
+import org.bizen.aiprint.ui.MainActivity;
+import org.junit.*;
+import org.junit.runner.RunWith;
+import org.robolectric.*;
+import org.robolectric.annotation.*;
+import org.robolectric.shadows.ShadowDialog;
+
+/** Mode enfant : toutes les pages se dessinent, les mots se combinent, seul un adulte sort. */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 34, qualifiers = "fr-w800dp-h1280dp-hdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@LooperMode(LooperMode.Mode.PAUSED)
+public class KidsTest {
+    static int ink(MonoImage m) {
+        int n = 0;
+        for (byte b : m.data) n += Integer.bitCount(b & 0xFF);
+        return n;
+    }
+
+    /** Enregistre plusieurs pages côte à côte pour les regarder. */
+    static void sheet(String name, MonoImage... pages) throws Exception {
+        int h = 0;
+        for (MonoImage m : pages) {
+            assertTrue(name + " presque vide", ink(m) > m.width * m.height / 200);
+            assertTrue(name + " trop noir", ink(m) < m.width * m.height / 2);
+            h = Math.max(h, m.height);
+        }
+        int w = pages[0].width + 30;
+        Bitmap b = Bitmap.createBitmap(w * pages.length, h, Bitmap.Config.ARGB_8888);
+        b.eraseColor(0xFFBBCCDD);
+        Canvas c = new Canvas(b);
+        Paint white = new Paint();
+        white.setColor(Color.WHITE);
+        for (int i = 0; i < pages.length; i++) {
+            c.drawRect(i * w, 0, i * w + pages[i].width, pages[i].height, white);
+            c.drawBitmap(BlockRenderer.preview(pages[i], Color.BLACK), i * w, 0, null);
+        }
+        ScreenTest.OUT.mkdirs();
+        try (FileOutputStream o = new FileOutputStream(new File(ScreenTest.OUT, name + ".png"))) { b.compress(Bitmap.CompressFormat.PNG, 100, o); }
+    }
+
+    @Test public void allPagesDraw() throws Exception {
+        KidsArt a = new KidsArt(RuntimeEnvironment.getApplication(), 576);
+        sheet("e-dessins", a.big("🦖"), a.stickers("🦄"), a.card("🐉", "Dragon"));
+        sheet("e-coloriages", a.mandala(1), a.mandala(2), a.mandala(3), a.mandala(4));
+        String[] m = Catalog.MAZES[0];
+        sheet("e-labyrinthes", a.maze(m[0], m[1], m[2], 0, 1), a.maze(m[0], m[1], m[2], 1, 1), a.maze(m[0], m[1], m[2], 2, 1));
+        sheet("e-jeux", a.wordSearch(Catalog.THEMES[0], 5), a.memory(Catalog.THEMES[5], 5), a.ticTacToe(), a.dots());
+        sheet("e-prenom", a.nameTag("Léa", "🦄"), a.door("Maximilien", "🚀"), a.labels("Léa", "🐱"), a.bookmark(Catalog.THEMES[1], "Léa", 3));
+        sheet("e-diplomes", a.diploma("📚", "Champion du rangement", "Léa"), a.diploma("🏆", "Super lecteur", ""), a.rewards(9));
+        List<Catalog.Word> who = Arrays.asList(Catalog.WHO[3], Catalog.WHO[0]), with = Arrays.asList(Catalog.WITH[0], Catalog.WITH[5]);
+        String s = Catalog.sentence(who, Catalog.HOW[0], Catalog.WHERE[0], with);
+        assertEquals("Un dragon et un chat en pirate, sur la lune, avec un gâteau et une baguette magique", s);
+        sheet("e-mots", a.collage(who, Catalog.HOW[0], Catalog.WHERE[0], with, s),
+                a.collage(who.subList(0, 1), null, null, new ArrayList<Catalog.Word>(), "Un dragon"));
+        // Chaque dessin du catalogue existe dans la police, y compris sur une imprimante plus étroite.
+        KidsArt narrow = new KidsArt(RuntimeEnvironment.getApplication(), 384);
+        for (Catalog.Theme t : Catalog.THEMES) for (Catalog.Drawing d : t.drawings)
+            assertTrue(d.name, ink(narrow.big(d.icon)) > 1000);
+        for (Catalog.Theme t : Catalog.THEMES) {
+            narrow.memory(t, 1);
+            narrow.bookmark(t, "", 1);
+            if (t.hasWordSearch()) for (int i = 0; i < 20; i++) narrow.wordSearch(t, i);
+        }
+        // La description la plus longue reste sous la limite du serveur (400 caractères).
+        int max = 0;
+        for (Catalog.Word h : Catalog.HOW) for (Catalog.Word p : Catalog.WHERE)
+            max = Math.max(max, Catalog.request(Arrays.asList(Catalog.WHO[4], Catalog.WHO[19]), h, p, Arrays.asList(Catalog.WITH[0], Catalog.WITH[5])).length());
+        assertTrue("" + max, max < 380);
+    }
+
+    @Test public void kidFlow() throws Exception { flow("e-tablette"); }
+
+    @Test @Config(qualifiers = "fr-w360dp-h640dp-night-xhdpi", fontScale = 1.3f) public void smallScreen() throws Exception { flow("e-petit"); }
+
+    private void flow(String prefix) throws Exception {
+        MainActivity first = ScreenTest.launch(Robolectric.buildActivity(MainActivity.class));
+        ScreenTest.shot(prefix + "-0", first, null);
+        ScreenTest.tap(ScreenTest.byText(first.getWindow().getDecorView(), "Mode enfant"));
+        assertEquals(KidsActivity.class.getName(), Shadows.shadowOf(first).getNextStartedActivity().getComponent().getClassName());
+        KidsActivity a = Robolectric.buildActivity(KidsActivity.class).setup().get();
+        View root = a.getWindow().getDecorView();
+        ScreenTest.shot(prefix + "-1", a, null);
+        ScreenTest.tap(ScreenTest.byText(root, "Dinosaures"));
+        ScreenTest.shot(prefix + "-2", a, null);
+        ScreenTest.tap(ScreenTest.byText(root, "Diplodocus"));
+        ScreenTest.settle();
+        ScreenTest.tap(ScreenTest.byText(root, "Carte"));
+        ScreenTest.shot(prefix + "-3", a, null);
+        ScreenTest.tap(ScreenTest.byText(root, "Imprimer"));
+        assertNotNull(Shadows.shadowOf(a).getLastRequestedPermission());
+        a.onBackPressed();
+        a.onBackPressed();
+        a.onBackPressed(); // l'accueil ne se quitte pas
+        assertFalse(a.isFinishing());
+        ScreenTest.tap(ScreenTest.byText(root, "Coloriages"));
+        ScreenTest.shot(prefix + "-4", a, null);
+        a.onBackPressed();
+        ScreenTest.tap(ScreenTest.byText(root, "Invente ton dessin"));
+        ScreenTest.settle();
+        for (String w : new String[]{"une licorne", "un dragon", "un robot", "en pirate", "sur la lune", "un gâteau"})
+            ScreenTest.tap(ScreenTest.byText(root, w));
+        assertNotNull(ScreenTest.byText(root, "Un dragon et un robot en pirate, sur la lune, avec un gâteau"));
+        ScreenTest.shot(prefix + "-5", a, null);
+        ScreenTest.tap(ScreenTest.byText(root, "Dessine-moi !"));
+        ScreenTest.shot(prefix + "-6", a, null);
+        a.onBackPressed();
+        a.onBackPressed();
+        ScreenTest.tap(ScreenTest.byText(root, "Mon prénom"));
+        ScreenTest.settle();
+        ScreenTest.tap(ScreenTest.byText(root, "Étiquette"));
+        ScreenTest.settle();
+        Dialog d = ShadowDialog.getLatestDialog();
+        ScreenTest.field(d.getWindow().getDecorView()).setText("Léa");
+        ScreenTest.tap(((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE));
+        ScreenTest.shot(prefix + "-7", a, null);
+        // Sortie gardée par une multiplication.
+        ScreenTest.tap(described(root, "Sortir du mode enfant"));
+        ScreenTest.settle();
+        d = ShadowDialog.getLatestDialog();
+        ScreenTest.shot(prefix + "-8", a, d);
+        ScreenTest.field(d.getWindow().getDecorView()).setText("3");
+        ScreenTest.tap(((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE));
+        ScreenTest.settle();
+        assertFalse(a.isFinishing());
+        assertTrue(a.getSharedPreferences("aiprint", 0).getBoolean("kids", false));
+        // Rouvrir l'application ramène au mode enfant.
+        MainActivity again = ScreenTest.launch(Robolectric.buildActivity(MainActivity.class));
+        assertNotNull(Shadows.shadowOf(again).getNextStartedActivity());
+        String question = Shadows.shadowOf((AlertDialog) d).getTitle().toString();
+        java.util.regex.Matcher q = java.util.regex.Pattern.compile("(\\d+) × (\\d+)").matcher(question);
+        assertTrue(q.find());
+        ScreenTest.field(d.getWindow().getDecorView()).setText("" + Integer.parseInt(q.group(1)) * Integer.parseInt(q.group(2)));
+        ScreenTest.tap(((AlertDialog) d).getButton(AlertDialog.BUTTON_POSITIVE));
+        ScreenTest.settle();
+        assertTrue(a.isFinishing());
+        assertFalse(a.getSharedPreferences("aiprint", 0).getBoolean("kids", true));
+    }
+
+    static View described(View v, String s) {
+        if (s.contentEquals(String.valueOf(v.getContentDescription()))) return v;
+        if (v instanceof android.view.ViewGroup) for (int i = 0; i < ((android.view.ViewGroup) v).getChildCount(); i++) {
+            View r = described(((android.view.ViewGroup) v).getChildAt(i), s);
+            if (r != null) return r;
+        }
+        return null;
+    }
+
+    /** Les mots partent au serveur en anglais, dans un style du mode enfant ; le dessin rejoint « Mes dessins ». */
+    @Test public void wordsReachTheServer() throws Exception {
+        final StringBuffer sent = new StringBuffer();
+        ByteArrayOutputStream png = new ByteArrayOutputStream();
+        File sample = new File(System.getProperty("vignette", "/absent"));
+        (sample.exists() ? BitmapFactory.decodeFile(sample.getPath()) : ScreenTest.scene()).compress(Bitmap.CompressFormat.PNG, 100, png);
+        final byte[] image = png.toByteArray();
+        com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", new com.sun.net.httpserver.HttpHandler() {
+            int polls;
+            @Override public void handle(com.sun.net.httpserver.HttpExchange x) throws IOException {
+                sent.append(new String(x.getRequestBody().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+                byte[] body = x.getRequestURI().getPath().endsWith("/image") ? image
+                        : x.getRequestMethod().equals("DELETE") ? new byte[0]
+                        : (polls++ < 1 ? "{\"id\":\"a1\",\"state\":\"running\",\"remaining\":130}" : "{\"id\":\"a1\",\"state\":\"done\"}").getBytes();
+                x.sendResponseHeaders(200, body.length == 0 ? -1 : body.length);
+                x.getResponseBody().write(body);
+                x.close();
+            }
+        });
+        server.start();
+        try {
+            RuntimeEnvironment.getApplication().getSharedPreferences("service", 0).edit()
+                    .putString("address", "http://127.0.0.1:" + server.getAddress().getPort()).putString("code", "abcd").commit();
+            KidsActivity a = Robolectric.buildActivity(KidsActivity.class).setup().get();
+            View root = a.getWindow().getDecorView();
+            ScreenTest.tap(ScreenTest.byText(root, "Invente ton dessin"));
+            ScreenTest.settle();
+            ScreenTest.tap(ScreenTest.byText(root, "un dragon"));
+            ScreenTest.tap(ScreenTest.byText(root, "en pirate"));
+            ScreenTest.tap(ScreenTest.byText(root, "Dessine-moi !"));
+            ScreenTest.shot("e-ia-1", a, null);
+            for (int i = 0; i < 20 && ScreenTest.byVisibleText(root, "Voir") == null; i++) {
+                Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));
+                ScreenTest.settle();
+            }
+            assertTrue(sent.toString(), sent.toString().contains("a friendly little dragon dressed as a pirate"));
+            assertTrue(sent.toString(), sent.toString().contains("\"coloriage\""));
+            ScreenTest.tap(ScreenTest.byVisibleText(root, "Voir"));
+            ScreenTest.shot("e-ia-2", a, null);
+            a.onBackPressed();
+            a.onBackPressed();
+            assertNotNull(ScreenTest.byText(root, "Mes dessins"));
+        } finally {
+            server.stop(0);
+        }
+    }
+}

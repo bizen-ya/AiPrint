@@ -1,0 +1,25 @@
+# Quadlet à copier dans ~/.config/containers/systemd/
+# Son port n'est ouvert que sur 127.0.0.1 : c'est httpd qui le publie en HTTPS
+# (voir httpd-aiprint.conf). Créer d'abord le secret aiprint-code (voir README).
+[Unit]
+Description=AiPrint
+
+[Container]
+Image=localhost/aiprint:latest
+ContainerName=aiprint
+PublishPort=127.0.0.1:8091:8000
+AddDevice=/dev/dri/renderD128
+Secret=aiprint-code,type=mount,target=/secrets/code,uid=1000,mode=0400
+ReadOnly=true
+Tmpfs=/tmp:rw,size=256m,mode=1777
+NoNewPrivileges=true
+DropCapability=all
+PodmanArgs=--memory=7g
+HealthCmd=/venv/bin/python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"
+HealthInterval=1m
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
