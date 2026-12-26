@@ -1,5 +1,6 @@
 """Consignes ajoutées à la description pour obtenir une image qui s'imprime bien en noir et blanc."""
 
+import random
 import re
 
 PAPER = "Pure black ink on a plain pure white background. No border, no frame, no text, no caption, no signature."
@@ -9,32 +10,41 @@ SCENE = (
     "Cheerful, gentle and friendly picture for young children. The characters are large and centered, "
     "with a very simple background and a few big details. " + PAPER
 )
-# Longue frise à colorier : le moteur laisse vite de grands vides ou dessine un cadre si on ne l'en empêche pas.
-FRESCO = (
-    "One continuous landscape filled evenly from left to right with six large friendly characters, each doing something "
-    "different, with medium-sized scenery between them. Cheerful, gentle, for young children. "
-    "No large empty area, no tiny details. " + PAPER
+# Longue frise à colorier. Le moteur, très rapide, redessine presque la même image pour un même texte, quel que soit
+# le tirage : c'est donc le texte qui change à chaque fois (voir fresco), avec une histoire et une composition au hasard.
+STORIES = (
+    "a joyful birthday party with a giant cake", "a noisy parade with drums and trumpets", "a funny race with silly vehicles",
+    "a treasure hunt with a big map", "a huge picnic", "a game of hide and seek", "building a wonderful tree house together",
+    "a concert on a stage", "a rainy day with umbrellas and big puddles", "a kite festival on a windy day",
+    "a pajama party with a pillow fight", "a journey in hot-air balloons", "a costume ball", "a messy cooking day in a giant kitchen",
+    "camping around a tent", "a magic show with surprises coming out of a hat", "a day at the fair with a big wheel",
+    "blowing giant soap bubbles", "painting a giant wall with brushes and buckets", "a playground with slides and swings",
+    "an acrobatic pyramid that wobbles", "looking after a garden of gigantic vegetables", "everybody asleep, dreaming",
+    "a school day with a funny teacher", "chasing a runaway balloon", "dancing all together", "repairing a crazy flying machine",
+    "a snack inside a giant pumpkin house",
 )
-# Un seul thème : mieux rempli ainsi. Avec deux thèmes, cette consigne laisse un personnage vide au milieu.
-FRESCO_ONE = (
-    "One continuous landscape filled evenly from the left edge to the right edge, including the middle. Six to eight large "
-    "friendly characters stand at regular intervals, one of them right in the center, each clearly recognizable, with a "
-    "complete simple body and two matching eyes, each doing something different, with medium-sized scenery between them. "
-    "Cheerful, gentle, for young children. No empty gap, no tiny details, no solid black areas. " + PAPER
+VIEWS = (
+    "One enormous character fills a third of the picture, and its small friends climb and play on it.",
+    "Everyone rides on one very long vehicle that crosses the whole picture.",
+    "Close-up view: big faces and shoulders peek in from below and from the sides.",
+    "Everything floats and flies in the sky among big clouds, without any ground.",
+    "A winding path crosses the picture, with small groups met along the way.",
+    "A single wide place, with one big scene in the center and curious onlookers around it.",
+    "A long bridge crosses the picture, with characters on it, under it and above it.",
+    "Characters of very different sizes, one huge in front, others far away on steep hills.",
+    "A big house cut open, with a different funny scene in each room.",
+    "Everyone rushes in the same direction, leaping and tumbling, full of movement.",
 )
+FRESCO_AGES = {
+    3: "For a three year old child: only three or four very large chubby characters, easy to recognize, with big smiles. "
+       "Thick bold outlines, big plain shapes, very few objects, no patterns, no small details.",
+    6: "For a seven year old child: large friendly characters with complete bodies, clear shapes, a few amusing surprises.",
+    9: "For a ten year old child: many characters and funny situations, rich scenery, patterns on clothes and objects, "
+       "many amusing details to discover.",
+}
+FRESCO = "Playful, surprising, gentle and cheerful. The drawing spreads over the whole width. Hair and fur left white, no solid black areas. " + PAPER
 # Tranche d'âge, désignée par son début. Sans âge, ou à 6 ans : les consignes habituelles.
 AGES = (3, 6, 9)
-FRESCO_AGES = {
-    3: "One continuous, very simple landscape for a three year old child, with only a few of the characters named in the subject. "
-       "Each one is very large, chubby and easy to recognize at first glance, with its typical shape, a complete body with a head, "
-       "and a big smile. They stand side by side on one plain ground line, evenly spaced from the left edge to the right edge. "
-       "Thick bold outlines, big plain shapes to color, only two or three large simple objects behind them, no patterns, no small details, "
-       "hair and fur left white, no solid black areas. " + PAPER,
-    9: "One continuous, rich and lively landscape for a ten year old child, filled evenly from the left edge to the right edge: "
-       "about twelve friendly characters of different sizes, near and far, each doing something funny and different, with detailed scenery, "
-       "decorative patterns on clothes and buildings and many amusing details to discover and color. Clean medium outlines. "
-       "No empty gap, no solid black areas. " + PAPER,
-}
 SCENE_AGES = {
     3: "For a three year old child: extremely simple big round shapes, very thick outlines, no background, very few details. ",
     9: "For a ten year old child: a detailed lively scene, with one continuous background landscape behind the characters, "
@@ -90,28 +100,29 @@ def character(style: str, seed: int) -> str:
     )
 
 
-def shorter(description: str) -> str:
-    """Pour les petits : l'application énumère trop de choses, on garde les premières de chaque thème."""
-    parts = description.split("; ")
-    for i, part in enumerate(parts):
-        side = re.match(r"on the (?:left|right), |", part).group()
-        heroes, _, things = part[len(side):].partition(", with ")
-        if part.startswith("in the middle, "):
-            parts[i] = ", ".join(part.split(", ")[:2])
-            continue
-        kept = re.split(r", | and ", heroes)[:1 if side else 2]
-        parts[i] = side + " and ".join(kept) + (", with " + re.split(r", | and ", things)[0] if things else "")
-    return "; ".join(parts)
+def fresco(description: str, age: int, seed: int) -> str:
+    """Une fresque nouvelle à chaque tirage : quelques éléments des thèmes demandés, une histoire et une composition."""
+    draw = random.Random(seed)
+    # L'application écrit « on the left, <thème>; on the right, <thème>; in the middle, … » (Fresco.request).
+    themes = [re.sub(r"^on the (left|right), ", "", t) for t in description.strip().split("; ") if not t.startswith("in the middle, ")]
+    draw.shuffle(themes)
+    count = {3: 1, 6: 2, 9: 3}[age] + (len(themes) == 1)
+    heroes, things = [], []
+    for theme in themes:
+        who, _, what = theme.partition(", with ")
+        who = re.split(r", | and (?!legs)", who)
+        who = who[:1] + ["children " + w if re.match(r"\w+ing\b", w) else w for w in who[1:]]
+        heroes += draw.sample(who, min(count, len(who)))
+        what = re.split(r", | and ", what) if what else []
+        things += draw.sample(what, min(1 if age == 3 else 2, len(what)))
+    scene = f"{', '.join(heroes)}, all together in one imaginary world" + (f" with {', '.join(things)}" if things else "")
+    return f"{scene}. What happens: {draw.choice(STORIES)}. {draw.choice(VIEWS)} {FRESCO_AGES[age]}"
 
 
-def build(description: str, style: str, age: int = 6) -> str:
+def build(description: str, style: str, age: int = 6, seed: int = 0) -> str:
     look, rules = STYLES[style]
-    if style == "fresque" and not description.startswith("on the left, "):  # voir Fresco.request dans l'application
-        rules = FRESCO_ONE
     if style == "fresque":
-        rules = FRESCO_AGES.get(age, rules)
-        if age == 3:
-            description = shorter(description)
+        description = fresco(description, age, seed)
     elif rules is SCENE and age == 3:
         rules = SCENE_AGES[3] + SCENE
     elif rules is SCENE and age == 9:

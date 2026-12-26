@@ -1,5 +1,6 @@
 """Le service entier, avec un faux moteur qui rend une petite image."""
 import os
+import re
 import stat
 import sys
 import tempfile
@@ -101,14 +102,21 @@ class ServerTest(unittest.TestCase):
         self.wait(id, "done")
         self.assertIn(b"1536x384", self.client.get(f"/api/images/{id}/image", headers=OK).content)
 
-    def test_fewer_things_for_little_ones(self):
-        dragons = "friendly little dragons, a wizard and a princess, with castles and a volcano"
-        sea = "smiling dolphins, turtles and fish, with corals and seaweed"
-        both = f"on the left, {dragons}; on the right, {sea}; in the middle, a happy child waves, with hills and stars behind"
-        self.assertEqual(prompts.shorter(dragons), "friendly little dragons and a wizard, with castles")
-        self.assertEqual(prompts.shorter(both), "on the left, friendly little dragons, with castles; "
-                         "on the right, smiling dolphins, with corals; in the middle, a happy child waves")
-        self.assertIn(both, prompts.build(both, "fresque", 9))
+    def test_frescoes_all_differ(self):
+        source = (Path(__file__).parent.parent / "android/app/src/main/java/org/bizen/aiprint/kids/Fresco.java").read_text()
+        worlds = re.findall(r'new World\("[^"]+", "[^"]+", "([^"]+)"', source)
+        self.assertEqual(len(worlds), 18)
+        both = f"on the left, {worlds[0]}; on the right, {worlds[3]}; in the middle, a happy child waves, with hills and stars behind"
+        for age in prompts.AGES:
+            for wish in worlds + [both]:
+                texts = [prompts.build(wish, "fresque", age, seed) for seed in range(20)]
+                self.assertGreater(len(set(texts)), 17)
+                self.assertNotIn("on the left", "".join(texts))
+        self.assertEqual(prompts.build(both, "fresque", 6, 5), prompts.build(both, "fresque", 6, 5))
+        for seed in range(20):  # les deux thèmes sont toujours là
+            text = prompts.build(both, "fresque", 3, seed)
+            self.assertRegex(text, "dragon|wizard|princess")
+            self.assertRegex(text, "dolphin|turtle|fish|octopus|mermaid")
 
     def test_age(self):
         seen = set()

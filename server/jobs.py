@@ -220,7 +220,7 @@ class Manager:
             "--diffusion-model", str(config.MODELS_DIR / "dit.gguf"),
             "--llm", str(config.MODELS_DIR / "llm.gguf"),
             "--vae", str(config.MODELS_DIR / "vae.safetensors"),
-            "--prompt", prompts.character(job.style, job.seed) if job.photo else prompts.build(job.description, job.style, job.age),
+            "--prompt", prompts.character(job.style, job.seed) if job.photo else prompts.build(job.description, job.style, job.age, job.seed),
             "--cfg-scale", "1.0", "--steps", str(config.STEPS), "--seed", str(job.seed),
             "--width", str(width), "--height", str(height),
             "--output", str(job.path),
