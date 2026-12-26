@@ -19,7 +19,7 @@ STORIES = (
     "a pajama party with a pillow fight", "a journey in hot-air balloons", "a costume ball", "a messy cooking day in a giant kitchen",
     "camping around a tent", "a magic show with surprises coming out of a hat", "a day at the fair with a big wheel",
     "blowing giant soap bubbles", "painting a giant wall with brushes and buckets", "a playground with slides and swings",
-    "an acrobatic pyramid that wobbles", "looking after a garden of gigantic vegetables", "everybody asleep, dreaming",
+    "acrobats standing on each other's shoulders", "looking after a garden of gigantic vegetables", "everybody asleep, dreaming",
     "a school day with a funny teacher", "chasing a runaway balloon", "dancing all together", "repairing a crazy flying machine",
     "a snack inside a giant pumpkin house",
 )
@@ -35,8 +35,17 @@ VIEWS = (
     "A big house cut open, with a different funny scene in each room.",
     "Everyone rushes in the same direction, leaping and tumbling, full of movement.",
 )
+# Les autres compositions multiplient les petits personnages, trop difficiles à colorier à 3 ans.
+VIEWS_YOUNG = (
+    "Exactly three huge characters fill the whole height of the picture, side by side.",
+    "Close-up view of exactly three big smiling faces peeking in from below.",
+    "One gigantic character lies across the whole picture, with one single friend sitting on its back.",
+    "Exactly three huge characters ride in one very long simple vehicle that crosses the whole picture.",
+    "Exactly three huge characters float among a few big round clouds.",
+    "Two huge characters face each other, one at each end, with one big object between them.",
+)
 FRESCO_AGES = {
-    3: "For a three year old child: only three or four very large chubby characters, easy to recognize, with big smiles. "
+    3: "For a three year old child: very large chubby characters, easy to recognize, with big smiles, and nobody else, no crowd. "
        "Thick bold outlines, big plain shapes, very few objects, no patterns, no small details.",
     6: "For a seven year old child: large friendly characters with complete bodies, clear shapes, a few amusing surprises.",
     9: "For a ten year old child: many characters and funny situations, rich scenery, patterns on clothes and objects, "
@@ -114,9 +123,9 @@ def fresco(description: str, age: int, seed: int) -> str:
         who = who[:1] + ["children " + w if re.match(r"\w+ing\b", w) else w for w in who[1:]]
         heroes += draw.sample(who, min(count, len(who)))
         what = re.split(r", | and ", what) if what else []
-        things += draw.sample(what, min(1 if age == 3 else 2, len(what)))
+        things += draw.sample(what, min(2 if age == 9 else 1, len(what)))
     scene = f"{', '.join(heroes)}, all together in one imaginary world" + (f" with {', '.join(things)}" if things else "")
-    return f"{scene}. What happens: {draw.choice(STORIES)}. {draw.choice(VIEWS)} {FRESCO_AGES[age]}"
+    return f"{scene}. What happens: {draw.choice(STORIES)}. {draw.choice(VIEWS_YOUNG if age == 3 else VIEWS)} {FRESCO_AGES[age]}"
 
 
 def build(description: str, style: str, age: int = 6, seed: int = 0) -> str:
