@@ -117,6 +117,12 @@ class ServerTest(unittest.TestCase):
             text = prompts.build(both, "fresque", 3, seed)
             self.assertRegex(text, "dragon|wizard|princess")
             self.assertRegex(text, "dolphin|turtle|fish|octopus|mermaid")
+        # À 3 ans, deux personnages nommés au singulier : un pluriel ramène une foule.
+        for wish in worlds + [both]:
+            for seed in range(20):
+                self.assertEqual(len(re.findall("one big friendly|Santa Claus", prompts.fresco(wish, 3, seed))), 2)
+        self.assertEqual(prompts.single("friendly little dinosaurs"), "one big friendly dinosaur")
+        self.assertEqual(prompts.single("cheerful children dressed as pirates"), "one big friendly child dressed as a pirate")
 
     def test_age(self):
         seen = set()

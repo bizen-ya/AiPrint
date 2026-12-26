@@ -31,21 +31,25 @@ VIEWS = (
     "A winding path crosses the picture, with small groups met along the way.",
     "A single wide place, with one big scene in the center and curious onlookers around it.",
     "A long bridge crosses the picture, with characters on it, under it and above it.",
-    "Characters of very different sizes, one huge in front, others far away on steep hills.",
     "A big house cut open, with a different funny scene in each room.",
     "Everyone rushes in the same direction, leaping and tumbling, full of movement.",
 )
-# Les autres compositions multiplient les petits personnages, trop difficiles à colorier à 3 ans.
+# À 3 ans : deux personnages, un geste simple. Un pluriel ou une histoire compliquée ramène aussitôt une foule.
+STORIES_YOUNG = (
+    "They share a big cake", "They dance together", "They play with one big ball", "They hold big round balloons", "They sleep side by side",
+    "They hug each other", "They blow a few giant soap bubbles", "They splash in one big puddle", "They each lick a big ice cream",
+    "They stand under one big umbrella", "They bang on one big drum", "They wave hello",
+)
 VIEWS_YOUNG = (
-    "Exactly three huge characters fill the whole height of the picture, side by side.",
-    "Close-up view of exactly three big smiling faces peeking in from below.",
-    "One gigantic character lies across the whole picture, with one single friend sitting on its back.",
-    "Exactly three huge characters ride in one very long simple vehicle that crosses the whole picture.",
-    "Exactly three huge characters float among a few big round clouds.",
-    "Two huge characters face each other, one at each end, with one big object between them.",
+    "They stand side by side and fill the whole height of the picture.",
+    "One is gigantic and lies across the whole picture, the other sits on its back.",
+    "They ride in one very long simple cart that crosses the whole picture.",
+    "They float among a few big round clouds.",
+    "They face each other, one at each end of the picture.",
+    "They run one behind the other across the whole picture.",
 )
 FRESCO_AGES = {
-    3: "For a three year old child: very large chubby characters, easy to recognize, with big smiles, and nobody else, no crowd. "
+    3: "For a three year old child: only two very large chubby characters, each easy to recognize, with a complete face, two eyes and a big smile, and nobody else. "
        "Thick bold outlines, big plain shapes, very few objects, no patterns, no small details.",
     6: "For a seven year old child: large friendly characters with complete bodies, clear shapes, a few amusing surprises.",
     9: "For a ten year old child: many characters and funny situations, rich scenery, patterns on clothes and objects, "
@@ -109,6 +113,20 @@ def character(style: str, seed: int) -> str:
     )
 
 
+def single(who: str) -> str:
+    """« friendly little dinosaurs » devient « one big friendly dinosaur »."""
+    noun, *rest = re.split(r" (?=with |in |dressed |playing |under |of |running|cycling|doing )", who, maxsplit=1)
+    noun = re.sub(r"^((an?|cute|friendly|smiling|cheerful|funny|little) )+", "", noun)
+    if noun == "Santa Claus":
+        return noun
+    noun = {"children": "child", "fairies": "fairy", "elves": "elf", "foxes": "fox", "snowmen": "snowman", "bus": "bus", "octopus": "octopus",
+            "princess": "princess"}.get(noun, noun.removesuffix("s"))
+    if rest and rest[0].startswith("of "):  # « of different shapes »
+        rest = []
+    text = " ".join(["one big friendly", noun, *rest])
+    return text.replace("as pirates", "as a pirate").replace("in T-shirts", "in a T-shirt")
+
+
 def fresco(description: str, age: int, seed: int) -> str:
     """Une fresque nouvelle à chaque tirage : quelques éléments des thèmes demandés, une histoire et une composition."""
     draw = random.Random(seed)
@@ -124,8 +142,13 @@ def fresco(description: str, age: int, seed: int) -> str:
         heroes += draw.sample(who, min(count, len(who)))
         what = re.split(r", | and ", what) if what else []
         things += draw.sample(what, min(2 if age == 9 else 1, len(what)))
+    if age == 3:
+        place = f", with {things[0]} behind them" if things else ""
+        if len(heroes) == 1:
+            heroes *= 2
+        return f"{' and '.join(map(single, heroes))}{place}. {draw.choice(STORIES_YOUNG)}. {draw.choice(VIEWS_YOUNG)} {FRESCO_AGES[3]}"
     scene = f"{', '.join(heroes)}, all together in one imaginary world" + (f" with {', '.join(things)}" if things else "")
-    return f"{scene}. What happens: {draw.choice(STORIES)}. {draw.choice(VIEWS_YOUNG if age == 3 else VIEWS)} {FRESCO_AGES[age]}"
+    return f"{scene}. What happens: {draw.choice(STORIES)}. {draw.choice(VIEWS)} {FRESCO_AGES[age]}"
 
 
 def build(description: str, style: str, age: int = 6, seed: int = 0) -> str:
