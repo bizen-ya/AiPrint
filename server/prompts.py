@@ -103,8 +103,8 @@ VIEWS_TEENS = (
 )
 LOOK_TEENS = ("Very wide panoramic black and white ink line art for a coloring poster, in the style of an adventure graphic novel, "
               "confident lines of varied width, realistic proportions, no gray, no color.")
-FRESCO_TEENS = ("Dynamic, epic and stylish, for teenagers: teenage boys and girls with expressive human faces and complete bodies, detailed clothes without numbers or letters, textures and scenery, "
-                "areas left white to color. Everyone is fully dressed. Peaceful mood, nobody fights, no weapons, nothing hanging from belts. Only the characters listed, no crowd. "
+FRESCO_TEENS = ("Dynamic, epic and stylish, for teenagers: every person is a teenager with a clearly visible head, an expressive human face and a complete body, detailed clothes without numbers or letters, textures and scenery, "
+                "areas left white to color. Everyone is fully dressed. Peaceful mood, nobody fights, no weapons. Only the characters listed, no crowd. "
                 "The drawing spreads over the whole width, no large solid black areas, and runs off all four edges of the page. ") + PAPER
 FRESCO_AGES = {
     3: "For a three year old child: only two very large chubby characters, each easy to recognize, with a complete face, two eyes and a big smile, and nobody else. "
@@ -188,7 +188,7 @@ def teens(themes: list[str], draw: random.Random) -> str:
     for theme in themes:
         found = next((v for k, v in TEENS.items() if k in theme), None)
         who, where = found or (re.sub(r"\b(cute|friendly|smiling|cheerful|funny|little) ", "", theme), "")
-        heroes += draw.sample(who.split("|"), min(3 - len(themes), len(who.split("|"))))
+        heroes += draw.sample(who.split("|"), min(max(1, 3 - len(themes)), len(who.split("|"))))
         if where:
             places.append(draw.choice(where.split("|")))
     scene = ", ".join(heroes) + (f". Setting: {' and '.join(places)}" if places else "")
