@@ -48,12 +48,69 @@ VIEWS_YOUNG = (
     "They face each other, one at each end of the picture.",
     "They run one behind the other across the whole picture.",
 )
+# De 9 à 12 ans : plus rien de mignon. Chaque thème de l'application, reconnu à un mot, a ses propres sujets.
+TEENS = {
+    "dragons": ("a majestic winged dragon with detailed scales|a hooded sorceress casting a spell|a young knight in armor|a griffin|a dragon rider",
+                "a ruined fortress on a cliff|a smoking volcano|an ancient stone bridge|a mysterious rune portal"),
+    "aliens": ("an astronaut in a detailed space suit|a sleek combat robot|a strange tentacled alien|a young starship pilot|an android explorer",
+               "a huge space station|ringed planets|a crashed starship|an alien city with domes"),
+    "dinosaurs": ("a roaring tyrannosaurus|a charging triceratops|a pack of velociraptors|a soaring pterodactyl|a young explorer with a backpack",
+                  "an erupting volcano|a dense prehistoric jungle|a waterfall|giant fossils"),
+    "dolphins": ("a giant squid|a deep-sea diver with a lamp|a manta ray|a hammerhead shark|a warrior mermaid in scale armor|a leaping orca",
+                 "a sunken galleon|the ruins of a drowned city|a futuristic submarine|a coral reef"),
+    "pirates": ("a pirate captain with a long coat|a daring girl pirate swinging on a rope|a kraken|a one-eyed sailor|a parrot in flight",
+                "a three-masted ship in a storm|a skull-shaped island|a hidden cave full of gold|an old map and a compass"),
+    "unicorns": ("a galloping unicorn with a flowing mane|a winged horse|an elven archer|a forest guardian with antlers|a young enchantress",
+                 "a crystal palace|a giant ancient tree|a waterfall and floating islands|a moonlit lake"),
+    "lions": ("a roaring lion|a charging rhinoceros|a leaping cheetah|an old elephant with great tusks|a young photographer in a jeep",
+              "baobab trees|a wide river with crocodiles|a stormy horizon|rocky cliffs"),
+    "foxes": ("a running wolf|a great stag|a sly fox|an owl with spread wings|a young ranger with a lantern|a huge bear",
+              "gigantic twisted trees|a ruined watchtower|a misty river|a rope bridge between trees"),
+    "cows": ("a galloping horse|a proud rooster|a sheepdog at full speed|a young inventor in overalls|a bull|a goat on a roof",
+             "a windmill|a monster tractor|an old barn full of strange machines|a corn maze"),
+    "penguins": ("a polar explorer|a pack of sled dogs|a polar bear|a snowboarder in mid-air|a yeti|a mammoth",
+                 "an ice cavern|a ship trapped in the ice|the northern lights|jagged snowy mountains"),
+    "Santa Claus": ("reindeer flying at full gallop|a daring Santa Claus flying a high-tech sleigh|a team of elf engineers|a giant nutcracker soldier",
+                    "a huge toy factory full of gears|a snowy city by night|a steam train|a giant Christmas tree"),
+    "ghosts": ("an elegant vampire in a long cape|a ghostly knight|a werewolf howling|a young ghost hunter with a lantern|a black cat|a mummy",
+               "a haunted manor|a twisted dead forest|an old clock tower|carved pumpkins"),
+    "toy robots": ("a giant mecha robot|a young engineer with goggles|a robot dog|a flying drone|a cyborg skater",
+               "a futuristic city with towers|a workshop full of machines|a flying train|giant gears"),
+    "cars": ("a racing car drifting|a skateboarder jumping|a motorbike rider|a firefighter in action|a street artist|a parkour runner",
+             "skyscrapers|a street art wall|an elevated train|a big suspension bridge"),
+    "clowns": ("a trapeze artist in mid-air|a fire juggler|a mysterious illusionist in a top hat|a tightrope walker|a leaping tiger",
+               "a vintage big top|a mirror maze|a roller coaster|an old carousel"),
+    "cupcakes": ("a chocolate golem|a young pastry chef with a giant whisk|a gingerbread knight|a candy dragon|a caramel sea monster",
+                 "a mountain of ice cream|a cake castle under siege|a chocolate river|a forest of candy canes"),
+    "football": ("a football player doing an overhead kick|a basketball player dunking|a mountain biker in mid-air|a gymnast|a climber|a surfer",
+                 "a packed stadium|a skate park|a steep mountain trail|a finish line"),
+    "sandcastles": ("a surfer on a huge wave|a kitesurfer|a scuba diver|a sea turtle|a jet ski rider|a beach volleyball player",
+                    "a lighthouse on a cliff|a secret cove|a sailing regatta|a palm island"),
+}
+STORIES_TEENS = (
+    "a breathtaking chase", "the discovery of a secret passage", "the start of a great expedition", "an escape just in time",
+    "a spectacular competition", "the arrival of a colossal creature", "a rescue in a storm", "a mysterious object that glows",
+    "a strange machine that goes out of control", "a race against time", "two rival teams face to face", "a night mission",
+    "a gigantic leap into the void", "the exploration of a lost city", "an epic duel of magic and tricks", "a journey through a portal between two worlds",
+)
+VIEWS_TEENS = (
+    "Dramatic low angle, with one imposing figure in the foreground and a vast landscape behind.",
+    "Wide cinematic view from above, with deep perspective.",
+    "Strong diagonal composition, everything rushes across the picture with speed lines.",
+    "Told like a comic strip in four slanted panels of different widths, each with a different shot, without words.",
+    "Seen from behind the heroes, who look at an immense scenery.",
+    "Large close-up of a determined face at one side, the action unfolds in the distance.",
+    "Several depths: dark detailed foreground plants, the action in the middle, a huge skyline behind.",
+)
+LOOK_TEENS = ("Very wide panoramic black and white ink line art for a coloring poster, in the style of an adventure graphic novel, "
+              "confident lines of varied width, realistic proportions, no gray, no color.")
+FRESCO_TEENS = ("Dynamic, epic and stylish, for teenagers: athletic characters with expressive faces, detailed costumes, textures and scenery, "
+                "areas left white to color. Everyone is fully dressed. Serious adventure mood, no blood. "
+                "The drawing spreads over the whole width, no large solid black areas. ") + PAPER
 FRESCO_AGES = {
     3: "For a three year old child: only two very large chubby characters, each easy to recognize, with a complete face, two eyes and a big smile, and nobody else. "
        "Thick bold outlines, big plain shapes, very few objects, no patterns, no small details.",
     6: "For a seven year old child: large friendly characters with complete bodies, clear shapes, a few amusing surprises.",
-    9: "For a ten year old child: many characters and funny situations, rich scenery, patterns on clothes and objects, "
-       "many amusing details to discover.",
 }
 FRESCO = "Playful, surprising, gentle and cheerful. The drawing spreads over the whole width. Hair and fur left white, no solid black areas. " + PAPER
 # Tranche d'âge, désignée par son début. Sans âge, ou à 6 ans : les consignes habituelles.
@@ -127,13 +184,27 @@ def single(who: str) -> str:
     return text.replace("as pirates", "as a pirate").replace("in T-shirts", "in a T-shirt")
 
 
+def teens(themes: list[str], draw: random.Random) -> str:
+    heroes, places = [], []
+    for theme in themes:
+        found = next((v for k, v in TEENS.items() if k in theme), None)
+        who, where = found or (re.sub(r"\b(cute|friendly|smiling|cheerful|funny|little) ", "", theme), "")
+        heroes += draw.sample(who.split("|"), min(3 - len(themes) + 1, len(who.split("|"))))
+        if where:
+            places.append(draw.choice(where.split("|")))
+    scene = ", ".join(heroes) + (f". Setting: {' and '.join(places)}" if places else "")
+    return f"{scene}. What happens: {draw.choice(STORIES_TEENS)}. {draw.choice(VIEWS_TEENS)[:-1]}"
+
+
 def fresco(description: str, age: int, seed: int) -> str:
     """Une fresque nouvelle à chaque tirage : quelques éléments des thèmes demandés, une histoire et une composition."""
     draw = random.Random(seed)
     # L'application écrit « on the left, <thème>; on the right, <thème>; in the middle, … » (Fresco.request).
     themes = [re.sub(r"^on the (left|right), ", "", t) for t in description.strip().split("; ") if not t.startswith("in the middle, ")]
     draw.shuffle(themes)
-    count = {3: 1, 6: 2, 9: 3}[age] + (len(themes) == 1)
+    if age == 9:
+        return teens(themes, draw)
+    count = {3: 1, 6: 2}[age] + (len(themes) == 1)
     heroes, things = [], []
     for theme in themes:
         who, _, what = theme.partition(", with ")
@@ -141,7 +212,7 @@ def fresco(description: str, age: int, seed: int) -> str:
         who = who[:1] + ["children " + w if re.match(r"\w+ing\b", w) else w for w in who[1:]]
         heroes += draw.sample(who, min(count, len(who)))
         what = re.split(r", | and ", what) if what else []
-        things += draw.sample(what, min(2 if age == 9 else 1, len(what)))
+        things += draw.sample(what, min(1, len(what)))
     if age == 3:
         place = f", with {things[0]} behind them" if things else ""
         if len(heroes) == 1:
@@ -155,6 +226,8 @@ def build(description: str, style: str, age: int = 6, seed: int = 0) -> str:
     look, rules = STYLES[style]
     if style == "fresque":
         description = fresco(description, age, seed)
+        if age == 9:
+            look, rules = LOOK_TEENS, FRESCO_TEENS
     elif rules is SCENE and age == 3:
         rules = SCENE_AGES[3] + SCENE
     elif rules is SCENE and age == 9:

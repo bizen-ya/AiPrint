@@ -124,6 +124,15 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(prompts.single("friendly little dinosaurs"), "one big friendly dinosaur")
         self.assertEqual(prompts.single("cheerful children dressed as pirates"), "one big friendly child dressed as a pirate")
 
+    def test_nothing_childish_for_older_ones(self):
+        source = (Path(__file__).parent.parent / "android/app/src/main/java/org/bizen/aiprint/kids/Fresco.java").read_text()
+        for wish in re.findall(r'new World\("[^"]+", "[^"]+", "([^"]+)"', source):
+            self.assertEqual(sum(k in wish for k in prompts.TEENS), 1, wish)
+            for seed in range(20):
+                text = prompts.fresco(wish, 9, seed)
+                self.assertNotRegex(text, "cute|friendly|smiling|cheerful|little|children")
+                self.assertIn("Setting: ", text)
+
     def test_age(self):
         seen = set()
         for age in (3, 6, 9):
