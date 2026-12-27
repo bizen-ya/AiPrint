@@ -25,7 +25,7 @@ import org.bizen.aiprint.printer.MonoImage;
  * et les endroits laissés à l'enfant changent à chaque tirage. Dessinée en largeur, imprimée sur la longueur du rouleau.
  */
 public final class Fresco {
-    private static final int MEADOW = 0, SEA = 1, SPACE = 2, SNOW = 3, SAND = 4, CITY = 5;
+    static final int MEADOW = 0, SEA = 1, SPACE = 2, SNOW = 3, SAND = 4, CITY = 5;
 
     /** Un mot à choisir et ce qu'il apporte à la frise. */
     public static final class World {
@@ -88,7 +88,7 @@ public final class Fresco {
     };
 
     /** Icônes qui ne montrent qu'une tête : la frise leur dessine un corps. */
-    private static final String HEADS = "👽 🤖 👸 🤴 🧙 🧟 🧛 🦁 🦊 🐻 🐰 🤡 🎅";
+    static final String HEADS = "👽 🤖 👸 🤴 🧙 🧟 🧛 🦁 🦊 🐻 🐰 🤡 🎅";
 
     private static final int H = 576, SLOT = 400, HEAD = 330;
     /** Tranches d'âge : 3 à 5 ans, 6 à 8 ans, 9 à 12 ans. */
@@ -107,11 +107,10 @@ public final class Fresco {
     private final Canvas c;
     /** Derniers dessins posés, pour varier. */
     private final List<String> recent = new ArrayList<>();
-    /** Petits dessins posés, à retrouver par les grands. */
-    private final java.util.Set<String> hidden = new java.util.LinkedHashSet<>();
 
     /** Frise couchée, telle qu'on la regarde. {@code slots} : nombre de scènes. */
     public static MonoImage draw(Context context, List<World> worlds, int slots, int age, String name, long seed, int width) {
+        if (age == OLD) return new Comic(context, worlds, slots, seed, width).draw(name);
         return new Fresco(context, worlds, slots, age, seed, width).draw(name);
     }
 
@@ -137,7 +136,7 @@ public final class Fresco {
         r = new Random(seed);
         font = KidsArt.iconFont(context);
         phase = r.nextFloat() * 10;
-        length = HEAD + slots * SLOT + (age == OLD ? 700 : 60);
+        length = HEAD + slots * SLOT + 60;
         // Deux mondes : chacun sa moitié, dans un ordre tiré au sort, et des visiteurs de l'un chez l'autre.
         order = new World[slots];
         boolean swap = r.nextBoolean();
@@ -158,8 +157,8 @@ public final class Fresco {
 
     private World at(float x) { return order[Math.max(0, Math.min(slots - 1, (int) ((x - HEAD) / SLOT)))]; }
 
-    /** Trait plus épais pour les petits, plus fin pour les grands. */
-    private Paint line(float width) { return KidsArt.stroke(width * (age == YOUNG ? 1.6f : age == OLD ? 0.85f : 1)); }
+    /** Trait plus épais pour les petits. */
+    private Paint line(float width) { return KidsArt.stroke(width * (age == YOUNG ? 1.6f : 1)); }
 
     // ---- Paysage
 
@@ -215,7 +214,7 @@ public final class Fresco {
                 }
                 continue;
             }
-            int hills = age == YOUNG ? 1 : age == OLD ? 2 : 1 + r.nextInt(2);
+            int hills = age == YOUNG ? 1 : 1 + r.nextInt(2);
             for (int n = 0; n < hills; n++) {
                 float mid = x + between(80, SLOT - 80), half = between(110, 170), top = between(250, 340);
                 Path p = new Path();
@@ -298,13 +297,13 @@ public final class Fresco {
 
     // ---- Formes
 
-    private static Paint white() {
+    static Paint white() {
         Paint p = KidsArt.fill();
         p.setColor(Color.WHITE);
         return p;
     }
 
-    private static Path rect(float l, float t, float right, float b) {
+    static Path rect(float l, float t, float right, float b) {
         Path p = new Path();
         p.addRect(l, t, right, b, Path.Direction.CW);
         return p;
@@ -373,8 +372,7 @@ public final class Fresco {
         Collections.shuffle(tasks, r);
         int first = r.nextInt(2);
         for (int i = 0; i < slots; i++) scenery(i, i % 2 == first);
-        for (int i = 0; i < slots; i++) scene(i, i % 2 == first ? tasks.get(i / 2 % 4) : age == OLD && i % 3 == 0 ? tasks.get((i / 2 + 2) % 4) : -1);
-        if (age == OLD) quests();
+        for (int i = 0; i < slots; i++) scene(i, i % 2 == first ? tasks.get(i / 2 % 4) : -1);
         title(name);
         return BlockRenderer.inkFromText(bitmap);
     }
@@ -413,7 +411,6 @@ public final class Fresco {
             else icon(fresh(w.sky), x + between(150, 250), between(140, 155), 125, 0, false);
             return;
         }
-        if (age == OLD) icon(fresh(w.sky), x + between(120, 180), between(190, 225), between(55, 75), between(-12, 12), r.nextBoolean());
         icon(fresh(guest(w, 0.4f).sky), x + between(230, SLOT - 60), between(125, 165), between(80, 112), between(-12, 12), r.nextBoolean());
     }
 
@@ -432,7 +429,6 @@ public final class Fresco {
         float at = x + (left ? between(80, 110) : between(SLOT - 110, SLOT - 80));
         World from = guest(w, 0.25f);
         icon(fresh((from.ground == SEA ? w : from).scenery), at, ground(at) + 8, between(190, 240), 0, false);
-        if (age == OLD) icon(fresh(w.scenery), x + (left ? between(280, 330) : between(60, 110)), ground(at) - 6, between(110, 140), 0, false);
     }
 
     private void weed(float x) {
@@ -456,7 +452,7 @@ public final class Fresco {
         World who = guest(w, 0.45f);
         String hero = fresh(who.heroes);
         boolean sea = w.ground == SEA;
-        float size = age == OLD ? between(155, 185) : between(185, 225), foot = sea ? between(430, 470) : ground(mid) + between(18, 36);
+        float size = between(185, 225), foot = sea ? between(430, 470) : ground(mid) + between(18, 36);
         if (sea) size *= 0.85f;
         if (task == 1) { // corps sans tête
             float feet = sea ? 505 : Math.min(BOTTOM - 4, ground(mid) + 40);
@@ -478,23 +474,13 @@ public final class Fresco {
         }
         // Un compagnon ou un petit trésor au premier plan.
         float px = x + between(24, 70), py = Math.min(BOTTOM - 2, ground(px) + between(36, 60));
-        if (Math.abs(ground(px + 30) - ground(px)) < 30) small(guest(w, 0.35f), px, py);
-        if (age == OLD) for (int n = 0; n < 2; n++) {
-            px = x + (n == 0 ? between(105, 135) : between(SLOT - 160, SLOT - 130));
-            if (Math.abs(ground(px + 30) - ground(px)) < 30) small(w, px, BOTTOM - between(0, 10));
-        }
+        if (Math.abs(ground(px + 30) - ground(px)) < 30) icon(fresh(guest(w, 0.35f).small), px, py, between(64, 88), 0, r.nextBoolean());
         if (task < 0) {
             px = x + SLOT - between(40, 80);
             py = Math.min(BOTTOM - 2, ground(px) + between(36, 60));
             if (Math.abs(ground(px + 30) - ground(px)) < 30)
                 icon(fresh((sea ? w : guest(w, 0.35f)).heroes), px, py, between(100, 125), 0, r.nextBoolean());
         }
-    }
-
-    private void small(World w, float x, float y) {
-        String s = fresh(w.small);
-        hidden.add(s);
-        icon(s, x, y, age == OLD ? between(48, 66) : between(64, 88), 0, r.nextBoolean());
     }
 
     /** Pour les petits : un seul grand personnage par scène, et rien à lire. */
@@ -510,29 +496,6 @@ public final class Fresco {
         c.scale(1.2f, 1.2f, mid, feet);
         body(mid, feet, hero);
         c.restore();
-    }
-
-    /** Pour les grands : des dessins à retrouver, et une histoire à finir. */
-    private void quests() {
-        float x = HEAD + slots * SLOT + 20;
-        String[] texts = {context.getString(R.string.page_fresco_count), context.getString(R.string.page_fresco_story)};
-        for (int n = 0; n < 2; n++) {
-            float left = n == 0 ? x : x + 260, right = n == 0 ? x + 235 : x + 660;
-            Path board = new Path();
-            board.addRoundRect(new RectF(left, 34, right, BOTTOM - 24), 24, 24, Path.Direction.CW);
-            shape(board, 6);
-            text(texts[n], (left + right) / 2, 84, 32, right - left - 30, true);
-        }
-        Paint dash = KidsArt.stroke(3);
-        dash.setPathEffect(new DashPathEffect(new float[]{10, 9}, 0));
-        int n = 0;
-        for (String s : hidden) {
-            if (n == 4) break;
-            icon(s, x + 62, 184 + 104 * n, 78, 0, false);
-            text("=", x + 128, 160 + 104 * n, 40, 40, true);
-            c.drawLine(x + 152, 166 + 104 * n, x + 214, 166 + 104 * n++, dash);
-        }
-        for (float y = 156; y < BOTTOM - 50; y += 58) c.drawLine(x + 284, y, x + 636, y, dash);
     }
 
     private String hintText(int which) { return context.getResources().getStringArray(R.array.page_fresco)[which]; }

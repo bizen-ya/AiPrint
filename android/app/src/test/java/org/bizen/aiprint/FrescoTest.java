@@ -51,13 +51,14 @@ public class FrescoTest {
         assertEquals(384, narrow.height);
     }
 
-    /** Du plus simple au plus riche ; les grands ont en plus des dessins à compter et une histoire à finir. */
+    /** Du plus simple au plus riche ; les grands ont une bande dessinée à finir. */
     @Test public void followsTheAge() throws Exception {
         MonoImage middle = draw(4, "Léa", 4, 576, 0, 1);
         for (int age : new int[]{Fresco.YOUNG, Fresco.OLD}) {
             for (int w = 0; w < Fresco.WORLDS.length; w += 2) {
                 MonoImage m = Fresco.draw(Lang.context(), Arrays.asList(Fresco.WORLDS[w], Fresco.WORLDS[w + 1]), 4, age, "Léa", w, 576);
-                assertTrue(age == Fresco.OLD ? m.width > middle.width : m.width == middle.width);
+                if (age == Fresco.YOUNG) assertEquals(middle.width, m.width);
+                assertEquals(576, m.height);
                 save("f-age" + age + "-" + w, m);
             }
         }

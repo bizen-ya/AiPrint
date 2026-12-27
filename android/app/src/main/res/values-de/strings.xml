@@ -322,9 +322,26 @@
     <string name="kids_age_young">3-5 Jahre</string>
     <string name="kids_age_middle">6-8 Jahre</string>
     <string name="kids_age_old">9-12 Jahre</string>
-    <string name="page_fresco_count">Suche und zähle</string>
-    <string name="page_fresco_story">Schreib die Geschichte weiter</string>
     <string name="kids_profile">Das Kind</string>
     <string name="kids_name">Vorname</string>
     <string name="kids_age_hint">Das Alter ändert die Riesenbilder, Labyrinthe, Spiele und erfundenen Bilder. Der Name bleibt auf diesem Gerät.</string>
+    <string name="page_comic_of">Ein Abenteuer von</string>
+    <string name="page_comic_mine">Mein Abenteuer</string>
+    <string name="page_comic_draw">Zeichne dieses Bild</string>
+    <string name="page_comic_end">Erfinde das Ende</string>
+    <string-array name="page_comic_captions">
+        <item>Plötzlich…</item>
+        <item>In der Zwischenzeit…</item>
+        <item>Etwas später…</item>
+        <item>Im selben Moment…</item>
+        <item>In jener Nacht…</item>
+        <item>Zu spät!</item>
+    </string-array>
+    <string-array name="page_comic_sounds">
+        <item>BUMM!</item>
+        <item>KRACH!</item>
+        <item>WRUMM!</item>
+        <item>ZZZAP!</item>
+        <item>WUSCH!</item>
+    </string-array>
 </resources>

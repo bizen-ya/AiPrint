@@ -1,5 +1,6 @@
 """Le service entier, avec un faux moteur qui rend une petite image."""
 import os
+import re
 import stat
 import sys
 import tempfile
@@ -100,6 +101,37 @@ class ServerTest(unittest.TestCase):
         id = self.ask("dragons", style="fresque").json()["id"]
         self.wait(id, "done")
         self.assertIn(b"1536x384", self.client.get(f"/api/images/{id}/image", headers=OK).content)
+
+    def test_frescoes_all_differ(self):
+        source = (Path(__file__).parent.parent / "android/app/src/main/java/org/bizen/aiprint/kids/Fresco.java").read_text()
+        worlds = re.findall(r'new World\("[^"]+", "[^"]+", "([^"]+)"', source)
+        self.assertEqual(len(worlds), 18)
+        both = f"on the left, {worlds[0]}; on the right, {worlds[3]}; in the middle, a happy child waves, with hills and stars behind"
+        for age in prompts.AGES:
+            for wish in worlds + [both]:
+                texts = [prompts.build(wish, "fresque", age, seed) for seed in range(20)]
+                self.assertGreater(len(set(texts)), 17)
+                self.assertNotIn("on the left", "".join(texts))
+        self.assertEqual(prompts.build(both, "fresque", 6, 5), prompts.build(both, "fresque", 6, 5))
+        for seed in range(20):  # les deux thèmes sont toujours là
+            text = prompts.build(both, "fresque", 3, seed)
+            self.assertRegex(text, "dragon|wizard|princess")
+            self.assertRegex(text, "dolphin|turtle|fish|octopus|mermaid")
+        # À 3 ans, deux personnages nommés au singulier : un pluriel ramène une foule.
+        for wish in worlds + [both]:
+            for seed in range(20):
+                self.assertEqual(len(re.findall("one big friendly|Santa Claus", prompts.fresco(wish, 3, seed))), 2)
+        self.assertEqual(prompts.single("friendly little dinosaurs"), "one big friendly dinosaur")
+        self.assertEqual(prompts.single("cheerful children dressed as pirates"), "one big friendly child dressed as a pirate")
+
+    def test_nothing_childish_for_older_ones(self):
+        source = (Path(__file__).parent.parent / "android/app/src/main/java/org/bizen/aiprint/kids/Fresco.java").read_text()
+        for wish in re.findall(r'new World\("[^"]+", "[^"]+", "([^"]+)"', source):
+            self.assertEqual(sum(k in wish for k in prompts.TEENS), 1, wish)
+            for seed in range(20):
+                text = prompts.fresco(wish, 9, seed)
+                self.assertNotRegex(text, "cute|friendly|smiling|cheerful|little|children")
+                self.assertIn("Setting: ", text)
 
     def test_age(self):
         seen = set()
