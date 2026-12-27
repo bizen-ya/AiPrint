@@ -130,7 +130,7 @@ class ServerTest(unittest.TestCase):
             self.assertEqual(sum(k in wish for k in prompts.TEENS), 1, wish)
             for seed in range(20):
                 text = prompts.fresco(wish, 9, seed)
-                self.assertNotRegex(text, "cute|friendly|smiling|cheerful|little|children|warrior|soldier|archer|mission|duel|siege|gun|sword")
+                self.assertNotRegex(text, "cute|friendly|smiling|cheerful|little|children|warrior|knight|combat|armor|soldier|archer|mission|duel|siege|gun|sword")
                 self.assertIn("Setting: ", text)
 
     def test_age(self):

@@ -50,15 +50,15 @@ VIEWS_YOUNG = (
 )
 # De 9 à 12 ans : plus rien de mignon. Chaque thème de l'application, reconnu à un mot, a ses propres sujets.
 TEENS = {
-    "dragons": ("a majestic winged dragon with detailed scales|a hooded sorceress casting a spell|a young knight in armor|a griffin|a dragon rider",
+    "dragons": ("a majestic winged dragon with detailed scales|a hooded sorceress casting a spell|a young wizard reading a big open book|a griffin|a dragon rider",
                 "a ruined fortress on a cliff|a smoking volcano|an ancient stone bridge|a mysterious rune portal"),
-    "aliens": ("an astronaut in a detailed space suit|a sleek combat robot|a strange tentacled alien|a young starship pilot|an android explorer",
+    "aliens": ("an astronaut in a detailed space suit|a sleek humanoid robot|a strange tentacled alien|a young starship pilot|an android explorer",
                "a huge space station|ringed planets|a crashed starship|an alien city with domes"),
     "dinosaurs": ("a roaring tyrannosaurus|a charging triceratops|a pack of velociraptors|a soaring pterodactyl|a teenage girl explorer with a human face and a backpack",
                   "an erupting volcano|a dense prehistoric jungle|a waterfall|giant fossils"),
     "dolphins": ("a giant squid|a deep-sea diver with a lamp|a manta ray|a hammerhead shark|a mermaid in a scale tunic|a leaping orca",
                  "a sunken galleon|the ruins of a drowned city|a futuristic submarine|a coral reef"),
-    "pirates": ("a pirate captain with a long coat|a daring girl pirate swinging on a rope|a kraken|a one-eyed sailor|a parrot in flight",
+    "pirates": ("a pirate captain in a long coat, holding a treasure map in both hands|a daring girl pirate swinging on a rope|a kraken|a one-eyed sailor|a parrot in flight",
                 "a three-masted ship in a storm|a skull-shaped island|a hidden cave full of gold|an old map and a compass"),
     "unicorns": ("a galloping unicorn with a flowing mane|a horse with four legs and large feathered wings|an elf girl playing a harp|a great stag with huge branching antlers|a young enchantress",
                  "a crystal palace|a giant ancient tree|a waterfall and floating islands|a moonlit lake"),
@@ -72,7 +72,7 @@ TEENS = {
                  "an ice cavern|a ship trapped in the ice|the northern lights|jagged snowy mountains"),
     "Santa Claus": ("reindeer flying at full gallop|a daring Santa Claus flying a high-tech sleigh|a team of elf engineers|a giant nutcracker",
                     "a huge toy factory full of gears|a snowy city by night|a steam train|a giant Christmas tree"),
-    "ghosts": ("an elegant vampire in a long cape|a ghostly knight|a werewolf howling|a young ghost hunter with a lantern|a black cat|a mummy",
+    "ghosts": ("an elegant vampire in a long cape|a transparent ghost in old-fashioned clothes|a werewolf howling|a young ghost hunter with a lantern|a black cat|a mummy",
                "a haunted manor|a twisted dead forest|an old clock tower|carved pumpkins"),
     "toy robots": ("a giant mecha robot|a young engineer with goggles|a robot dog|a flying drone|a cyborg skater",
                "a futuristic city with towers|a workshop full of machines|a flying train|giant gears"),
@@ -80,17 +80,17 @@ TEENS = {
              "skyscrapers|a street art wall|an elevated train|a big suspension bridge"),
     "clowns": ("a trapeze artist in mid-air|a fire juggler|a mysterious illusionist in a top hat|a tightrope walker|a leaping tiger",
                "a vintage big top|a mirror maze|a roller coaster|an old carousel"),
-    "cupcakes": ("a chocolate golem|a young pastry chef with a giant whisk|a gingerbread knight|a candy dragon|a caramel sea monster",
+    "cupcakes": ("a chocolate golem|a young pastry chef with a giant whisk|a gingerbread giant|a candy dragon|a caramel sea monster",
                  "a mountain of ice cream|a cake castle|a chocolate river|a forest of candy canes"),
     "football": ("a teenage soccer player in a jersey and shorts kicking a round soccer ball in mid-air|a basketball player dunking|a mountain biker in mid-air|a gymnast|a climber|a skateboarder jumping",
-                 "a packed stadium|a skate park|a steep mountain trail|a finish line"),
+                 "an empty sports field with goals|a skate park|a steep mountain trail|a finish line"),
     "sandcastles": ("a surfer on a huge wave|a kitesurfer|a scuba diver|a sea turtle|a jet ski rider|a beach volleyball player",
                     "a lighthouse on a cliff|a secret cove|a sailing regatta|a palm island"),
 }
 STORIES_TEENS = (
     "a breathtaking chase", "the discovery of a secret passage", "the start of a great expedition", "an escape just in time",
     "a spectacular competition", "the arrival of a colossal creature", "a rescue in a storm", "a mysterious object that glows",
-    "a strange machine that goes out of control", "a race against time", "two rival teams building incredible machines", "a mysterious light in the night",
+    "a strange machine that goes out of control", "a race against time", "two teams building a flying machine with big propellers", "a mysterious light in the night",
     "a gigantic leap into the void", "the exploration of a lost city", "a dazzling contest of magic and tricks", "a journey through a portal between two worlds",
 )
 VIEWS_TEENS = (
@@ -104,8 +104,8 @@ VIEWS_TEENS = (
 LOOK_TEENS = ("Very wide panoramic black and white ink line art for a coloring poster, in the style of an adventure graphic novel, "
               "confident lines of varied width, realistic proportions, no gray, no color.")
 FRESCO_TEENS = ("Dynamic, epic and stylish, for teenagers: teenage boys and girls with expressive human faces and complete bodies, detailed clothes without numbers or letters, textures and scenery, "
-                "areas left white to color. Everyone is fully dressed. Peaceful explorers with backpacks, maps and lanterns, nobody fights, no weapons. Only the characters listed, no crowd. "
-                "The drawing spreads over the whole width, no large solid black areas. ") + PAPER
+                "areas left white to color. Everyone is fully dressed. Peaceful mood, nobody fights, no weapons, nothing hanging from belts. Only the characters listed, no crowd. "
+                "The drawing spreads over the whole width, no large solid black areas, and runs off all four edges of the page. ") + PAPER
 FRESCO_AGES = {
     3: "For a three year old child: only two very large chubby characters, each easy to recognize, with a complete face, two eyes and a big smile, and nobody else. "
        "Thick bold outlines, big plain shapes, very few objects, no patterns, no small details.",
@@ -188,7 +188,7 @@ def teens(themes: list[str], draw: random.Random) -> str:
     for theme in themes:
         found = next((v for k, v in TEENS.items() if k in theme), None)
         who, where = found or (re.sub(r"\b(cute|friendly|smiling|cheerful|funny|little) ", "", theme), "")
-        heroes += draw.sample(who.split("|"), min(3 - len(themes) + 1, len(who.split("|"))))
+        heroes += draw.sample(who.split("|"), min(3 - len(themes), len(who.split("|"))))
         if where:
             places.append(draw.choice(where.split("|")))
     scene = ", ".join(heroes) + (f". Setting: {' and '.join(places)}" if places else "")
