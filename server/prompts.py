@@ -42,7 +42,7 @@ STORIES_YOUNG = (
 )
 VIEWS_YOUNG = (
     "They stand side by side and fill the whole height of the picture.",
-    "One is gigantic and lies across the whole picture, the other sits on its back.",
+    "They ride in one very long simple boat that crosses the whole picture.",
     "They ride in one very long simple cart that crosses the whole picture.",
     "They float among a few big round clouds.",
     "They face each other, one at each end of the picture.",
