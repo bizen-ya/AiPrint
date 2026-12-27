@@ -50,17 +50,17 @@ VIEWS_YOUNG = (
 )
 # De 9 à 12 ans : plus rien de mignon. Chaque thème de l'application, reconnu à un mot, a ses propres sujets.
 TEENS = {
-    "dragons": ("a majestic winged dragon with detailed scales|a hooded sorceress casting a spell|a young wizard reading a big open book|a griffin|a dragon rider",
+    "dragons": ("a majestic winged dragon with detailed scales|an old wizard in a long robe casting a spell|an owl on a pile of old books|a griffin|a dragon rider",
                 "a ruined fortress on a cliff|a smoking volcano|an ancient stone bridge|a mysterious rune portal"),
     "aliens": ("an astronaut in a detailed space suit|a sleek humanoid robot|a strange tentacled alien|a young starship pilot|an android explorer",
                "a huge space station|ringed planets|a crashed starship|an alien city with domes"),
     "dinosaurs": ("a roaring tyrannosaurus|a charging triceratops|a running velociraptor|a soaring pterodactyl|a teenage girl explorer with a human face and a backpack",
                   "an erupting volcano|a dense prehistoric jungle|a waterfall|giant fossils"),
-    "dolphins": ("a giant squid|a deep-sea diver with a lamp|a manta ray|a hammerhead shark|a mermaid in a scale tunic|a leaping orca",
+    "dolphins": ("a giant squid|a deep-sea diver with a lamp|a manta ray|a hammerhead shark|a sea turtle|a leaping orca",
                  "a sunken galleon|the ruins of a drowned city|a futuristic submarine|a coral reef"),
-    "pirates": ("a pirate captain in a long coat, holding a treasure map in both hands|a daring girl pirate swinging on a rope|a kraken|an old sailor at the wheel|a parrot in flight",
+    "pirates": ("a pirate captain in a long coat, holding a treasure map in both hands|a daring girl pirate in a long coat, swinging on a rope|a kraken|an old sailor at the wheel|a parrot in flight",
                 "a three-masted ship in a storm|a mysterious jungle island|a hidden cave full of gold|an old map and a compass"),
-    "unicorns": ("a galloping unicorn with a flowing mane|a horse with four legs and large feathered wings|an elf girl playing a harp|a great stag with huge branching antlers|a young enchantress",
+    "unicorns": ("a galloping unicorn with a flowing mane|a horse with four legs and large feathered wings|an elf girl playing a harp|a great stag with huge branching antlers|an old enchanter in a long robe",
                  "a crystal palace|a giant ancient tree|a waterfall and floating islands|a moonlit lake"),
     "lions": ("a roaring lion|a charging rhinoceros|a leaping cheetah|an old elephant with great tusks|a hot-air balloon",
               "baobab trees|a wide river with crocodiles|a stormy horizon|rocky cliffs"),
@@ -78,13 +78,13 @@ TEENS = {
                "a futuristic city with towers|a workshop full of machines|a flying train|giant gears"),
     "cars": ("a racing car drifting|a skateboarder jumping|a motorbike rider|a firefighter in action|a street artist|a parkour runner",
              "skyscrapers|a street art wall|an elevated train|a big suspension bridge"),
-    "clowns": ("a trapeze artist in mid-air|a fire juggler|a mysterious illusionist in a top hat|a tightrope walker|a leaping tiger",
+    "clowns": ("a trapeze artist in a long star costume|a fire juggler|a mysterious illusionist in a top hat|a tightrope walker|a leaping tiger",
                "a vintage big top|a mirror maze|a roller coaster|an old carousel"),
     "cupcakes": ("a chocolate golem|a young pastry chef with a giant whisk|a gingerbread giant|a candy dragon|a caramel sea monster",
                  "a mountain of ice cream|a cake castle|a chocolate river|a forest of candy canes"),
-    "football": ("a teenage soccer player in a jersey and shorts kicking a round soccer ball in mid-air|a basketball player dunking|a mountain biker in mid-air|a gymnast|a climber|a skateboarder jumping",
+    "football": ("a teenage soccer player in a jersey and shorts kicking a round soccer ball in mid-air|a teenage basketball player in a plain shirt, jumping with a ball|a mountain biker in mid-air|a gymnast in a tracksuit|a climber|a skateboarder jumping",
                  "an empty sports field with goals|a skate park|a steep mountain trail|a finish line"),
-    "sandcastles": ("a surfer on a huge wave|a kitesurfer|a scuba diver|a sea turtle|a jet ski rider|a beach volleyball player",
+    "sandcastles": ("a surfer in a wetsuit on a huge wave|a kitesurfer in a wetsuit|a scuba diver|a sea turtle|a leaping dolphin|a giant crab",
                     "a lighthouse on a cliff|a secret cove|a sailing regatta|a palm island"),
 }
 STORIES_TEENS = (
@@ -105,7 +105,7 @@ LOOK_TEENS = ("Very wide panoramic black and white ink line art for a coloring p
               "confident lines of varied width, realistic proportions, no gray, no color.")
 # Ni « ados », ni « héros », ni « armes », même pour les interdire : le moteur les dessine aussitôt, en troupe équipée.
 FRESCO_TEENS = ("Dynamic, epic and stylish, detailed textures and scenery, areas left white to color. Calm and peaceful wonder. "
-                "Only the subjects listed, each one alone, complete, with a clearly visible head, far apart from each other. "
+                "Any clothing is long and loose. Only the subjects listed, each one alone, complete, with a clearly visible head, far apart from each other. "
                 "The drawing spreads over the whole width, no large solid black areas, and runs off all four edges of the page. ") + PAPER
 FRESCO_AGES = {
     3: "For a three year old child: only two very large chubby characters, each easy to recognize, with a complete face, two eyes and a big smile, and nobody else. "
@@ -200,7 +200,7 @@ def fresco(description: str, age: int, seed: int) -> str:
     """Une fresque nouvelle à chaque tirage : quelques éléments des thèmes demandés, une histoire et une composition."""
     draw = random.Random(seed)
     # L'application écrit « on the left, <thème>; on the right, <thème>; in the middle, … » (Fresco.request).
-    themes = [re.sub(r"^on the (left|right), ", "", t) for t in description.strip().split("; ") if not t.startswith("in the middle, ")]
+    themes = [re.sub(r"^on the (left|right), ", "", t) for t in description.strip().replace("a mermaid", "a mermaid in a T-shirt").split("; ") if not t.startswith("in the middle, ")]
     draw.shuffle(themes)
     if age == 9:
         return teens(themes, draw)
