@@ -54,15 +54,15 @@ TEENS = {
                 "a ruined fortress on a cliff|a smoking volcano|an ancient stone bridge|a mysterious rune portal"),
     "aliens": ("an astronaut in a detailed space suit|a sleek humanoid robot|a strange tentacled alien|a young starship pilot|an android explorer",
                "a huge space station|ringed planets|a crashed starship|an alien city with domes"),
-    "dinosaurs": ("a roaring tyrannosaurus|a charging triceratops|a pack of velociraptors|a soaring pterodactyl|a teenage girl explorer with a human face and a backpack",
+    "dinosaurs": ("a roaring tyrannosaurus|a charging triceratops|a running velociraptor|a soaring pterodactyl|a teenage girl explorer with a human face and a backpack",
                   "an erupting volcano|a dense prehistoric jungle|a waterfall|giant fossils"),
     "dolphins": ("a giant squid|a deep-sea diver with a lamp|a manta ray|a hammerhead shark|a mermaid in a scale tunic|a leaping orca",
                  "a sunken galleon|the ruins of a drowned city|a futuristic submarine|a coral reef"),
-    "pirates": ("a pirate captain in a long coat, holding a treasure map in both hands|a daring girl pirate swinging on a rope|a kraken|a one-eyed sailor|a parrot in flight",
-                "a three-masted ship in a storm|a skull-shaped island|a hidden cave full of gold|an old map and a compass"),
+    "pirates": ("a pirate captain in a long coat, holding a treasure map in both hands|a daring girl pirate swinging on a rope|a kraken|an old sailor at the wheel|a parrot in flight",
+                "a three-masted ship in a storm|a mysterious jungle island|a hidden cave full of gold|an old map and a compass"),
     "unicorns": ("a galloping unicorn with a flowing mane|a horse with four legs and large feathered wings|an elf girl playing a harp|a great stag with huge branching antlers|a young enchantress",
                  "a crystal palace|a giant ancient tree|a waterfall and floating islands|a moonlit lake"),
-    "lions": ("a roaring lion|a charging rhinoceros|a leaping cheetah|an old elephant with great tusks|a young photographer in a jeep",
+    "lions": ("a roaring lion|a charging rhinoceros|a leaping cheetah|an old elephant with great tusks|a hot-air balloon",
               "baobab trees|a wide river with crocodiles|a stormy horizon|rocky cliffs"),
     "foxes": ("a running wolf|a great stag|a sly fox|an owl with spread wings|a young ranger with a lantern|a huge bear",
               "gigantic twisted trees|a ruined watchtower|a misty river|a rope bridge between trees"),
@@ -70,7 +70,7 @@ TEENS = {
              "a windmill|a monster tractor|an old barn full of strange machines|a corn maze"),
     "penguins": ("a polar explorer|a pack of sled dogs|a polar bear|a snowboarder in mid-air|a yeti|a mammoth",
                  "an ice cavern|a ship trapped in the ice|the northern lights|jagged snowy mountains"),
-    "Santa Claus": ("reindeer flying at full gallop|a daring Santa Claus flying a high-tech sleigh|a team of elf engineers|a giant nutcracker",
+    "Santa Claus": ("reindeer flying at full gallop|a daring Santa Claus flying a high-tech sleigh|an elf engineer|a giant nutcracker",
                     "a huge toy factory full of gears|a snowy city by night|a steam train|a giant Christmas tree"),
     "ghosts": ("an elegant vampire in a long cape|a transparent ghost in old-fashioned clothes|a werewolf howling|a young ghost hunter with a lantern|a black cat|a mummy",
                "a haunted manor|a twisted dead forest|an old clock tower|carved pumpkins"),
@@ -88,23 +88,24 @@ TEENS = {
                     "a lighthouse on a cliff|a secret cove|a sailing regatta|a palm island"),
 }
 STORIES_TEENS = (
-    "a breathtaking chase", "the discovery of a secret passage", "the start of a great expedition", "an escape just in time",
-    "a spectacular competition", "the arrival of a colossal creature", "a rescue in a storm", "a mysterious object that glows",
-    "a strange machine that goes out of control", "a race against time", "two teams building a flying machine with big propellers", "a mysterious light in the night",
-    "a gigantic leap into the void", "the exploration of a lost city", "a dazzling contest of magic and tricks", "a journey through a portal between two worlds",
+    "a dizzying flight", "the discovery of a secret passage", "the start of a great journey", "an amazing discovery",
+    "a sudden giant wave of light", "the arrival of a colossal creature", "a storm is coming", "a mysterious object that glows",
+    "a strange machine that goes out of control", "everything speeds up", "a flying machine with big propellers takes off", "a mysterious light in the night",
+    "a gigantic leap into the void", "a lost city appears", "a dazzling display of magic", "a journey through a portal between two worlds",
 )
 VIEWS_TEENS = (
     "Dramatic low angle, with one imposing figure in the foreground and a vast landscape behind.",
     "Wide cinematic view from above, with deep perspective.",
     "Strong diagonal composition, everything rushes across the picture with speed lines.",
-    "Seen from behind, the main characters stand still with empty hands and look at an immense scenery.",
-    "Large close-up of a confident, curious teenage face at one side, the action unfolds in the distance.",
+    "An immense scenery fills the picture, and the subjects look small in it.",
+    "Large close-up of the first subject at one side, a vast scenery in the distance.",
     "Several depths: detailed foreground plants in outline, the action in the middle, a huge skyline behind.",
 )
 LOOK_TEENS = ("Very wide panoramic black and white ink line art for a coloring poster, in the style of an adventure graphic novel, "
               "confident lines of varied width, realistic proportions, no gray, no color.")
-FRESCO_TEENS = ("Dynamic, epic and stylish, for teenagers: every person is a teenager with a clearly visible head, an expressive human face and a complete body, detailed clothes without numbers or letters, textures and scenery, "
-                "areas left white to color. Everyone is fully dressed. Peaceful mood, nobody fights, no weapons. Only the characters listed, no crowd. "
+# Ni « ados », ni « héros », ni « armes », même pour les interdire : le moteur les dessine aussitôt, en troupe équipée.
+FRESCO_TEENS = ("Dynamic, epic and stylish, detailed textures and scenery, areas left white to color. Calm and peaceful wonder. "
+                "Only the subjects listed, each one alone, complete, with a clearly visible head, far apart from each other. "
                 "The drawing spreads over the whole width, no large solid black areas, and runs off all four edges of the page. ") + PAPER
 FRESCO_AGES = {
     3: "For a three year old child: only two very large chubby characters, each easy to recognize, with a complete face, two eyes and a big smile, and nobody else. "
