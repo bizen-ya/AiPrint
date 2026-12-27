@@ -322,9 +322,26 @@
     <string name="kids_age_young">3-5 años</string>
     <string name="kids_age_middle">6-8 años</string>
     <string name="kids_age_old">9-12 años</string>
-    <string name="page_fresco_count">Busca y cuenta</string>
-    <string name="page_fresco_story">Escribe cómo sigue la historia</string>
     <string name="kids_profile">El niño o la niña</string>
     <string name="kids_name">Nombre</string>
     <string name="kids_age_hint">La edad cambia los dibujos gigantes, los laberintos, los juegos y los dibujos inventados. El nombre se queda en este dispositivo.</string>
+    <string name="page_comic_of">Una aventura de</string>
+    <string name="page_comic_mine">Mi aventura</string>
+    <string name="page_comic_draw">Dibuja esta viñeta</string>
+    <string name="page_comic_end">Inventa el final</string>
+    <string-array name="page_comic_captions">
+        <item>De repente…</item>
+        <item>Mientras tanto…</item>
+        <item>Un poco más tarde…</item>
+        <item>En ese mismo momento…</item>
+        <item>Aquella noche…</item>
+        <item>¡Demasiado tarde!</item>
+    </string-array>
+    <string-array name="page_comic_sounds">
+        <item>¡BUM!</item>
+        <item>¡CRAC!</item>
+        <item>¡BRUM!</item>
+        <item>¡ZZZAP!</item>
+        <item>¡FIUUU!</item>
+    </string-array>
 </resources>

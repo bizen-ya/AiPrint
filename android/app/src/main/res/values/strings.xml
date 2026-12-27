@@ -322,9 +322,26 @@
     <string name="kids_age_young">3-5 years</string>
     <string name="kids_age_middle">6-8 years</string>
     <string name="kids_age_old">9-12 years</string>
-    <string name="page_fresco_count">Find and count</string>
-    <string name="page_fresco_story">Write what happens next</string>
     <string name="kids_profile">The child</string>
     <string name="kids_name">First name</string>
     <string name="kids_age_hint">The age changes the giant pictures, mazes, games and invented drawings. The name stays on this device.</string>
+    <string name="page_comic_of">An adventure by</string>
+    <string name="page_comic_mine">My adventure</string>
+    <string name="page_comic_draw">Draw this panel</string>
+    <string name="page_comic_end">Invent the ending</string>
+    <string-array name="page_comic_captions">
+        <item>Suddenly…</item>
+        <item>Meanwhile…</item>
+        <item>A little later…</item>
+        <item>At that very moment…</item>
+        <item>That night…</item>
+        <item>Too late!</item>
+    </string-array>
+    <string-array name="page_comic_sounds">
+        <item>BOOM!</item>
+        <item>CRACK!</item>
+        <item>VROOM!</item>
+        <item>ZZZAP!</item>
+        <item>WHOOSH!</item>
+    </string-array>
 </resources>
