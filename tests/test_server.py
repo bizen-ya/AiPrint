@@ -1,5 +1,6 @@
 """Le service entier, avec un faux moteur qui rend une petite image."""
 import os
+from collections import deque
 import re
 import stat
 import sys
@@ -132,6 +133,17 @@ class ServerTest(unittest.TestCase):
                 text = prompts.build(wish, "fresque", 9, seed)
                 self.assertNotRegex(text, r"\b(cute|friendly|smiling|cheerful|little|children|warrior|knight|combat|armor|soldier|archer|mission|duel|siege|gun|sword|weapon|fight|hero|team|skull|mermaid)\b")
                 self.assertIn("Setting: ", text)
+
+    def test_older_ones_never_see_the_same_ideas_in_a_row(self):
+        recent, texts = deque(maxlen=400), []
+        wish = "friendly little dinosaurs, with palm trees and a volcano"
+        for seed in range(9):
+            texts.append(prompts.build(wish, "fresque", 9, seed, recent))
+        for options in (prompts.VIEWS_TEENS, prompts.STORIES_TEENS, prompts.MOODS_TEENS, prompts.HANDS_TEENS,
+                        prompts.TEENS["dinosaurs"][1].split("|")):
+            used = [o for t in texts for o in options if o.rstrip(".") in t]
+            self.assertEqual(len(used), 9)
+            self.assertEqual(len(set(used)), 9)
 
     def test_age(self):
         seen = set()

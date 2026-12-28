@@ -33,6 +33,7 @@ class Job:
     style: str
     seed: int
     age: int = 6
+    prompt: str = field(default="", repr=False)
     photo: bytes | None = field(default=None, repr=False)  # effacée dès que le dessin est terminé
     id: str = field(default_factory=lambda: secrets.token_urlsafe(12))
     state: str = "waiting"  # waiting, running, done, failed, cancelled
@@ -86,6 +87,8 @@ class Manager:
         self.waiting: deque[Job] = deque()
         self.jobs: dict[str, Job] = {}
         self.current: Job | None = None
+        # Idées déjà tirées pour les fresques (nos propres mots, jamais ceux de la demande), pour ne pas les reprendre trop vite.
+        self.recent: deque[str] = deque(maxlen=400)
         # Durée de la dernière image de chaque sorte.
         self.seconds = {"vignette": float(FIRST_GUESS), "photo": FIRST_GUESS * 1.6, "fresque": FIRST_GUESS * 1.6}
         self.stopping = False
@@ -119,7 +122,7 @@ class Manager:
             self._clean()
             if len(self.waiting) >= config.MAX_QUEUE:
                 raise QueueFull
-            job = Job(description, style, secrets.randbelow(2**31), age, photo)
+            job = Job(description, style, secrets.randbelow(2**31), age, photo=photo)
             self.jobs[job.id] = job
             self.waiting.append(job)
             self.lock.notify_all()
@@ -214,13 +217,16 @@ class Manager:
                 log.warning("échec sur GPU, nouvel essai sur le processeur : %s", exc)
 
     def _run(self, job: Job, device: str) -> None:
+        if not job.prompt:  # le même texte si le dessin est repris sur le processeur
+            job.prompt = (prompts.character(job.style, job.seed) if job.photo
+                          else prompts.build(job.description, job.style, job.age, job.seed, self.recent))
         width, height = config.WIDE if job.kind == "fresque" else (config.SIDE, config.SIDE)
         command = [
             config.ENGINE,
             "--diffusion-model", str(config.MODELS_DIR / "dit.gguf"),
             "--llm", str(config.MODELS_DIR / "llm.gguf"),
             "--vae", str(config.MODELS_DIR / "vae.safetensors"),
-            "--prompt", prompts.character(job.style, job.seed) if job.photo else prompts.build(job.description, job.style, job.age, job.seed),
+            "--prompt", job.prompt,
             "--cfg-scale", "1.0", "--steps", str(config.STEPS), "--seed", str(job.seed),
             "--width", str(width), "--height", str(height),
             "--output", str(job.path),
