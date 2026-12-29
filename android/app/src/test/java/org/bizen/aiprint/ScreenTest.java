@@ -577,6 +577,7 @@ public class ScreenTest {
         server.createContext("/", new com.sun.net.httpserver.HttpHandler() {
             @Override public void handle(com.sun.net.httpserver.HttpExchange x) throws IOException {
                 names.add(String.valueOf(x.getRequestHeaders().getFirst("X-AiPrint-Device")));
+                if (!"AiPrint".equals(x.getRequestHeaders().getFirst("User-Agent"))) names.add("null");
                 boolean known = !x.getRequestURI().getPath().equals("/api/activity") || answer[0] != null;
                 byte[] body = (known && answer[0] != null ? answer[0] : "{}").getBytes("UTF-8");
                 x.sendResponseHeaders(known ? 200 : 404, body.length);
