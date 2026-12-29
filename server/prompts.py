@@ -55,7 +55,7 @@ TEENS = {
         "a majestic winged dragon with detailed scales|an old wizard in a long robe casting a spell|an owl on a pile of old books|a griffin|a dragon rider"
         "|a long serpentine eastern dragon in the clouds|a baby dragon hatching from a giant egg|a phoenix with spread wings|a stone giant covered with moss|an alchemist among bubbling flasks|a white stag with glowing antlers",
         "a ruined fortress on a cliff|a smoking volcano|an ancient stone bridge|a mysterious rune portal"
-        "|a floating castle|a library with endless shelves|a cave of giant crystals|a village on the back of a giant turtle|a stairway into the clouds",
+        "|a floating castle|a library with endless shelves|a cave of giant crystals|a stairway into the clouds",
     ),
     "aliens": (
         "an astronaut in a detailed space suit|a sleek humanoid robot|a strange tentacled alien|a young starship pilot|an android explorer"
@@ -67,13 +67,13 @@ TEENS = {
         "a roaring tyrannosaurus|a charging triceratops|a running velociraptor|a soaring pterodactyl|a teenage girl explorer with a human face and a backpack"
         "|a gigantic long-necked brachiosaurus|a stegosaurus with great back plates|a spinosaurus wading in a river|an ankylosaurus with a club tail|a parasaurolophus calling|a nest with hatching eggs",
         "an erupting volcano|a dense prehistoric jungle|a waterfall|giant fossils"
-        "|a tar lake with steam|a canyon with giant skeletons in the rock|a prehistoric beach at low tide|a forest of giant ferns|a sky full of falling stars",
+        "|a tar lake with steam|a prehistoric beach at low tide|a forest of giant ferns|a sky full of falling stars",
     ),
     "dolphins": (
-        "a giant squid|a deep-sea diver with a lamp|a manta ray|a hammerhead shark|a sea turtle|a leaping orca"
-        "|a giant seahorse|a humpback whale|an anglerfish with its lamp|a huge octopus|a swarm of jellyfish|a nautilus with a spiral shell",
+        "a giant squid|a deep-sea diver with a lamp|a manta ray|a hammerhead shark|a leaping orca"
+        "|a humpback whale|a huge octopus|a swarm of jellyfish",
         "a sunken galleon|the ruins of a drowned city|a futuristic submarine|a coral reef"
-        "|a forest of giant kelp|an underwater volcano|a glass research station on the sea floor|a deep trench with glowing creatures|an arch of whale bones",
+        "|a forest of giant kelp|an underwater volcano|a glass research station on the sea floor|a deep trench with glowing creatures|an arch of coral",
     ),
     "pirates": (
         "a pirate captain in a long coat, holding a treasure map in both hands|a daring girl pirate in a long coat, swinging on a rope|a kraken|an old sailor at the wheel|a parrot in flight"
@@ -165,37 +165,39 @@ STORIES_TEENS = (
     "a sudden giant wave of light", "the arrival of a colossal creature", "a storm is coming", "a mysterious object that glows",
     "a strange machine that goes out of control", "everything speeds up", "a flying machine with big propellers takes off", "a mysterious light in the night",
     "a gigantic leap into the void", "a lost city appears", "a dazzling display of magic", "a journey through a portal between two worlds",
-    "a giant door slowly opens", "time stands still, everything hangs in the air", "a river changes its course", "the ground turns transparent",
+    "a giant door slowly opens", "time stands still, everything hangs in the air", "a river changes its course",
     "a map comes to life", "a secret garden wakes up", "a great migration crosses the sky", "music makes everything dance", "a huge shadow passes over",
     "everything grows to an enormous size", "a message in a bottle arrives", "a bridge builds itself", "stars fall softly to the ground",
 )
-VIEWS_TEENS = (
+# Ces cadrages disent déjà où sont les sujets.
+PLACED_VIEWS_TEENS = (
     "Dramatic low angle, with one imposing figure in the foreground and a vast landscape behind.",
-    "Wide cinematic view from above, with deep perspective.",
-    "Strong diagonal composition, everything rushes across the picture with speed lines.",
     "An immense scenery fills the picture, and the subjects look small in it.",
     "Large close-up of the first subject at one side, a vast scenery in the distance.",
+    "The first subject is so gigantic that its body winds across the whole picture.",
+    "Tiny subjects at the far left, one immense empty sky with a single huge sun.",
+)
+VIEWS_TEENS = (
+    "Wide cinematic view from above, with deep perspective.",
+    "Strong diagonal composition, everything rushes across the picture with speed lines.",
     "Several depths: detailed foreground plants in outline, the action in the middle, a huge skyline behind.",
     "Cutaway view: the world above the ground and the secret world below it.",
     "Everything turns in one huge spiral around the center of the picture.",
     "Seen through a big natural arch of rock and leaves that surrounds the scene.",
-    "The first subject is so gigantic that its body winds across the whole picture.",
     "Seen from very high, like an illustrated treasure map with a winding route.",
     "Almost symmetrical composition around one monumental central building.",
     "The scenery changes from left to right, from night to full daylight.",
-    "Upside-down reflection: the scene above, its strange reflection in calm water below.",
     "Worm's-eye view from the grass, everything towers up to the sky.",
-    "Tiny subjects at the far left, one immense empty sky with a single huge sun.",
 )
 MOODS_TEENS = (
-    "long rays of morning sun", "a sky full of stars and two moons", "swirling mist", "heavy slanting rain", "fresh snow everywhere",
+    "long rays of morning sun", "a few big stars and two moons", "swirling mist", "heavy slanting rain", "fresh snow everywhere",
     "strong wind with flying leaves", "a solar eclipse", "enormous sculpted clouds", "a quiet evening with lanterns", "northern lights",
     "a dust storm on the horizon", "clear summer light", "thousands of fireflies", "giant soap bubbles in the air", "a flock of birds everywhere",
 )
 TWISTS_TEENS = (
-    "everything is built from gears and brass pipes", "nature has overgrown everything with giant plants", "islands and objects float in the air",
+    "everything is built from gears and brass pipes", "nature has overgrown everything with giant plants", "islands of rock float in the air",
     "the whole world fits inside a glass bottle", "everything is carved in ancient stone with patterns", "everything is made of folded paper",
-    "a very futuristic world with smooth shapes", "giant crystals grow everywhere", "everyday objects are as big as mountains",
+    "giant crystals grow everywhere",
     "ancient Egypt style buildings", "old Japanese print scenery with waves and pines", "an ice world with transparent shapes",
     "a jungle temple world", "a world of books, letters and ink", "ordinary world, very realistic", "ordinary world, very realistic",
 )
@@ -205,12 +207,22 @@ HANDS_TEENS = (
     "bold angular woodcut strokes", "flowing ornamental Art Nouveau curves", "loose energetic brush lines", "precise architectural drawing lines",
     "delicate stippled dots and thin outlines", "sharp dynamic manga ink lines", "rounded sculptural lines with contour hatching",
 )
+# À deux sujets, sans cette phrase, le moteur en met un à gauche, un à droite, et laisse le milieu vide.
+PLACES_TEENS = (
+    "The first one is huge in the center, the second one tiny in the distance.",
+    "The first one rises gigantic behind the mountains, the second one is small on the ground in front.",
+    "The second one is large and close in the center, the first one far away on the horizon.",
+    "The first one is large and slightly right of center, the second one small in the middle distance.",
+    "The first one crosses the center of the picture, the second one watches from a high place behind it.",
+)
 LOOK_TEENS = ("Very wide panoramic black and white ink line art for a coloring poster, in the style of an adventure graphic novel, "
               "{hand}, realistic proportions, no gray, no color.")
 # Ni « ados », ni « héros », ni « armes », même pour les interdire : le moteur les dessine aussitôt, en troupe équipée.
 FRESCO_TEENS = ("Dynamic, epic and stylish, detailed textures and scenery, areas left white to color. Calm and peaceful wonder. "
-                "Any clothing is long and loose. Only the subjects listed, each one alone, complete, with a clearly visible head, far apart from each other. "
-                "The drawing spreads over the whole width, no large solid black areas, and runs off all four edges of the page. ") + PAPER
+                "Any clothing is long and loose. Only the subjects listed, each one complete, with a clearly visible head. "
+                "The drawing spreads over the whole width, no large solid black areas, and is cropped by the edges of the page. "
+                # « No frame » en fait dessiner un.
+                "Pure black ink on plain white paper, wordless.")
 FRESCO_AGES = {
     3: "For a three year old child: only two very large chubby characters, each easy to recognize, with a complete face, two eyes and a big smile, and nobody else. "
        "Thick bold outlines, big plain shapes, very few objects, no patterns, no small details.",
@@ -306,12 +318,17 @@ def teens(themes: list[str], draw: random.Random, recent: deque | None) -> tuple
         found = next((v for k, v in TEENS.items() if k in theme), None)
         who, where = found or (re.sub(r"\b(cute|friendly|smiling|cheerful|funny|little) ", "", theme), "")
         # Un seul sujet, parfois, change beaucoup l'image.
-        heroes += choose(draw, who.split("|"), recent, draw.randint(1, 2) if len(themes) == 1 else 1)
+        heroes += choose(draw, who.split("|"), recent, 2 if len(themes) == 1 and draw.random() < 0.3 else 1)
         if where:
             places += choose(draw, where.split("|"), recent)
     one = lambda options: choose(draw, options, recent)[0]
-    scene = ", ".join(heroes) + (f". Setting: {' and '.join(places)}" if places else "")
-    return (f"{scene}. World: {one(TWISTS_TEENS)}. Atmosphere: {one(MOODS_TEENS)}. What happens: {one(STORIES_TEENS)}. {one(VIEWS_TEENS)[:-1]}",
+    scene = ", ".join(heroes)
+    view = one(VIEWS_TEENS + PLACED_VIEWS_TEENS)[:-1]
+    if view + "." in VIEWS_TEENS:
+        scene += f". {one(PLACES_TEENS)[:-1]}" if len(heroes) == 2 else ", large in the center"
+    if places:
+        scene += f". Setting: {' and '.join(places)}"
+    return (f"{scene}. World: {one(TWISTS_TEENS)}. Atmosphere: {one(MOODS_TEENS)}. What happens: {one(STORIES_TEENS)}. {view}",
             LOOK_TEENS.format(hand=one(HANDS_TEENS)))
 
 

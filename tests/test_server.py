@@ -165,13 +165,13 @@ class ServerTest(unittest.TestCase):
     def test_older_ones_never_see_the_same_ideas_in_a_row(self):
         recent, texts = deque(maxlen=400), []
         wish = "friendly little dinosaurs, with palm trees and a volcano"
-        for seed in range(9):
+        for seed in range(8):
             texts.append(prompts.build(wish, "fresque", 9, seed, recent))
-        for options in (prompts.VIEWS_TEENS, prompts.STORIES_TEENS, prompts.MOODS_TEENS, prompts.HANDS_TEENS,
+        for options in (prompts.VIEWS_TEENS + prompts.PLACED_VIEWS_TEENS, prompts.STORIES_TEENS, prompts.MOODS_TEENS, prompts.HANDS_TEENS,
                         prompts.TEENS["dinosaurs"][1].split("|")):
             used = [o for t in texts for o in options if o.rstrip(".") in t]
-            self.assertEqual(len(used), 9)
-            self.assertEqual(len(set(used)), 9)
+            self.assertEqual(len(used), 8)
+            self.assertEqual(len(set(used)), 8)
 
     def test_age(self):
         seen = set()
