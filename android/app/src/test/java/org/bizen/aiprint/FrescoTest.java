@@ -106,7 +106,7 @@ public class FrescoTest {
             ScreenTest.settle();
             RuntimeEnvironment.getApplication().getSharedPreferences("aiprint", 0).edit().putInt("kid_age", 2).commit();
             ScreenTest.tap(ScreenTest.byText(root, "les dragons"));
-            View ask = ScreenTest.byText(root, "Demander au dessinateur (4 min)");
+            View ask = ScreenTest.byText(root, "Demander au dessinateur");
             assertTrue("grisé sans serveur", ask.getAlpha() < 0.5f);
             ScreenTest.tap(ask);
             assertNotNull(ScreenTest.byVisibleText(root, "Le dessinateur n'est pas branché. Demande à un grand."));
