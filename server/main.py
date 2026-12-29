@@ -35,10 +35,14 @@ def normalize(code: str) -> bytes:
     return code.replace("-", "").replace(" ", "").lower().encode()
 
 
-def authorized(authorization: Annotated[str, Header()] = "") -> None:
+def authorized(authorization: Annotated[str, Header()] = "", x_aiprint_device: Annotated[str, Header()] = "") -> str:
+    """Vérifie le code et rend le modèle de l'appareil, montré dans l'écran « Serveur » de l'application."""
     kind, _, code = authorization.partition(" ")
     if kind.lower() != "bearer" or not secrets.compare_digest(normalize(code), state["code"]):
         raise HTTPException(401, "Code d'accès incorrect.")
+    device = "".join(c for c in x_aiprint_device if c.isprintable()).strip()[:40]
+    manager.met(device)
+    return device
 
 
 def find(id: str) -> Job:
@@ -49,6 +53,7 @@ def find(id: str) -> Job:
 
 
 Access = Depends(authorized)
+Device = Annotated[str, Access]
 Found = Annotated[Job, Depends(find)]
 
 
@@ -86,13 +91,19 @@ def access():
     return {"ok": True}
 
 
-@app.post("/api/images", status_code=202, dependencies=[Access])
-def create(wish: Wish):
-    return add(wish.description, wish.style, age=wish.age)
+@app.get("/api/activity", dependencies=[Access])
+def activity():
+    """Dessins en cours, en attente et récents, appareils actifs. Jamais les descriptions."""
+    return manager.activity()
 
 
-@app.post("/api/characters", status_code=202, dependencies=[Access])
-async def character(request: Request, style: str):
+@app.post("/api/images", status_code=202)
+def create(wish: Wish, device: Device):
+    return add(wish.description, wish.style, age=wish.age, device=device)
+
+
+@app.post("/api/characters", status_code=202)
+async def character(request: Request, style: str, device: Device):
     """Change une photo JPEG, envoyée telle quelle, en personnage dessiné. La suite passe par /api/images."""
     if style not in prompts.CHARACTERS:
         raise HTTPException(422, "Style inconnu.")
@@ -103,12 +114,12 @@ async def character(request: Request, style: str):
             raise HTTPException(413, "Photo trop lourde.")
     if not photo.startswith(b"\xff\xd8\xff"):
         raise HTTPException(422, "Photo JPEG attendue.")
-    return add("", style, bytes(photo))
+    return add("", style, bytes(photo), device=device)
 
 
-def add(description: str, style: str, photo: bytes | None = None, age: int = 6) -> dict:
+def add(description: str, style: str, photo: bytes | None = None, age: int = 6, device: str = "") -> dict:
     try:
-        return manager.view(manager.add(description, style, photo, age))
+        return manager.view(manager.add(description, style, photo, age, device))
     except QueueFull:
         raise HTTPException(429, "Trop de vignettes en attente. Réessayez plus tard.") from None
 

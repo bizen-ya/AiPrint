@@ -344,4 +344,24 @@
         <item>ZZZAP!</item>
         <item>WHOOSH!</item>
     </string-array>
+    <string name="server_activity">Right now</string>
+    <string name="server_idle">No drawing in progress</string>
+    <string name="server_left">About %1$s left</string>
+    <string name="server_waiting">Waiting</string>
+    <string name="server_wait_gpu">Another program is using the graphics card. The drawing will start as soon as it is free.</string>
+    <string name="server_wait_memory">The server is short of memory. The drawing will start as soon as some is freed.</string>
+    <string name="server_devices">Active devices</string>
+    <string name="server_this_device">%1$s (this device)</string>
+    <string name="server_now">Now</string>
+    <string name="server_recent">Latest drawings</string>
+    <string name="server_took">Done in %1$s</string>
+    <string name="server_failed">Failed</string>
+    <string name="server_cancelled">Cancelled</string>
+    <string name="server_ago">%1$s ago</string>
+    <string name="server_seconds">%1$d s</string>
+    <string name="server_minutes">%1$d min</string>
+    <string name="server_hours">%1$d h</string>
+    <string name="server_kind_drawing">Drawing</string>
+    <string name="server_kind_photo">Character</string>
+    <string name="server_kind_fresco">Giant drawing</string>
 </resources>

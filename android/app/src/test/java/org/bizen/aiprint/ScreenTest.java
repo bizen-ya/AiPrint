@@ -562,6 +562,56 @@ public class ScreenTest {
         }
     }
 
+    @Test public void serverActivity() throws Exception { activity("s-activite"); }
+
+    @Test @Config(qualifiers = "fr-w360dp-h640dp-night-xhdpi", fontScale = 1.3f) public void serverActivitySmallScreen() throws Exception { activity("s-activite-petit"); }
+
+    /** Dessins en cours et en attente, appareils, derniers dessins ; rien du tout avec un serveur plus ancien. */
+    private void activity(String shot) throws Exception {
+        final String[] answer = {"{\"running\":{\"kind\":\"fresque\",\"device\":\"SM-X210\",\"remaining\":12,\"progress\":0.4},"
+                + "\"waiting\":[{\"kind\":\"photo\",\"device\":\"Pixel 8\",\"remaining\":30}],\"reason\":null,"
+                + "\"finished\":[{\"kind\":\"vignette\",\"device\":\"Pixel 8\",\"state\":\"done\",\"seconds\":20,\"ago\":250}],"
+                + "\"devices\":[{\"name\":\"SM-X210\",\"ago\":2},{\"name\":\"Pixel 8\",\"ago\":240}]}"};
+        final java.util.List<String> names = java.util.Collections.synchronizedList(new java.util.ArrayList<String>());
+        com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", new com.sun.net.httpserver.HttpHandler() {
+            @Override public void handle(com.sun.net.httpserver.HttpExchange x) throws IOException {
+                names.add(String.valueOf(x.getRequestHeaders().getFirst("X-AiPrint-Device")));
+                boolean known = !x.getRequestURI().getPath().equals("/api/activity") || answer[0] != null;
+                byte[] body = (known && answer[0] != null ? answer[0] : "{}").getBytes("UTF-8");
+                x.sendResponseHeaders(known ? 200 : 404, body.length);
+                x.getResponseBody().write(body);
+                x.close();
+            }
+        });
+        server.start();
+        try {
+            RuntimeEnvironment.getApplication().getSharedPreferences("service", 0).edit()
+                    .putString("address", "http://127.0.0.1:" + server.getAddress().getPort()).putString("code", "abcd").commit();
+            org.bizen.aiprint.ui.ServerActivity a = Robolectric.buildActivity(org.bizen.aiprint.ui.ServerActivity.class).setup().get();
+            View root = a.getWindow().getDecorView();
+            settle();
+            settle();
+            assertNotNull(byText(root, "En ce moment"));
+            assertNotNull(byText(root, "En attente"));
+            assertNotNull(byText(root, "Appareils actifs"));
+            assertFalse(names.contains("null"));
+            shot(shot, a, null);
+            answer[0] = "{\"running\":null,\"waiting\":[{\"kind\":\"vignette\",\"device\":\"\"}],\"reason\":\"gpu\",\"finished\":[],\"devices\":[]}";
+            Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(4));
+            settle();
+            assertNull(byText(root, "Appareils actifs"));
+            assertNotNull(byText(root, "Un autre programme utilise la carte graphique. Le dessin commencera dès qu'elle sera libre."));
+            answer[0] = null;
+            Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(4));
+            settle();
+            assertNull(byText(root, "En ce moment"));
+            assertNotNull(byText(root, "Connecté"));
+        } finally {
+            server.stop(0);
+        }
+    }
+
     static View byVisibleText(View v, String s) {
         View r = byText(v, s);
         for (View p = r; p != null; p = p.getParent() instanceof View ? (View) p.getParent() : null)

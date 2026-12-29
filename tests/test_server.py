@@ -94,6 +94,24 @@ class ServerTest(unittest.TestCase):
         self.wait(second, "done")
         self.wait(first, "cancelled")
 
+    def test_activity(self):
+        self.assertEqual(self.client.get("/api/activity").status_code, 401)
+        tablet = {**OK, "X-AiPrint-Device": "Tablette A9"}
+        ids = [self.client.post("/api/images", json={"description": "un secret", "style": s}, headers=tablet).json()["id"] for s in ("fresque", "trait")]
+        now = self.client.get("/api/activity", headers=OK)
+        self.assertNotIn("secret", now.text)
+        self.assertNotIn(ids[0], now.text)  # avec le numéro, on pourrait lire le dessin d'un autre
+        now = now.json()
+        lines = [now["running"]] * bool(now["running"]) + now["waiting"]
+        self.assertEqual([(l["kind"], l["device"]) for l in lines][-1], ("vignette", "Tablette A9"))
+        self.assertEqual([d["name"] for d in now["devices"]], ["Tablette A9"])
+        for id in ids:
+            self.wait(id, "done")
+        time.sleep(0.1)
+        now = self.client.get("/api/activity", headers=OK).json()
+        self.assertEqual((now["running"], now["waiting"]), (None, []))
+        self.assertEqual([f["kind"] for f in now["finished"][:2]], ["vignette", "fresque"])
+
     def test_waits_for_a_busy_intel_card(self):
         gauge = folder / "drm/card2/device/hwmon/hwmon3/energy1_input"
         gauge.parent.mkdir(parents=True)

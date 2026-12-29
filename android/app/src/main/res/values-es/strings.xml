@@ -344,4 +344,24 @@
         <item>¡ZZZAP!</item>
         <item>¡FIUUU!</item>
     </string-array>
+    <string name="server_activity">Ahora mismo</string>
+    <string name="server_idle">Ningún dibujo en curso</string>
+    <string name="server_left">Quedan unos %1$s</string>
+    <string name="server_waiting">En espera</string>
+    <string name="server_wait_gpu">Otro programa está usando la tarjeta gráfica. El dibujo empezará en cuanto quede libre.</string>
+    <string name="server_wait_memory">Al servidor le falta memoria. El dibujo empezará en cuanto se libere.</string>
+    <string name="server_devices">Dispositivos activos</string>
+    <string name="server_this_device">%1$s (este dispositivo)</string>
+    <string name="server_now">Ahora</string>
+    <string name="server_recent">Últimos dibujos</string>
+    <string name="server_took">Hecho en %1$s</string>
+    <string name="server_failed">Fallido</string>
+    <string name="server_cancelled">Cancelado</string>
+    <string name="server_ago">hace %1$s</string>
+    <string name="server_seconds">%1$d s</string>
+    <string name="server_minutes">%1$d min</string>
+    <string name="server_hours">%1$d h</string>
+    <string name="server_kind_drawing">Dibujo</string>
+    <string name="server_kind_photo">Personaje</string>
+    <string name="server_kind_fresco">Dibujo gigante</string>
 </resources>

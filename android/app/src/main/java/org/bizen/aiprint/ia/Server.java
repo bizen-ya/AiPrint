@@ -47,6 +47,17 @@ public final class Server {
         return state();
     }
 
+    /** Activité du serveur, hors du fil principal ; null si elle est inconnue. */
+    public Activity activity() {
+        String code = prefs.getString("code", null);
+        if (code == null || isOff(prefs)) return null;
+        try {
+            return new DrawingClient(address(), code).activity();
+        } catch (DrawingException e) {
+            return null;
+        }
+    }
+
     public void connect(String address, String code) {
         SharedPreferences.Editor e = prefs.edit();
         if (!address.equals(address())) for (String slot : SLOTS) e.remove(slot + "pending"); // dessins d'un autre serveur
