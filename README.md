@@ -37,6 +37,7 @@ L'application envoie une description, le serveur dessine une image de 512 × 512
 - Modèle : FLUX.2 klein 4B, avec le moteur stable-diffusion.cpp, sur GPU via Vulkan, sinon sur processeur
 - Une image à la fois ; les autres attendent leur tour
 - Un seul code d'accès, partagé par vos appareils
+- L'écran « Serveur » montre les dessins en cours, la file d'attente, les derniers dessins et les appareils actifs (modèle de l'appareil, gardé en mémoire dix minutes). Jamais ce qui est dessiné
 - Une photo peut être changée en personnage dessiné. Elle est effacée du serveur dès que le dessin est terminé
 - L'application va chercher l'image même fermée, prévient par une notification et la garde dans « Mes images » (200 par mode au plus, sur l'appareil)
 - Les descriptions ne sont jamais écrites dans le journal. Les images restent en mémoire, un jour au plus

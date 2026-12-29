@@ -53,7 +53,7 @@ VIEWS_YOUNG = (
 TEENS = {
     "dragons": (
         "a majestic winged dragon with detailed scales|an old wizard in a long robe casting a spell|an owl on a pile of old books|a griffin|a dragon rider"
-        "|a long serpentine eastern dragon in the clouds|a baby dragon hatching from a giant egg|a phoenix with spread wings|a stone giant covered with moss|an alchemist among bubbling flasks|a white stag with glowing antlers",
+        "|a long serpentine eastern dragon in the clouds|a baby dragon hatching from a giant egg|a phoenix with spread wings|a giant tortoise covered with moss and flowers|an alchemist among bubbling flasks|a white stag with glowing antlers",
         "a ruined fortress on a cliff|a smoking volcano|an ancient stone bridge|a mysterious rune portal"
         "|a floating castle|a library with endless shelves|a cave of giant crystals|a stairway into the clouds",
     ),
@@ -113,7 +113,7 @@ TEENS = {
     ),
     "Santa Claus": (
         "reindeer flying at full gallop|a daring Santa Claus flying a high-tech sleigh|an elf engineer|a giant nutcracker"
-        "|a mechanical reindeer made of gears|a polar bear carrying a lantern|an owl delivering a letter|a snow giant|an old toymaker at the workbench|a wooden rocking horse coming alive",
+        "|a mechanical reindeer made of gears|a polar bear carrying a lantern|an owl delivering a letter|a snowman as tall as a house|an old toymaker at the workbench|a wooden rocking horse coming alive",
         "a huge toy factory full of gears|a snowy city by night|a steam train|a giant Christmas tree"
         "|a village inside a snow globe|a clock tower at midnight|a sorting hall full of parcels|a frozen harbor with lit boats|a mountain railway viaduct",
     ),
@@ -162,11 +162,11 @@ TEENS = {
 }
 STORIES_TEENS = (
     "a dizzying flight", "the discovery of a secret passage", "the start of a great journey", "an amazing discovery",
-    "a sudden giant wave of light", "the arrival of a colossal creature", "a storm is coming", "a mysterious object that glows",
+    "a sudden giant wave of light", "a storm is coming", "a mysterious object that glows",
     "a strange machine that goes out of control", "everything speeds up", "a flying machine with big propellers takes off", "a mysterious light in the night",
     "a gigantic leap into the void", "a lost city appears", "a dazzling display of magic", "a journey through a portal between two worlds",
     "a giant door slowly opens", "time stands still, everything hangs in the air", "a river changes its course",
-    "a map comes to life", "a secret garden wakes up", "a great migration crosses the sky", "music makes everything dance", "a huge shadow passes over",
+    "a map comes to life", "a secret garden wakes up", "a great migration crosses the sky", "music makes everything dance",
     "everything grows to an enormous size", "a message in a bottle arrives", "a bridge builds itself", "stars fall softly to the ground",
 )
 # Ces cadrages disent déjà où sont les sujets.

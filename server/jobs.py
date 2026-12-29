@@ -32,6 +32,7 @@ class Job:
     style: str
     seed: int
     age: int = 6
+    device: str = ""  # modèle de l'appareil qui demande
     prompt: str = field(default="", repr=False)
     photo: bytes | None = field(default=None, repr=False)  # effacée dès que le dessin est terminé
     id: str = field(default_factory=lambda: secrets.token_urlsafe(12))
@@ -112,6 +113,9 @@ class Manager:
         self.recent: deque[str] = deque(maxlen=400)
         # Durée de la dernière image de chaque sorte.
         self.seconds = {"vignette": config.FIRST_GUESS, "photo": config.FIRST_GUESS * 1.6, "fresque": config.FIRST_GUESS * 1.6}
+        self.reason: str | None = None  # pourquoi le premier dessin attend
+        self.devices: dict[str, float] = {}
+        self.finished: deque[dict] = deque(maxlen=5)
         self.stopping = False
         self.thread: threading.Thread | None = None
 
@@ -138,12 +142,12 @@ class Manager:
     def alive(self) -> bool:
         return self.thread is not None and self.thread.is_alive()
 
-    def add(self, description: str, style: str, photo: bytes | None = None, age: int = 6) -> Job:
+    def add(self, description: str, style: str, photo: bytes | None = None, age: int = 6, device: str = "") -> Job:
         with self.lock:
             self._clean()
             if len(self.waiting) >= config.MAX_QUEUE:
                 raise QueueFull
-            job = Job(description, style, secrets.randbelow(2**31), age, photo=photo)
+            job = Job(description, style, secrets.randbelow(2**31), age, device, photo=photo)
             self.jobs[job.id] = job
             self.waiting.append(job)
             self.lock.notify_all()
@@ -162,6 +166,27 @@ class Manager:
             if job.state in ("done", "failed"):
                 job.path.unlink(missing_ok=True)
                 self.jobs.pop(job.id, None)
+
+    def met(self, device: str) -> None:
+        with self.lock:
+            if device and (device in self.devices or len(self.devices) < 50):
+                self.devices[device] = time.time()
+
+    def activity(self) -> dict:
+        with self.lock:
+            now = time.time()
+            self.devices = {name: seen for name, seen in self.devices.items() if now - seen < 600}
+
+            def line(job: Job) -> dict:
+                return {**self.view(job), "id": "", "kind": job.kind, "device": job.device}
+            return {
+                "running": line(self.current) if self.current and self.current.state == "running" else None,
+                "waiting": [line(job) for job in self.waiting],
+                "reason": self.reason if self.waiting and not self.current else None,
+                "finished": [{**d, "ago": round(now - d["ago"])} for d in reversed(self.finished)],
+                "devices": [{"name": name, "ago": round(now - seen)}
+                            for name, seen in sorted(self.devices.items(), key=lambda d: -d[1])],
+            }
 
     def view(self, job: Job) -> dict:
         """État montré à l'application. « remaining » : secondes estimées avant la fin."""
@@ -191,6 +216,7 @@ class Manager:
         while self.waiting and not self.stopping and calm < 2 and time.monotonic() < limit:
             reason = busy()
             calm = 0 if reason else calm + 1
+            self.reason = None if not reason else "memory" if "mémoire" in reason else "gpu" if reason == "GPU occupé" else self.reason
             if reason and not told:
                 log.info("dessin en attente : %s", reason)
                 told = True
@@ -208,6 +234,7 @@ class Manager:
                     continue  # tout a été annulé pendant l'attente
                 if self.stopping:
                     return
+                self.reason = None
                 job = self.current = self.waiting.popleft()
                 job.state, job.started = "running", time.time()
             state, kind = "failed", job.kind
@@ -224,6 +251,8 @@ class Manager:
                 job.reference.unlink(missing_ok=True)
             with self.lock:
                 job.state = "cancelled" if job.cancel.is_set() else state
+                self.finished.append({"kind": kind, "device": job.device, "state": job.state, "seconds": round(time.time() - job.started),
+                                      "ago": time.time()})
                 job.ended, job.photo = time.time(), None
                 self.current = None
 
