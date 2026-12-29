@@ -133,6 +133,7 @@ class ServerTest(unittest.TestCase):
             id = self.ask("a").json()["id"]
             time.sleep(0.6)
             self.wait(id, "waiting")
+            self.assertEqual(self.client.get("/api/activity", headers=OK).json()["reason"], "gpu")
             watts[0] = 38
             self.wait(id, "done")
         finally:

@@ -216,7 +216,9 @@ class Manager:
         while self.waiting and not self.stopping and calm < 2 and time.monotonic() < limit:
             reason = busy()
             calm = 0 if reason else calm + 1
-            self.reason = None if not reason else "memory" if "mémoire" in reason else "gpu" if reason == "GPU occupé" else self.reason
+            # Juste après un dessin, la carte consomme encore un instant : ce n'est pas un autre programme.
+            early = time.monotonic() < limit - config.PATIENCE + 3 * config.ROOM_CHECK
+            self.reason = None if not reason or early else "memory" if "mémoire" in reason else "gpu" if reason == "GPU occupé" else self.reason
             if reason and not told:
                 log.info("dessin en attente : %s", reason)
                 told = True

@@ -79,7 +79,7 @@ TEENS = {
         "a pirate captain in a long coat, holding a treasure map in both hands|a daring girl pirate in a long coat, swinging on a rope|a kraken|an old sailor at the wheel|a parrot in flight"
         "|a monkey stealing a golden crown|a giant sea turtle carrying an island|a ship's cat on a barrel|a cartographer bent over a table of maps|a leaping marlin|a lookout in the crow's nest",
         "a three-masted ship in a storm|a mysterious jungle island|a hidden cave full of gold|an old map and a compass"
-        "|a harbor with crooked houses|a ship graveyard in the fog|a waterfall hiding a cave|a lighthouse in a storm|a village on stilts",
+        "|a harbor with crooked houses|a waterfall hiding a cave|a lighthouse in a storm|a village on stilts",
     ),
     "unicorns": (
         "a galloping unicorn with a flowing mane|a horse with four legs and large feathered wings|an elf girl playing a harp|a great stag with huge branching antlers|an old enchanter in a long robe"
