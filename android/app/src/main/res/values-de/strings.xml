@@ -344,4 +344,24 @@
         <item>ZZZAP!</item>
         <item>WUSCH!</item>
     </string-array>
+    <string name="server_activity">Im Moment</string>
+    <string name="server_idle">Gerade wird nichts gezeichnet</string>
+    <string name="server_left">Noch etwa %1$s</string>
+    <string name="server_waiting">Wartet</string>
+    <string name="server_wait_gpu">Ein anderes Programm nutzt die Grafikkarte. Das Bild beginnt, sobald sie frei ist.</string>
+    <string name="server_wait_memory">Dem Server fehlt Speicher. Das Bild beginnt, sobald wieder genug frei ist.</string>
+    <string name="server_devices">Aktive Geräte</string>
+    <string name="server_this_device">%1$s (dieses Gerät)</string>
+    <string name="server_now">Jetzt</string>
+    <string name="server_recent">Letzte Bilder</string>
+    <string name="server_took">Fertig in %1$s</string>
+    <string name="server_failed">Fehlgeschlagen</string>
+    <string name="server_cancelled">Abgebrochen</string>
+    <string name="server_ago">vor %1$s</string>
+    <string name="server_seconds">%1$d s</string>
+    <string name="server_minutes">%1$d min</string>
+    <string name="server_hours">%1$d h</string>
+    <string name="server_kind_drawing">Bild</string>
+    <string name="server_kind_photo">Figur</string>
+    <string name="server_kind_fresco">Riesenbild</string>
 </resources>

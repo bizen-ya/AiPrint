@@ -357,4 +357,24 @@
         <item>ZZZAP !</item>
         <item>WOUSH !</item>
     </string-array>
+    <string name="server_activity">En ce moment</string>
+    <string name="server_idle">Aucun dessin en cours</string>
+    <string name="server_left">Encore %1$s environ</string>
+    <string name="server_waiting">En attente</string>
+    <string name="server_wait_gpu">Un autre programme utilise la carte graphique. Le dessin commencera dès qu\'elle sera libre.</string>
+    <string name="server_wait_memory">Le serveur manque de mémoire. Le dessin commencera dès qu\'elle sera libérée.</string>
+    <string name="server_devices">Appareils actifs</string>
+    <string name="server_this_device">%1$s (cet appareil)</string>
+    <string name="server_now">Maintenant</string>
+    <string name="server_recent">Derniers dessins</string>
+    <string name="server_took">Fait en %1$s</string>
+    <string name="server_failed">Échec</string>
+    <string name="server_cancelled">Annulé</string>
+    <string name="server_ago">il y a %1$s</string>
+    <string name="server_seconds">%1$d s</string>
+    <string name="server_minutes">%1$d min</string>
+    <string name="server_hours">%1$d h</string>
+    <string name="server_kind_drawing">Dessin</string>
+    <string name="server_kind_photo">Personnage</string>
+    <string name="server_kind_fresco">Fresque</string>
 </resources>

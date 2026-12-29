@@ -10,11 +10,13 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.bizen.aiprint.R;
+import org.bizen.aiprint.ia.Activity;
 import org.bizen.aiprint.ia.DrawingClient;
 import org.bizen.aiprint.ia.DrawingClient.DrawingException;
 import org.bizen.aiprint.ia.Server;
@@ -26,6 +28,14 @@ public final class ServerActivity extends LocalizedActivity {
     private Ui ui;
     private Server server;
     private LinearLayout body;
+    /** Activité du serveur, relue toutes les trois secondes tant que l'écran est visible. */
+    private LinearLayout live;
+    private Activity activity;
+    private boolean visible;
+    private static final long REFRESH_MS = 3000;
+    private final Runnable refresh = new Runnable() {
+        @Override public void run() { readActivity(); }
+    };
     /** Vrai quand on change l'adresse ou le code d'un serveur déjà réglé. */
     private boolean editing;
     /** Vrai pendant qu'on interroge le serveur. */
@@ -54,6 +64,39 @@ public final class ServerActivity extends LocalizedActivity {
         if (server.state() != Server.NONE && server.state() != Server.OFF) check();
     }
 
+    @Override protected void onResume() {
+        super.onResume();
+        visible = true;
+        watch(0);
+    }
+
+    @Override protected void onPause() {
+        visible = false;
+        main.removeCallbacks(refresh);
+        super.onPause();
+    }
+
+    private void watch(long delay) {
+        main.removeCallbacks(refresh);
+        if (visible && !editing && server.isReady()) main.postDelayed(refresh, delay);
+    }
+
+    private void readActivity() {
+        network.execute(new Runnable() {
+            @Override public void run() {
+                final Activity now = server.activity();
+                main.post(new Runnable() {
+                    @Override public void run() {
+                        if (isDestroyed()) return;
+                        activity = now;
+                        showActivity();
+                        watch(REFRESH_MS);
+                    }
+                });
+            }
+        });
+    }
+
     @Override protected void onDestroy() {
         network.shutdown();
         super.onDestroy();
@@ -63,6 +106,9 @@ public final class ServerActivity extends LocalizedActivity {
         body.removeAllViews();
         int state = server.state();
         body.addView(card(state), ui.full(0));
+        live = ui.column();
+        body.addView(live, ui.full(0));
+        showActivity();
         if (state == Server.OFF && !editing) {
             TextView on = ui.button(R.string.server_reconnect, true);
             on.setMinHeight(ui.dp(52));
@@ -138,6 +184,74 @@ public final class ServerActivity extends LocalizedActivity {
         return card;
     }
 
+    private void showActivity() {
+        live.removeAllViews();
+        if (activity == null || editing || checking || !server.isReady()) return;
+        LinearLayout now = panel(R.string.server_activity);
+        if (activity.running != null) drawing(now, activity.running, true);
+        for (Activity.Drawing d : activity.waiting) drawing(now, d, false);
+        if (activity.running == null && activity.waiting.isEmpty()) now.addView(ui.label(getString(R.string.server_idle), 15, R.color.on_panel_soft), ui.full(8));
+        if (!activity.reason.isEmpty())
+            now.addView(ui.label(getString(activity.reason.equals("gpu") ? R.string.server_wait_gpu : R.string.server_wait_memory), 14, R.color.accent), ui.full(8));
+        if (!activity.devices.isEmpty()) {
+            LinearLayout who = panel(R.string.server_devices);
+            for (Activity.Device d : activity.devices) {
+                boolean me = d.name.equals(DrawingClient.deviceName());
+                line(who, me ? getString(R.string.server_this_device, d.name) : d.name, d.ago < 20 ? getString(R.string.server_now) : ago(d.ago));
+            }
+        }
+        if (!activity.finished.isEmpty()) {
+            LinearLayout done = panel(R.string.server_recent);
+            for (Activity.Drawing d : activity.finished)
+                line(done, name(d), (d.state.equals("done") ? getString(R.string.server_took, duration(d.seconds))
+                        : getString(d.state.equals("cancelled") ? R.string.server_cancelled : R.string.server_failed)) + " · " + ago(d.ago));
+        }
+    }
+
+    private LinearLayout panel(int title) {
+        LinearLayout l = ui.column();
+        l.setBackground(ui.round(R.color.panel, 24));
+        ui.shadow(l, 1.5f);
+        l.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(16));
+        TextView t = ui.label(getString(title), 17, R.color.on_panel);
+        t.setTypeface(ui.black());
+        l.addView(t);
+        live.addView(l, ui.full(12));
+        return l;
+    }
+
+    /** Un dessin en cours, avec sa barre, ou en attente. */
+    private void drawing(LinearLayout to, Activity.Drawing d, boolean running) {
+        line(to, name(d), running ? getString(R.string.server_left, duration(d.remaining)) : getString(R.string.server_waiting));
+        if (!running) return;
+        ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(100);
+        bar.setProgress(Math.round(d.progress * 100));
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(ui.color(R.color.accent)));
+        to.addView(bar, ui.full(4));
+    }
+
+    private void line(LinearLayout to, String main, String detail) {
+        TextView t = ui.label(main, 15, R.color.on_panel);
+        t.setTypeface(ui.bold());
+        to.addView(t, ui.full(10));
+        to.addView(ui.label(detail, 14, R.color.on_panel_soft), ui.full(1));
+    }
+
+    private String name(Activity.Drawing d) {
+        String kind = getString(d.kind.equals("fresque") ? R.string.server_kind_fresco : d.kind.equals("photo") ? R.string.server_kind_photo : R.string.server_kind_drawing);
+        return d.device.isEmpty() ? kind : kind + " · " + d.device;
+    }
+
+    private String duration(int seconds) {
+        return seconds < 60 ? getString(R.string.server_seconds, seconds) : getString(R.string.server_minutes, (seconds + 30) / 60);
+    }
+
+    private String ago(int seconds) {
+        return seconds < 3600 ? getString(R.string.server_ago, duration(seconds))
+                : getString(R.string.server_ago, getString(R.string.server_hours, seconds / 3600));
+    }
+
     private void reconnect() {
         server.reconnect();
         editing = false;
@@ -153,7 +267,9 @@ public final class ServerActivity extends LocalizedActivity {
                 main.post(new Runnable() {
                     @Override public void run() {
                         checking = false;
-                        if (!isDestroyed()) show();
+                        if (isDestroyed()) return;
+                        show();
+                        watch(0);
                     }
                 });
             }
@@ -206,6 +322,7 @@ public final class ServerActivity extends LocalizedActivity {
                                     .hideSoftInputFromWindow(body.getWindowToken(), 0);
                             editing = false;
                             show();
+                            watch(0);
                             return;
                         }
                         button.setEnabled(true);

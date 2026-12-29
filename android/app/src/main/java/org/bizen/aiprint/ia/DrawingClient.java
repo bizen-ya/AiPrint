@@ -67,6 +67,24 @@ public final class DrawingClient {
 
     public void check() throws DrawingException { call("GET", "/api/access"); }
 
+    /** Activité du serveur, ou null s'il est trop ancien pour la donner. */
+    public Activity activity() throws DrawingException {
+        try {
+            return new Activity(new JSONObject(new String(call("GET", "/api/activity"), StandardCharsets.UTF_8)));
+        } catch (JSONException e) {
+            return null;
+        } catch (DrawingException e) {
+            if (e.messageRes == R.string.ia_err_answer) return null;
+            throw e;
+        }
+    }
+
+    /** Modèle de l'appareil, que le serveur montre dans son activité. */
+    public static String deviceName() {
+        String s = String.valueOf(android.os.Build.MODEL).replaceAll("[^ -~]", "").trim();
+        return s.length() > 40 ? s.substring(0, 40) : s;
+    }
+
     public State create(String description, String style) throws DrawingException { return create(description, style, 0); }
 
     /** age : 3, 6 ou 9, le début de la tranche d'âge, ou 0 pour ne rien préciser. */
@@ -113,6 +131,7 @@ public final class DrawingClient {
             c.setReadTimeout(30000);
             c.setInstanceFollowRedirects(false); // ne jamais porter le code à une autre adresse
             c.setRequestProperty("Authorization", "Bearer " + code);
+            c.setRequestProperty("X-AiPrint-Device", deviceName());
             if (body != null) {
                 c.setDoOutput(true);
                 c.setRequestProperty("Content-Type", type);
