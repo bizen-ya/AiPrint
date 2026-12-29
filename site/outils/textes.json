@@ -60,7 +60,8 @@
   "alt_themes": "Thèmes de dessins : animaux, dinosaures, espace, licornes, pirates",
   "h_bd": "De 9 à 12 ans, une bande dessinée à finir",
   "p_bd": "Pour les plus grands, la fresque devient une aventure en plusieurs cases, avec des bulles à remplir, des cases à dessiner et une fin à inventer.",
-  "alt_bd": "Bande dessinée au nom de Léa avec un dinosaure, un poisson, un volcan et des cases vides"
+  "alt_bd": "Bande dessinée au nom de Léa avec un dinosaure, un poisson, un volcan et des cases vides",
+  "p_appareils": "Chaque échange avec votre serveur contient aussi le modèle de l'appareil, par exemple « Pixel 8 ». Tous les appareils qui ont le code voient dans l'application quels modèles sont actifs, et quels dessins sont en cours ou viennent d'être faits, mais jamais ce qu'ils représentent."
  },
  "en": {
   "titre": "AiPrint: print to a Phomemo M02 Pro, without ads",
@@ -123,7 +124,8 @@
   "alt_themes": "Drawing themes: animals, dinosaurs, space, unicorns, pirates",
   "h_bd": "Ages 9 to 12: a comic strip to finish",
   "p_bd": "For older children, the giant drawing becomes an adventure in panels, with speech bubbles to fill, panels to draw and an ending to make up.",
-  "alt_bd": "Comic strip named after Léa with a dinosaur, a fish, a volcano and empty panels"
+  "alt_bd": "Comic strip named after Léa with a dinosaur, a fish, a volcano and empty panels",
+  "p_appareils": "Every exchange with your server also includes the device model, such as “Pixel 8”. In the app, every device that has the code can see which models are active, and which drawings are under way or just finished, but never what they show."
  },
  "de": {
   "titre": "AiPrint: mit dem Phomemo M02 Pro drucken, ohne Werbung",
@@ -186,7 +188,8 @@
   "alt_themes": "Themen zum Malen: Tiere, Dinosaurier, Weltraum, Einhörner, Piraten",
   "h_bd": "Von 9 bis 12 Jahren: ein Comic zum Fertigmalen",
   "p_bd": "Für ältere Kinder wird das Riesenbild zu einem Abenteuer in mehreren Bildern, mit leeren Sprechblasen, Feldern zum Zeichnen und einem Ende zum Ausdenken.",
-  "alt_bd": "Comic mit dem Namen Léa, einem Dinosaurier, einem Fisch, einem Vulkan und leeren Feldern"
+  "alt_bd": "Comic mit dem Namen Léa, einem Dinosaurier, einem Fisch, einem Vulkan und leeren Feldern",
+  "p_appareils": "Bei jedem Austausch mit Ihrem Server wird auch das Gerätemodell übertragen, zum Beispiel „Pixel 8“. Alle Geräte mit dem Zugangscode sehen in der App, welche Modelle aktiv sind und welche Zeichnungen gerade entstehen oder eben fertig wurden, aber nie, was sie zeigen."
  },
  "es": {
   "titre": "AiPrint: imprime en una Phomemo M02 Pro, sin publicidad",
@@ -249,7 +252,8 @@
   "alt_themes": "Temas de dibujos: animales, dinosaurios, espacio, unicornios, piratas",
   "h_bd": "De 9 a 12 años, un cómic para terminar",
   "p_bd": "Para los mayores, el dibujo gigante se convierte en una aventura en viñetas, con bocadillos para rellenar, viñetas para dibujar y un final para inventar.",
-  "alt_bd": "Cómic con el nombre de Léa, un dinosaurio, un pez, un volcán y viñetas vacías"
+  "alt_bd": "Cómic con el nombre de Léa, un dinosaurio, un pez, un volcán y viñetas vacías",
+  "p_appareils": "Cada intercambio con tu servidor incluye también el modelo del dispositivo, por ejemplo «Pixel 8». Todos los dispositivos que tienen el código ven en la aplicación qué modelos están activos y qué dibujos están en curso o recién terminados, pero nunca lo que representan."
  },
  "it": {
   "titre": "AiPrint: stampa con una Phomemo M02 Pro, senza pubblicità",
@@ -312,6 +316,7 @@
   "alt_themes": "Temi dei disegni: animali, dinosauri, spazio, unicorni, pirati",
   "h_bd": "Dai 9 ai 12 anni, un fumetto da finire",
   "p_bd": "Per i più grandi, il disegno gigante diventa un’avventura a vignette, con fumetti da riempire, vignette da disegnare e un finale da inventare.",
-  "alt_bd": "Fumetto con il nome di Léa, un dinosauro, un pesce, un vulcano e vignette vuote"
+  "alt_bd": "Fumetto con il nome di Léa, un dinosauro, un pesce, un vulcano e vignette vuote",
+  "p_appareils": "Ogni scambio con il tuo server contiene anche il modello del dispositivo, per esempio «Pixel 8». Tutti i dispositivi che hanno il codice vedono nell’app quali modelli sono attivi e quali disegni sono in corso o appena finiti, ma mai che cosa rappresentano."
  }
 }

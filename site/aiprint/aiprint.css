@@ -57,7 +57,8 @@ figcaption b{display:block;color:var(--encre);font-size:19px;font-weight:650}
 .prive{padding:clamp(28px,5vw,56px);border-radius:28px;background:var(--peche);color:var(--brun)}
 .prive p{max-width:36em;margin-top:14px;font-size:19px}
 .prive h3{margin-top:32px}
-.prive h3+p{margin-top:8px;font-size:17px}
+.prive h3~p{font-size:17px}
+.prive h3+p{margin-top:8px}
 .prive :focus-visible{outline-color:var(--brun)}
 
 /* Vraies sorties du mode enfant */
