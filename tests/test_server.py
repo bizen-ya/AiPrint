@@ -1,9 +1,11 @@
 """Le service entier, avec un faux moteur qui rend une petite image."""
 import os
+from collections import deque
 import re
 import stat
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -92,6 +94,33 @@ class ServerTest(unittest.TestCase):
         self.wait(second, "done")
         self.wait(first, "cancelled")
 
+    def test_waits_for_a_busy_intel_card(self):
+        gauge = folder / "drm/card2/device/hwmon/hwmon3/energy1_input"
+        gauge.parent.mkdir(parents=True)
+        self.addCleanup(gauge.unlink)
+        watts, stop = [190], threading.Event()
+
+        def count():  # un compteur en microjoules, comme celui du pilote
+            joules, last = 5e9, time.monotonic()
+            while not stop.wait(0.005):
+                now = time.monotonic()
+                joules, last = joules + watts[0] * 1e6 * (now - last), now
+                part = gauge.with_name("part")
+                part.write_text(f"{int(joules)}\n")
+                part.replace(gauge)
+        gauge.write_text("5000000000\n")
+        thread = threading.Thread(target=count)
+        thread.start()
+        try:
+            id = self.ask("a").json()["id"]
+            time.sleep(0.6)
+            self.wait(id, "waiting")
+            watts[0] = 38
+            self.wait(id, "done")
+        finally:
+            stop.set()
+            thread.join()
+
     def test_every_style(self):
         for style in prompts.STYLES:
             id = self.ask("un chat", style=style).json()["id"]
@@ -129,9 +158,20 @@ class ServerTest(unittest.TestCase):
         for wish in re.findall(r'new World\("[^"]+", "[^"]+", "([^"]+)"', source):
             self.assertEqual(sum(k in wish for k in prompts.TEENS), 1, wish)
             for seed in range(20):
-                text = prompts.fresco(wish, 9, seed)
-                self.assertNotRegex(text, "cute|friendly|smiling|cheerful|little|children")
+                text = prompts.build(wish, "fresque", 9, seed)
+                self.assertNotRegex(text, r"\b(cute|friendly|smiling|cheerful|little|children|warrior|knight|combat|armor|soldier|archer|mission|duel|siege|gun|sword|weapon|fight|hero|team|skull|mermaid)\b")
                 self.assertIn("Setting: ", text)
+
+    def test_older_ones_never_see_the_same_ideas_in_a_row(self):
+        recent, texts = deque(maxlen=400), []
+        wish = "friendly little dinosaurs, with palm trees and a volcano"
+        for seed in range(8):
+            texts.append(prompts.build(wish, "fresque", 9, seed, recent))
+        for options in (prompts.VIEWS_TEENS + prompts.PLACED_VIEWS_TEENS, prompts.STORIES_TEENS, prompts.MOODS_TEENS, prompts.HANDS_TEENS,
+                        prompts.TEENS["dinosaurs"][1].split("|")):
+            used = [o for t in texts for o in options if o.rstrip(".") in t]
+            self.assertEqual(len(used), 8)
+            self.assertEqual(len(set(used)), 8)
 
     def test_age(self):
         seen = set()
