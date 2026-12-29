@@ -19,7 +19,7 @@ Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
 
 - quatre onglets : créer, dessins, activités et mes dessins
 - des dessins par thème, des rosaces à colorier, des labyrinthes, des jeux, des étiquettes, des diplômes et des marque-pages, tous disponibles sans connexion
-- une longue fresque à colorier et à compléter, dessinée par l'application à partir d'un ou deux mots, nouvelle à chaque fois et sans connexion ; ou, au choix, dessinée par le service en quatre minutes environ
+- une longue fresque à colorier et à compléter, dessinée par l'application à partir d'un ou deux mots, nouvelle à chaque fois et sans connexion ; ou, au choix, dessinée par le service en trente secondes à quatre minutes selon la carte graphique
 - des mots illustrés à combiner, que le service dessine. Aucun texte libre ne part au serveur
 - un petit bouton pour le prénom et la tranche d'âge (3-5, 6-8 ou 9-12 ans), qui adapte les fresques, les labyrinthes, les jeux et les dessins inventés. Le prénom ne quitte pas l'appareil
 - un bouton « Mode normal » pour en sortir ; l'application se rouvre dans le dernier mode utilisé
@@ -70,6 +70,9 @@ Le service n'écoute que sur `127.0.0.1:8091` et ne fait pas de HTTPS. [`deploy/
 | --- | --- | --- |
 | `AIPRINT_DEVICE` | `gpu` | `cpu` : ne pas utiliser le GPU. Avec `gpu`, le processeur prend le relais en cas d'échec |
 | `AIPRINT_GPU_GB` | `4` | Mémoire GPU utilisable, en Gio |
+| `AIPRINT_OFFLOAD` | `1` | `0` : garder les modèles sur la carte, plus rapide, à partir de 8 Gio de mémoire GPU |
+| `AIPRINT_FIRST_GUESS` | `240` | Durée annoncée avant la première image, en secondes |
+| `AIPRINT_MAX_GPU_WATTS` | `80` | Carte Intel : au-delà de cette consommation, le service attend que l'autre programme ait fini |
 | `AIPRINT_SIDE` | `512` | Côté de l'image, en pixels |
 | `AIPRINT_STEPS` | `4` | Étapes de calcul |
 | `AIPRINT_TIMEOUT` | `1800` | Durée maximale d'une image, en secondes |

@@ -5,6 +5,7 @@ import re
 import stat
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -92,6 +93,33 @@ class ServerTest(unittest.TestCase):
         meminfo.write_text("MemTotal: 13000000 kB\nMemAvailable: 9000000 kB\n")
         self.wait(second, "done")
         self.wait(first, "cancelled")
+
+    def test_waits_for_a_busy_intel_card(self):
+        gauge = folder / "drm/card2/device/hwmon/hwmon3/energy1_input"
+        gauge.parent.mkdir(parents=True)
+        self.addCleanup(gauge.unlink)
+        watts, stop = [190], threading.Event()
+
+        def count():  # un compteur en microjoules, comme celui du pilote
+            joules, last = 5e9, time.monotonic()
+            while not stop.wait(0.005):
+                now = time.monotonic()
+                joules, last = joules + watts[0] * 1e6 * (now - last), now
+                part = gauge.with_name("part")
+                part.write_text(f"{int(joules)}\n")
+                part.replace(gauge)
+        gauge.write_text("5000000000\n")
+        thread = threading.Thread(target=count)
+        thread.start()
+        try:
+            id = self.ask("a").json()["id"]
+            time.sleep(0.6)
+            self.wait(id, "waiting")
+            watts[0] = 38
+            self.wait(id, "done")
+        finally:
+            stop.set()
+            thread.join()
 
     def test_every_style(self):
         for style in prompts.STYLES:

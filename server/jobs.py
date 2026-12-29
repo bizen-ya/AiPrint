@@ -16,7 +16,6 @@ from pathlib import Path
 from . import config, prompts
 
 log = logging.getLogger("aiprint.jobs")
-FIRST_GUESS = 240  # secondes, avant d'avoir mesuré une première image
 
 
 class QueueFull(Exception):
@@ -54,6 +53,19 @@ class Job:
         return config.WORK_DIR / f"{self.id}.jpg"
 
 
+_energy: dict[Path, tuple[float, int]] = {}
+
+
+def _watts(gauge: Path) -> float | None:
+    """Puissance moyenne depuis la mesure précédente, si elle est récente. Les cartes Intel ne donnent qu'un compteur d'énergie."""
+    now, joules = time.monotonic(), int(gauge.read_text())
+    before = _energy.get(gauge)
+    _energy[gauge] = now, joules
+    if not before or not 0 < now - before[0] < 30 or joules < before[1]:
+        return None
+    return (joules - before[1]) / 1e6 / (now - before[0])
+
+
 def busy() -> str | None:
     """Raison d'attendre : un autre programme de la machine occupe la mémoire ou le GPU. Illisible = libre."""
     try:
@@ -70,6 +82,15 @@ def busy() -> str | None:
                     return "GPU occupé"
             except (OSError, ValueError):
                 pass
+        for gauge in config.DRM_DIR.glob("card*/device/hwmon/hwmon*/energy1_input"):
+            try:
+                watts = _watts(gauge)
+            except (OSError, ValueError):
+                continue
+            if watts is None:
+                return "première mesure du GPU"
+            if watts >= config.MAX_GPU_WATTS:
+                return "GPU occupé"
     return None
 
 
@@ -90,7 +111,7 @@ class Manager:
         # Idées déjà tirées pour les fresques (nos propres mots, jamais ceux de la demande), pour ne pas les reprendre trop vite.
         self.recent: deque[str] = deque(maxlen=400)
         # Durée de la dernière image de chaque sorte.
-        self.seconds = {"vignette": float(FIRST_GUESS), "photo": FIRST_GUESS * 1.6, "fresque": FIRST_GUESS * 1.6}
+        self.seconds = {"vignette": config.FIRST_GUESS, "photo": config.FIRST_GUESS * 1.6, "fresque": config.FIRST_GUESS * 1.6}
         self.stopping = False
         self.thread: threading.Thread | None = None
 
@@ -238,7 +259,7 @@ class Manager:
         if device == "cpu":
             env["GGML_VK_VISIBLE_DEVICES"] = ""  # cache tous les GPU
         else:
-            command += ["--offload-to-cpu", "--max-vram", config.GPU_GB]
+            command += ["--max-vram", config.GPU_GB] + (["--offload-to-cpu"] if config.OFFLOAD else [])
         if config.THREADS:
             command += ["--threads", str(config.THREADS)]
         journal = config.WORK_DIR / "moteur.log"
