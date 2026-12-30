@@ -132,6 +132,7 @@ public final class DrawingClient {
             c.setInstanceFollowRedirects(false); // ne jamais porter le code à une autre adresse
             c.setRequestProperty("Authorization", "Bearer " + code);
             c.setRequestProperty("X-AiPrint-Device", deviceName());
+            c.setRequestProperty("User-Agent", "AiPrint"); // celui d'Android donne le modèle, que le journal du serveur web garderait
             if (body != null) {
                 c.setDoOutput(true);
                 c.setRequestProperty("Content-Type", type);

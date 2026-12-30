@@ -5,6 +5,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
+import android.graphics.ImageDecoder;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -42,6 +43,7 @@ import org.bizen.aiprint.printer.MonoImage;
 /** Mode enfant : des dessins à choisir, des mots à combiner, et rien à régler. */
 public final class KidsActivity extends LocalizedActivity implements PrintFlow.Host, Vignettes.Host {
     private static final int INK = 0xFF1B1D22;
+    private static final int REQ_CAMERA = 13, REQ_GALLERY = 14;
     /** Onglets : créer, dessins, activités, mes dessins. */
     private static final String[] TAB_ICONS = {"🪄", "🎨", "🎲", "💖"};
     private static final int[] AGES = {R.string.kids_age_young, R.string.kids_age_middle, R.string.kids_age_old};
@@ -69,6 +71,9 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         boolean flat;
         /** Dessin de la galerie, que l'on peut supprimer. */
         String file;
+        /** Recommence avec une autre photo. */
+        View.OnClickListener retake;
+        int[] formats = {R.string.kids_format_big, R.string.kids_format_small, R.string.kids_format_card};
 
         abstract MonoImage draw(KidsArt art, long seed);
     }
@@ -83,6 +88,9 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
     private PrintFlow printing;
     private Vignettes vignettes;
     private Characters characters;
+    private PhotoSource<Bitmap> photos;
+    private Screen photo;
+    private int photoFrame = 1;
 
     private ViewGroup body;
     private LinearLayout nav, profile;
@@ -111,6 +119,19 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         printing = new PrintFlow(this, prefs, this);
         vignettes = new Vignettes(this, this, Pending.KIDS);
         characters = new Characters(this, vignettes);
+        photos = new PhotoSource<Bitmap>(this, REQ_CAMERA, REQ_GALLERY) {
+            @Override Bitmap prepare(ImageDecoder.Source source) throws java.io.IOException { return decode(source, 1152); }
+            @Override void ready(Bitmap b) {
+                if (b == null) {
+                    say(R.string.import_failed);
+                    return;
+                }
+                if (photo != null && stack.peek() == photo) stack.pop();
+                photo = photo(b);
+                open(photo);
+            }
+            @Override void unavailable() { say(R.string.hero_no_camera); }
+        };
         prefs.setKidsMode(true);
         setContentView(frame());
         open(tab(0));
@@ -451,19 +472,22 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                         else characters.choose();
                     }
                 });
+                View camera = card(5, "📷", "❤", "⭐", R.string.kids_photo, R.string.kids_photo_hint, wide, new View.OnClickListener() {
+                    @Override public void onClick(View v) { choosePhoto(); }
+                });
                 View workshop = card(2, Catalog.WORKSHOP, "🌸", "💎", R.string.kids_workshop, R.string.kids_workshop_hint, wide, new View.OnClickListener() {
                     @Override public void onClick(View v) {
                         startActivity(new Intent(KidsActivity.this, CreationActivity.class).putExtra(CreationActivity.FROM_KIDS, true));
                     }
                 });
-                View lucky = card(4, "🎁", "🎈", "🎉", R.string.kids_surprise, R.string.kids_lucky_hint, wide, new View.OnClickListener() {
+                View lucky = banner(4, "🎁", R.string.kids_surprise, R.string.kids_lucky_hint, wide, new View.OnClickListener() {
                     @Override public void onClick(View v) {
                         Catalog.Theme t = Catalog.THEMES[random.nextInt(Catalog.THEMES.length)];
                         open(drawing(t.drawings[random.nextInt(t.drawings.length)]));
                     }
                 });
                 onServerChanged();
-                return scrolling(words, pair(fresco, heroBanner), pair(workshop, lucky));
+                return scrolling(words, pair(fresco, camera), pair(heroBanner, workshop), lucky);
             }
 
             private View pair(View a, View b) {
@@ -512,6 +536,26 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                     h.setPadding(ui.dp(4), 0, ui.dp(4), 0);
                     t.addView(h, ui.full(4));
                 }
+                return t;
+            }
+
+            /** Une carte basse, sur toute la largeur. */
+            private View banner(int tone, String icon, int name, int hint, boolean wide, View.OnClickListener onClick) {
+                LinearLayout t = ui.row();
+                t.setPadding(ui.dp(12), ui.dp(12), ui.dp(16), ui.dp(12));
+                t.setBackground(back(false));
+                t.setForeground(ripple(24));
+                ui.shadow(t, 1.5f);
+                t.setAccessibilityDelegate(new Ui.ButtonRole());
+                t.setOnClickListener(onClick);
+                int side = ui.dp(wide ? 76 : 56);
+                t.addView(art(icon, tone, 18, wide ? 14 : 10), new LinearLayout.LayoutParams(side, side));
+                LinearLayout text = ui.column();
+                text.addView(ui.title(getString(name), wide ? 21 : 17));
+                text.addView(ui.label(getString(hint), wide ? 15 : 14, R.color.on_panel_soft), ui.full(2));
+                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+                p.leftMargin = ui.dp(16);
+                t.addView(text, p);
                 return t;
             }
 
@@ -872,6 +916,51 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         });
     }
 
+    // ---- Photo
+
+    /** Vraie photo, imprimée telle quelle : rien ne quitte l'appareil, aucun serveur. */
+    private void choosePhoto() {
+        if (printing.isBusy()) return;
+        LinearLayout row = new LinearLayout(this);
+        row.setPadding(ui.dp(20), ui.dp(16), ui.dp(20), ui.dp(12));
+        final AlertDialog d = new AlertDialog.Builder(this).setTitle(R.string.kids_photo).setView(row)
+                .setNegativeButton(R.string.cancel, null).create();
+        View take = tile("📷", getString(R.string.hero_camera), 5, 64, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                d.dismiss();
+                photos.camera();
+            }
+        });
+        View pick = tile("🖼", getString(R.string.kids_photo_pick), 1, 64, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                d.dismiss();
+                photos.gallery();
+            }
+        });
+        row.addView(take, cell(0));
+        row.addView(pick, cell(1));
+        d.show();
+    }
+
+    private Screen photo(final Bitmap b) {
+        final int[] frame = {photoFrame};
+        final String day = java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG,
+                getResources().getConfiguration().getLocales().get(0)).format(new java.util.Date());
+        Sheet s = new Sheet() {
+            @Override MonoImage draw(KidsArt a, long seed) {
+                photoFrame = frame[0];
+                String name = prefs.kidName();
+                return a.photo(b, frame[0], name.isEmpty() ? day : name + " · " + day);
+            }
+        };
+        s.varies = false;
+        s.formats = new int[]{R.string.kids_photo_plain, R.string.kids_photo_polaroid, R.string.kids_photo_stars};
+        s.retake = new View.OnClickListener() {
+            @Override public void onClick(View v) { choosePhoto(); }
+        };
+        return preview(getString(R.string.kids_photo), s, frame);
+    }
+
     // ---- Page à imprimer
 
     private Screen saved(final String file) {
@@ -952,8 +1041,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                 ui.sheet(bottom);
                 bottom.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(16));
                 if (format != null)
-                    bottom.addView(ui.choices(new int[]{R.string.kids_format_big, R.string.kids_format_small,
-                            R.string.kids_format_card}, format[0], new Ui.OnValue() {
+                    bottom.addView(ui.choices(sheet.formats, format[0], new Ui.OnValue() {
                         @Override public void set(int v) {
                             format[0] = v;
                             draw(sheet, seed, paper);
@@ -969,6 +1057,11 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
                             draw(sheet, seed, paper);
                         }
                     });
+                    row.addView(other);
+                }
+                if (sheet.retake != null) {
+                    View other = ui.icon(R.drawable.ic_camera, R.string.kids_photo_other, R.color.accent);
+                    other.setOnClickListener(sheet.retake);
                     row.addView(other);
                 }
                 if (sheet.file != null) {
@@ -1418,6 +1511,7 @@ public final class KidsActivity extends LocalizedActivity implements PrintFlow.H
         super.onActivityResult(request, result, data);
         printing.onResult(request, result);
         characters.onResult(request, result, data);
+        photos.onResult(request, result, data);
     }
 
     @Override public void onRequestPermissionsResult(int request, String[] names, int[] results) {

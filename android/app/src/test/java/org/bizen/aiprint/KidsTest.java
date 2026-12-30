@@ -36,11 +36,13 @@ public class KidsTest {
     }
 
     /** Enregistre plusieurs pages côte à côte pour les regarder. */
-    static void sheet(String name, MonoImage... pages) throws Exception {
+    static void sheet(String name, MonoImage... pages) throws Exception { sheet(name, 0.5f, pages); }
+
+    static void sheet(String name, float darkest, MonoImage... pages) throws Exception {
         int h = 0;
         for (MonoImage m : pages) {
             assertTrue(name + " presque vide", ink(m) > m.width * m.height / 200);
-            assertTrue(name + " trop noir", ink(m) < m.width * m.height / 2);
+            assertTrue(name + " trop noir", ink(m) < m.width * m.height * darkest);
             h = Math.max(h, m.height);
         }
         int w = pages[0].width + 30;
@@ -190,6 +192,76 @@ public class KidsTest {
         ScreenTest.tap(ScreenTest.byText(root, Lang.context("fr").getString(question).replaceAll(" *\\(.*", "")));
         ScreenTest.settle();
         ScreenTest.tap(ScreenTest.byText(root, word));
+    }
+
+    private static void take(KidsActivity a, Bitmap photo) throws Exception {
+        View root = a.getWindow().getDecorView();
+        ScreenTest.tap(ScreenTest.byText(ShadowDialog.getLatestDialog().getWindow().getDecorView(), "Prendre une photo"));
+        org.robolectric.shadows.ShadowActivity.IntentForResult asked = Shadows.shadowOf(a).getNextStartedActivityForResult();
+        assertEquals("android.media.action.IMAGE_CAPTURE", asked.intent.getAction());
+        File file = new File(a.getCacheDir(), "photo.jpg");
+        try (FileOutputStream o = new FileOutputStream(file)) {
+            if (photo != null) photo.compress(Bitmap.CompressFormat.JPEG, 90, o);
+        }
+        Shadows.shadowOf(a).receiveResult(asked.intent, Activity.RESULT_OK, null);
+        for (int i = 0; i < 20 && file.exists(); i++) ScreenTest.settle();
+        ScreenTest.settle();
+        assertFalse(file.exists());
+    }
+
+    /** Une vraie photo s'imprime sans serveur : prise ou choisie, avec ou sans cadre. */
+    @Test public void photoPrints() throws Exception { photo("e-maphoto"); }
+
+    @Test @Config(qualifiers = "fr-w360dp-h640dp-night-xhdpi", fontScale = 1.3f) public void photoOnSmallScreen() throws Exception { photo("e-maphoto-petit"); }
+
+    private void photo(String prefix) throws Exception {
+        KidsActivity a = Robolectric.buildActivity(KidsActivity.class).setup().get();
+        View root = a.getWindow().getDecorView();
+        ScreenTest.tap(ScreenTest.byText(root, "Ma photo"));
+        ScreenTest.shot(prefix + "-1", a, ShadowDialog.getLatestDialog());
+        take(a, ScreenTest.scene());
+        ScreenTest.shot(prefix + "-2", a, null);
+        ScreenTest.tap(ScreenTest.byText(root, "Étoiles"));
+        ScreenTest.shot(prefix + "-3", a, null);
+        ScreenTest.tap(ScreenTest.byText(root, "Imprimer"));
+        assertNotNull(Shadows.shadowOf(a).getLastRequestedPermission());
+        // Une autre photo, depuis la galerie, remplace la première et garde le cadre.
+        ScreenTest.tap(described(root, "Une autre photo"));
+        ScreenTest.settle();
+        ScreenTest.tap(ScreenTest.byText(ShadowDialog.getLatestDialog().getWindow().getDecorView(), "Choisir une photo"));
+        org.robolectric.shadows.ShadowActivity.IntentForResult asked = Shadows.shadowOf(a).getNextStartedActivityForResult();
+        assertEquals("android.intent.action.OPEN_DOCUMENT", asked.intent.getAction());
+        Shadows.shadowOf(a).receiveResult(asked.intent, Activity.RESULT_CANCELED, null);
+        ScreenTest.settle();
+        assertNotNull(ScreenTest.byText(root, "Imprimer"));
+        // Un fichier illisible est signalé, la photo précédente reste.
+        ScreenTest.tap(described(root, "Une autre photo"));
+        ScreenTest.settle();
+        take(a, null);
+        assertNotNull(ScreenTest.byText(root, "Ce fichier n'a pas pu être ouvert."));
+        ScreenTest.tap(described(root, "Une autre photo"));
+        ScreenTest.settle();
+        take(a, ScreenTest.scene());
+        a.onBackPressed();
+        assertNotNull(ScreenTest.byText(root, "Invente ton dessin"));
+    }
+
+    @Test public void photoFrames() throws Exception {
+        KidsArt a = new KidsArt(Lang.context(), 576);
+        Bitmap wide = ScreenTest.scene(), tall = Bitmap.createBitmap(wide, 300, 0, 360, 600), endless = Bitmap.createBitmap(wide, 400, 0, 100, 600);
+        sheet("e-cadres", 0.65f, a.photo(wide, 0, ""), a.photo(wide, 1, "Léa · 30 décembre 2026"), a.photo(wide, 2, ""),
+                a.photo(tall, 0, ""), a.photo(tall, 1, "30 décembre 2026"), a.photo(tall, 2, ""));
+        assertEquals(1152, a.photo(endless, 0, "").height);
+        for (int f = 0; f < 3; f++) assertEquals(384, new KidsArt(Lang.context(), 384).photo(tall, f, "x").width);
+        // Une photo unie et sombre reste grise, sans devenir noire ni faire ressortir du grain.
+        int[] flat = new int[1000];
+        Arrays.fill(flat, 60);
+        org.bizen.aiprint.printer.Dither.levels(flat);
+        assertTrue("" + flat[0], flat[0] > 60 && flat[0] < 200);
+        int[] dull = new int[1000];
+        for (int i = 0; i < 1000; i++) dull[i] = 70 + i * 120 / 1000;
+        org.bizen.aiprint.printer.Dither.levels(dull);
+        assertTrue(dull[0] < 10 && dull[999] > 245);
     }
 
     /** Une photo verticale part en JPEG carré, sans rester sur l'appareil. */

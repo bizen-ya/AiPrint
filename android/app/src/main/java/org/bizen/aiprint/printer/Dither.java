@@ -51,6 +51,23 @@ public final class Dither {
         for (int i = 0; i < gray.length; i++) gray[i] = lut[gray[i]];
     }
 
+    /** Étale les gris d'une photo du noir au blanc, puis l'éclaircit : le papier thermique assombrit les demi-teintes. */
+    public static void levels(int[] gray) {
+        int[] count = new int[256];
+        for (int v : gray) count[v]++;
+        int ignored = gray.length / 100, low = 0, high = 255;
+        for (int n = count[0]; low < 255 && n <= ignored; n += count[++low]) { }
+        for (int n = count[255]; high > 0 && n <= ignored; n += count[--high]) { }
+        // Une photo presque unie garde son aspect, au lieu de faire ressortir son grain.
+        float range = Math.max(110, high - low), start = Math.max(0, Math.min(255 - range, (low + high - range) / 2f));
+        int[] lut = new int[256];
+        for (int i = 0; i < 256; i++) {
+            float v = Math.max(0, Math.min(1, (i - start) / range));
+            lut[i] = Math.round(255 * (float) Math.pow(v, 0.8));
+        }
+        for (int i = 0; i < gray.length; i++) gray[i] = lut[gray[i]];
+    }
+
     /** Vrai si presque tout est noir ou blanc : dessin, capture de texte, document scanné. */
     public static boolean looksLikeLineArt(int[] gray) {
         int extreme = 0;

@@ -18,6 +18,7 @@ import java.util.Locale;
 import java.util.Random;
 import org.bizen.aiprint.R;
 import org.bizen.aiprint.doc.BlockRenderer;
+import org.bizen.aiprint.printer.Dither;
 import org.bizen.aiprint.printer.MonoImage;
 
 /**
@@ -446,6 +447,53 @@ public final class KidsArt {
         for (int y = 0; y < 9; y++)
             for (int x = 0; x < 9; x++) p.c.drawCircle(32 + 64 * x, 140 + 64 * y, 6, fill());
         return p.ink();
+    }
+
+    // ---- Photo
+
+    /** Vraie photo, tramée. {@code frame} : 0 toute la largeur, 1 polaroïd avec sa légende, 2 cadre étoilé. */
+    public MonoImage photo(Bitmap photo, int frame, String caption) {
+        int margin = frame == 0 ? 0 : frame == 1 ? 34 : 62;
+        float w = W - 2 * margin, ratio = photo.getHeight() / (float) photo.getWidth();
+        // Un panorama serait illisible, une capture d'écran sans fin gâcherait du papier.
+        float h = w * (frame == 1 ? Math.max(0.75f, Math.min(1.2f, ratio)) : Math.max(0.5f, Math.min(2f, ratio)));
+        Page p = new Page(Math.round(h + (frame == 0 ? 0 : frame == 1 ? margin + 130 : 2 * margin)));
+        float bottom = margin + h;
+        if (frame == 1) {
+            p.frame(5, 5, W - 5, bottom + 125, 14, 5);
+            p.text(caption, W / 2f, bottom + 82, 46, w - 20, true);
+        } else if (frame == 2) {
+            String[] around = {"⭐", "❤"};
+            int across = 7, down = Math.max(2, Math.round((h + margin) / ((W - margin) / 6f)));
+            for (int i = 0; i < across; i++) {
+                float x = margin / 2f + (W - margin) * i / (across - 1f);
+                p.icon(around[i % 2], x, margin / 2f, 44);
+                p.icon(around[(i + down) % 2], x, bottom + margin / 2f, 44);
+            }
+            for (int i = 1; i < down; i++) {
+                float y = margin / 2f + (h + margin) * i / down;
+                p.icon(around[i % 2], margin / 2f, y, 44);
+                p.icon(around[i % 2], W - margin / 2f, y, 44);
+            }
+            p.frame(margin - 2, margin - 2, W - margin + 2, bottom + 2, 4, 5);
+        }
+        MonoImage out = p.ink();
+        float k = width / (float) W;
+        int left = Math.round(margin * k), pw = width - 2 * left, ph = Math.min(out.height - left, Math.round(h * k));
+        Bitmap small = Bitmap.createBitmap(pw, ph, Bitmap.Config.ARGB_8888);
+        small.eraseColor(Color.WHITE);
+        // La partie gardée est plutôt vers le haut : les visages y sont.
+        float scale = Math.max(pw / (float) photo.getWidth(), ph / (float) photo.getHeight());
+        Matrix m = new Matrix();
+        m.setScale(scale, scale);
+        m.postTranslate((pw - photo.getWidth() * scale) / 2, (ph - photo.getHeight() * scale) * 0.3f);
+        new Canvas(small).drawBitmap(photo, m, new Paint(Paint.FILTER_BITMAP_FLAG));
+        int[] gray = BlockRenderer.toGray(small);
+        Dither.levels(gray);
+        MonoImage dots = Dither.photo(gray, pw, ph);
+        for (int y = 0; y < ph; y++)
+            for (int x = 0; x < pw; x++) if (dots.get(x, y)) out.set(left + x, left + y);
+        return out;
     }
 
     // ---- Prénom, diplômes, marque-pages

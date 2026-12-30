@@ -243,6 +243,13 @@
     <string name="hero_space">Astronaut</string>
     <string name="hero_robot">Robot</string>
     <string name="hero_wizard">Wizard</string>
+    <string name="kids_photo">My photo</string>
+    <string name="kids_photo_hint">Take or choose a photo and print it</string>
+    <string name="kids_photo_pick">Choose a photo</string>
+    <string name="kids_photo_other">Another photo</string>
+    <string name="kids_photo_plain">Plain</string>
+    <string name="kids_photo_polaroid">Polaroid</string>
+    <string name="kids_photo_stars">Stars</string>
     <string name="kids_hero">Become a character</string>
     <string name="kids_hero_hint">Take a photo and choose: manga, animal, pirate…</string>
     <string name="kids_hero_no_server">The artist is not connected. Ask a grown-up.</string>
