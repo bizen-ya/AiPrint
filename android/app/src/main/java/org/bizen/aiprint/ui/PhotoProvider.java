@@ -9,7 +9,7 @@ import android.os.ParcelFileDescriptor;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-/** Prête à l'appareil photo un seul fichier, où il dépose la photo à changer en personnage. */
+/** Prête à l'appareil photo un seul fichier, où il dépose la photo à imprimer ou à changer en personnage. */
 public final class PhotoProvider extends ContentProvider {
     static final Uri PHOTO = Uri.parse("content://org.bizen.aiprint.photo/photo.jpg");
 

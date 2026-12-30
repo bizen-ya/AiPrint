@@ -23,6 +23,7 @@ Pensé pour un enfant de 8 ans, avec un accès réduit à l'essentiel :
 - des mots illustrés à combiner, que le service dessine. Aucun texte libre ne part au serveur
 - un petit bouton pour le prénom et la tranche d'âge (3-5, 6-8 ou 9-12 ans), qui adapte les fresques, les labyrinthes, les jeux et les dessins inventés. Le prénom ne quitte pas l'appareil
 - un bouton « Mode normal » pour en sortir ; l'application se rouvre dans le dernier mode utilisé
+- « Ma photo » : une vraie photo, prise ou choisie sur l'appareil, imprimée telle quelle, en polaroïd (prénom et date) ou dans un cadre étoilé. Sans IA ni serveur : elle ne quitte pas l'appareil et l'application n'en garde pas de copie
 
 Thèmes et mots se trouvent dans [`Catalog.java`](android/app/src/main/java/org/bizen/aiprint/kids/Catalog.java). Après avoir ajouté un mot, traduisez-le dans [`enfant.tsv`](android/app/src/main/assets/enfant.tsv) ; après une icône, relancez `android/tools/police.py`.
 
